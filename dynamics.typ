@@ -14,7 +14,6 @@
 #let chapter(filename) = {
   let m = filename.match(regex("^([0-9]+)"))
   if m != none { counter-chapter-local.update(int(m.text)) }
-  // 各计数器每章归零，使编号形如 公式 (3.7)、图 3.2、定理 3.1。
   counter-example.update(0)
   counter-theorem-local.update(0)
   counter-definition-local.update(0)
