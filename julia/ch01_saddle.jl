@@ -10,7 +10,8 @@ function prepare_system_data(coefs=(9 / 7, -4 / 7, 8 / 7, -9 / 7); xy_range=(0, 
     p = (a=coefs[1], b=coefs[2], c=coefs[3], d=coefs[4])
     u, v = derivatives((A, B), p)
     M = [coefs[1] coefs[2]; coefs[3] coefs[4]]
-    vecs = eigen(M).vectors
+    F = eigen(M)
+    vecs = F.vectors[:, sortperm(F.values; rev=true)]  # 与 scipy 列序一致（+1 在前）
     X, Y = (v -> ifelse(isless(v[argmax(abs.(v))], 0), -v, v)).(eachcol(vecs))
     return A, B, u, v, X, Y
 end
@@ -22,7 +23,8 @@ function solve_trajectory(t_span, xy_init, coefs; n_points=5000)
 end
 
 function plot_eigenvectors!(ax, X, Y; colors=(:blue, :green))
-    arrows!(ax, [0, 0], [0, 0], [100X[1], 100X[2]], [100Y[1], 100Y[2]]; color=collect(colors))
+    arrows2d!(ax, [0, 0], [0, 0], [100X[1], 100X[2]], [100Y[1], 100Y[2]];
+              normalize=false, color=collect(colors))
     return ax
 end
 
@@ -30,7 +32,7 @@ function create_saddle_plot()
     coefs = (9 / 7, -4 / 7, 8 / 7, -9 / 7)
     A, B, u, v, X, Y = prepare_system_data(coefs)
 
-    fig = Figure(resolution=(760, 340))
+    fig = Figure(size=(760, 340))
     axs = [Axis(fig[1, i]; aspect=DataAspect()) for i in 1:2]
 
     for (ax, t_span, xy_init, vec, color) in zip(
@@ -40,7 +42,8 @@ function create_saddle_plot()
         pillars!(ax, x, y, vec; color)
         plot_eigenvectors!(ax, X, Y)
         vector_field!(ax, A, B, u, v)
-        lims!(ax, 0, 100, 0, 100)
+        xlims!(ax, 0, 100)
+        ylims!(ax, 0, 100)
     end
 
     return fig, axs

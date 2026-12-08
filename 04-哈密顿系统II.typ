@@ -33,7 +33,6 @@ $ r_(n+1) = P(r_n) $
   image("images/poincare-sec.png", width: 40%),
   caption: "Poincaré 截面",
 )
-#genby("python/ch06_map_poincare.py")
 
 满足公式$P(r^*) = r *$的点$r^*$被称为周期 1 不动点（fixed point of period one）。
 
@@ -128,7 +127,6 @@ $ H(p, q) = ω_1 / 2 (p_1^2 + q_1^2) + ω_2 / 2 (p_2^2 + q_2^2) $
   image("images/hamiltonian2.png", width: 50%),
   caption: "准周期解在 Poincaré 截面上的闭合曲线",
 )
-#genby("python/ch06_hamiltonian2.py")
 
 设一个具有两个自由度的 Hamiltonian 由$H = H_0 + ɛ H_1$给出，其中，$ɛ$是一个小参数，$H_0$是不可逆的，$H_1$使$H$不可逆。在$ɛ = 0$时存在的准周期极限环（也称为 KAM 环面），在$0 < ɛ ≪ 1$时也会存在，但会被扰动变形。KAM 环面随着$ɛ$增加而逐个溶解，点开始散布在 Poincaré 平面周围。
 

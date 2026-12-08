@@ -5,5 +5,5 @@
 
 从仓库根目录运行单个脚本::
 
-    python -m python.ch01_critical
+    python -m python.ch02_lotka_volterra
 """

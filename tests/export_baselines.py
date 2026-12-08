@@ -18,6 +18,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from python.dynamics.integrators import euler_fixed
+from python.dynamics.plotting import derivatives
 from python.dynamics.systems import clarinet, collins
 
 OUT = ROOT / "julia" / "Dynamics" / "test" / "baselines"
@@ -33,6 +34,8 @@ def jl(x):
 
 
 def ch01():
+    from scipy import integrate
+
     m = np.array([[9 / 7, -4 / 7], [8 / 7, -9 / 7]])
     eigvals = sorted(linalg.eig(m)[0].real)
 
@@ -42,10 +45,26 @@ def ch01():
     pts = [[0.0, 0.0], [1.0, 1.0], [2.0, 3.0]]
     collins_rhs = [collins(0.0, p) for p in pts]
 
+    coefs = tuple(np.array([9 / 7, -4 / 7, 8 / 7, -9 / 7]))
+    sol = integrate.solve_ivp(
+        derivatives,
+        (0, 10),
+        [2.0, 1.0],
+        args=coefs,
+        dense_output=True,
+        rtol=1e-10,
+        atol=1e-12,
+    )
+    critical_traj_end = sol.sol(10.0)
+
+    ortho_eigvals = sorted(linalg.eig(np.array([[2.0, 1.0], [1.0, 2.0]]))[0].real)
+
     return {
         "eigvals": eigvals,
         "clarinet_euler_last": clarinet_last,
         "collins_rhs": collins_rhs,
+        "critical_traj_end": critical_traj_end,
+        "ortho_eigvals": ortho_eigvals,
     }
 
 

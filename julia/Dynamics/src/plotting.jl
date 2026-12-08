@@ -17,12 +17,14 @@ function gen_mesh(xy_range, n_points)
     return X, Y
 end
 
-"""归一化向量场 + 按模长着色（对应 python vector_field 的 quiver+cmap=jet）。"""
-function vector_field!(ax, X, Y, U, V; kw...)
+"""归一化向量场 + 按模长着色（对应 python vector_field 的 quiver+cmap=jet）。
+`color` 给单色（覆盖着色），否则按 |V| 走 jet 色图。"""
+function vector_field!(ax, X, Y, U, V; color=nothing, kw...)
     M = hypot.(U, V)
     M = ifelse.(M .== 0, one.(M), M)
-    arrows!(ax, vec(X), vec(Y), vec(U ./ M), vec(V ./ M);
-            normalize=true, colors=vec(M), colormap=:jet, kw...)
+    c = color === nothing ? vec(M) : color
+    arrows2d!(ax, vec(X), vec(Y), vec(U ./ M), vec(V ./ M);
+              normalize=true, color=c, colormap=:jet, kw...)
     return ax
 end
 
@@ -38,8 +40,8 @@ function pillars!(ax, x, y, v; color=:blue)
     lines!(ax, x, y; color)
     n = length(xs)
     for i in 1:(n - 1)
-        arrows!(ax, [xs[i]], [ys[i]], [xs[i + 1] - xs[i]], [ys[i + 1] - ys[i]];
-                 color, linewidth=0.2 + 2.3 * t[i] / t[n], arrowcolor=color)
+        arrows2d!(ax, [xs[i]], [ys[i]], [xs[i + 1] - xs[i]], [ys[i + 1] - ys[i]];
+                  normalize=false, color, shaftwidth=0.2 + 2.3 * t[i] / t[n])
     end
     return ax
 end

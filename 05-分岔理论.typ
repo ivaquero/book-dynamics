@@ -151,7 +151,6 @@ $
   image("images/bif-hopf.png", width: 60%),
   caption: "Hopf 分岔",
 )
-#genby("python/ch04_bif_hopf.py")
 
 #example[
   van der Pol 方程$dot.double(x) + μ(x^2 - 1) dot(x) + x = 0$，取$μ$为参数。化为一阶系统：
@@ -285,7 +284,6 @@ $ bold(J) = mat(delim: "[", 1 - 3 r^2, 0; cos θ, - r sin θ) $
   image("images/bif-snic.png", width: 60%),
   caption: "不变圆上的鞍结分岔",
 )
-#genby("python/ch04_bif_snic.py")
 
 = 本章小结
 <本章小结>

@@ -4,6 +4,8 @@
     pytest
 """
 
+import itertools
+
 import numpy as np
 
 from python.dynamics.bifurcations import allee, stability
@@ -18,9 +20,9 @@ def test_euler_fixed_first_order():
     exact = np.exp(-2.0)
     errs = []
     for h in (0.1, 0.05, 0.025):
-        traj, _ = euler_fixed(lambda t, z: -2 * z, [1.0], h, int(round(1 / h)) + 1)
+        traj, _ = euler_fixed(lambda t, z: -2 * z, [1.0], h, round(1 / h) + 1)
         errs.append(abs(traj[-1, 0] - exact))
-    ratios = [a / b for a, b in zip(errs, errs[1:])]
+    ratios = [a / b for a, b in itertools.pairwise(errs)]
     assert all(1.6 < r < 2.4 for r in ratios), ratios
 
 

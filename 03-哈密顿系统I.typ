@@ -47,7 +47,6 @@ $ dot.double(x) + x = ɛ x^3 $
   image("images/eq-duffing-perturbation.png", width: 60%),
   caption: "Duffing 方程的相轨线",
 )
-#genby("python/ch03_eq_duffing.py")
 
 = Hamiltonian 系统
 <Hamiltonian-系统>
@@ -92,7 +91,6 @@ $
   image("images/hamiltonian.png", width: 80%),
   caption: "Hamilton 系统的相轨线",
 )
-#genby("python/ch03_hamiltonian.py")
 
 按能量给轨线分类，可以不必解方程就看懂这张相图。取$l = 1$、$g = 9.8$：
 

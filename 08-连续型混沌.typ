@@ -155,7 +155,6 @@ Lyapunov 指数谱（spectrum of Lyapunov exponents）是表征无限接近的�
   image("images/attr-rossler.png", width: 50%),
   caption: "Rössler 吸引子",
 )
-#genby("python/ch05_att_rossler.py")
 
 想象一个三维系统的无限球体的扰动初始条件。随着时间的增加，球体将演变成一个无限小椭球。若$d_0$是球体的初始半径，则$d_j = d_0 e^(λ_j t)(j = 1, 2, 3)$定义椭球的轴。对于三维系统可知，
 
@@ -205,7 +204,6 @@ Lorenz 得出的惊人结论，现在被广泛标榜为蝴蝶效应（butterfly 
   image("images/attr-lorenz.png", width: 50%),
   caption: "Lorenz 吸引子",
 )
-#genby("python/ch05_att_lorenz.py")
 
 Lorenz 系统具有天然的对称性，其$z$轴是不变的，$(x, y, z) -> (-x, - y, z)$。由于$div X = -(σ + β + 1) < 0$，其中，$X$是向量场，故流动是体积收缩的。
 
@@ -349,7 +347,6 @@ $
   image("images/reaction-bz.png", width: 40%),
   caption: "BZ 振荡反应",
 )
-#genby("python/ch05_osl_bz.py")
 
 需要注意的是，化学反应与许多其他类型的动力系统不同，封闭的化学反应不能围绕其化学平衡状态进行振荡。混合物中一些反应物的浓度反复通过同一数值；但推动振荡的能量释放反应不断向完成方向移动，这意味着振荡最终会停止。
 

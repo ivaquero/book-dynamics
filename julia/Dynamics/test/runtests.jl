@@ -35,6 +35,12 @@ if isfile(baseline_file)
         pts = ([0.0, 0.0], [1.0, 1.0], [2.0, 3.0])
         rhs = [collins(u, 0.0) for u in pts]
         @test contract_eq(rhs, CH01.collins_rhs; rtol=1e-12)
+
+        p = (a=9/7, b=-4/7, c=8/7, d=-9/7)
+        traj, = solve_traj(derivatives, [2.0, 1.0], p, (0, 10), 5000)
+        @test contract_eq(traj[:, end], CH01.critical_traj_end; rtol=1e-5)
+
+        @test contract_eq(sort(real.(eigvals([2.0 1.0; 1.0 2.0]))), CH01.ortho_eigvals; rtol=1e-9)
     end
 else
     @warn "缺少基线 julia/Dynamics/test/baselines/ch01.jl —— 先运行：python tests/export_baselines.py"

@@ -21,10 +21,10 @@ end
 function create_switch_collins_plot()
     A, B, u, v = prepare_vector_field_data()
 
-    fig = Figure(resolution=(480, 420))
+    fig = Figure(size=(480, 420))
     ax = Axis(fig[1, 1])
 
-    vector_field!(ax, A, B, u, v)
+    vector_field!(ax, A, B, u, v; lengthscale=0.25)
     plot_nullclines!(ax)
 
     return fig, ax

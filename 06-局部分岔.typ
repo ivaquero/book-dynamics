@@ -300,7 +300,6 @@ $ (C, frac(1, 20 C) + sqrt((frac(1, 20 C))^2 + 0.1)) $
   image("images/bif-homoclinic.png", width: 50%),
   caption: "同宿分岔",
 )
-#genby("python/ch08_bif_homoclinic.py")
 
 当$C$较大且为负值时，鞍点离原点较远。当$C$增大，并接近近似值$C ≈ - 0.18$时，一个稳定支和鞍点的一个不稳定支相合形成同宿环（homoclinic loop）。当$C$进一步向$C = 0$方向增加，鞍点远离极限环（沿负 y 轴向下）。当$C = 0$时，鞍点向极限环移动（向下的正 y 轴），在$C ≈ 0.18$处再一次形成同宿环。
 

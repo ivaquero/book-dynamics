@@ -12,7 +12,7 @@
 typst compile --root . dynamics.typ dynamics.pdf
 ```
 
-`dynamics.typ` 是全书入口：封面、两级目录、前言、16 章正文与 3 个附录按此文件顺序装配。每章的公式、图、表、定理、定义与例题均按章内编号；参考文献按章分散在章末。
+`dynamics.typ` 是全书入口：封面、两级目录、前言、16 章正文与 3 个附录按此文件顺序装配。图、表按章编号，定理、定义、例题与推论只带标签不编号；参考文献按章分散在章末。
 
 另有一份独立讲义 `slides/lagrange.typ`（拉格朗日插值在羊群追踪中的应用，18 页），不属于正文，需单独编译：
 
@@ -24,25 +24,27 @@ typst compile --root . slides/lagrange.typ slides/lagrange.pdf
 
 ## 配套代码
 
-`python/chXX_*.py` 是各章绘图与数值实验脚本，`python/dynamics/` 是跨章共享的模型、积分器与绘图工具。依赖已声明在 `pyproject.toml` 的 `[project.dependencies]`（numpy、scipy、matplotlib、sympy），由 conda / micromamba 环境承载。
+`python/chXX_*.py` 是各章绘图与数值实验脚本，`python/dynamics/` 是跨章共享的模型、积分器与绘图工具。依赖已声明在 `pyproject.toml` 的 `[project.dependencies]`（numpy、scipy、matplotlib、sympy），由 conda / micromamba 环境承载。第 1 章脚本已迁移到 Julia（`julia/chXX_*.jl`，共享包为 `julia/Dynamics/`），其余章节正逐章迁移。
 
 从仓库根目录运行单个脚本：
 
 ```bash
-python -m python.ch01_critical
+julia --project julia/ch01_critical.jl   # Julia（第 1 章起）
+python -m python.ch02_lotka_volterra     # Python
 ```
 
 脚本默认按 `python/dynamics/plot_style.py` 的样式绘图，并把图写到 `images/`；在无显示环境或 CI 中设 `BOOK_HEADLESS=1` 可跳过弹窗、只导出文件。
 
-书中插图多数由这些脚本生成；已核对出处的图带 `genby()` 溯源注，其余历史图片待补。
+书中插图多数由这些脚本生成。
 
 ## 测试
 
 ```bash
 python -m pytest -q
+julia --project=julia/Dynamics -e 'using Pkg; Pkg.test()'
 ```
 
-`tests/` 覆盖积分器阶、映射不动点、延迟积分与图片路径约定，是纯数值断言，不需要图形界面。`.github/workflows/build.yml` 在推送时编译全书与讲义并跑测试。
+`tests/` 覆盖积分器阶、映射不动点、延迟积分与图片路径约定，是纯数值断言，不需要图形界面。`tests/export_baselines.py` 导出各章数值基线，`julia/Dynamics/test/` 据此做 Julia 侧契约测试（迁移期间双轨比对）。`.github/workflows/build.yml` 在推送时编译全书与讲义并跑测试。
 
 ## 目录结构
 

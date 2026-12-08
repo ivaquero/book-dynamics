@@ -201,7 +201,6 @@ $
   image("images/lienard-big-pm.png", width: 50%),
   caption: "Liénard 系统",
 )
-#genby("python/ch08_lienard.py")
 
 则，当$μ$很大时，会发生什么？设$μ = 1 / ɛ$，则系统可写成一个等价系统，其形式为
 

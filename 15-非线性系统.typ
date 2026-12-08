@@ -48,10 +48,9 @@ $
 取线性变换$x = bold(P) bold(u)$，得到系统$dot(u) = u, dot(v) = 3 v$。
 
 #figure(
-  image("images/orthogonalization.png", width: 80%),
+  image("images/orthogonalization.svg", width: 80%),
   caption: "正则化",
 )
-#genby("python/ch01_orthogonalization.py")
 
 == 线性化
 

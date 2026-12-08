@@ -97,7 +97,6 @@ $ z_(n+1) = z_n^2 $
   image("images/julia-set.png", width: 80%),
   caption: "Julia 集",
 )
-#genby("python/ch12_set_julia.py")
 
 #example[
   计算 Julia 集时总要设一个逃逸半径，超过它就判定轨道发散。这个半径可以严格给出。
@@ -130,7 +129,6 @@ $ 0 + 0 i, c, c^2 + c, (c^2 + c)^2 + c, … $
   image("images/mandelbrot-set.png", width: 80%),
   caption: "Mandelbrot 集",
 )
-#genby("python/ch12_set_mandelbrot.py")
 
 == 周期轨道的边界
 <周期轨道的边界>

@@ -26,7 +26,6 @@ $
   image("images/tent.png", width: 40%),
   caption: "帐篷映射",
 )
-#genby("python/ch11_map_tent_plot.py")
 
 #strong[数值迭代]：由
 
@@ -40,7 +39,6 @@ $ x_(n+1) = T(x_n) $
   image("images/cobweb.png", width: 60%),
   caption: "蛛网图",
 )
-#genby("python/ch11_cobweb.py")
 
 == 周期 1 固定点
 <周期-1-固定点>
@@ -118,7 +116,6 @@ $ x_(n+1) = f_μ (x_n) $
   image("images/logistic.png", width: 40%),
   caption: "Logistic 映射",
 )
-#genby("python/ch11_map_logistic.py")
 
 与帐篷图一样，对于参数$μ$的不同值，可进行简单的数值和图迭代。为了找到周期
 1 点，有必要求解由以下给出的方程。
@@ -247,7 +244,6 @@ $ L = lim_(n → ∞)(1 / n sum ln |T^' (x_i)|) = ln μ $
   image("images/logistic-lyapunov.png", width: 60%),
   caption: "Lyapunov 指数",
 )
-#genby("python/ch11_ind_lyapunov.py")
 
 #example[
   帐篷映射$T(x) = 2 x$（$x ≤ 1 slash 2$）与$T(x) = 2(1 - x)$（$x > 1 slash 2$），除顶点外处处$|T'(x)| = 2$。于是 Lyapunov 指数
@@ -347,7 +343,6 @@ $ bold(J) = mat(delim: "[", - 2 α x, 1; β, 0) $
   image("images/henon-map.png", width: 60%),
   caption: "Hénon 映射",
 )
-#genby("python/ch11_map_henon.py")
 
 #example[
   求 $α = 1.2$和$β = 0.4$时，Hénon 映射的 Lyapunov 指数。

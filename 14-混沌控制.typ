@@ -58,7 +58,6 @@ $ δ r_n = - frac(r(1 - 2 x_F)(x_n - x_F), x_F (1 - x_F)) $
   image("images/ogy-logistic.png", width: 78%),
   caption: [OGY 控制在 Logistic 映射上的效果。上图为轨道，下图为参数微扰$δ r_n$，点线为接入控制的时刻，虚线为允许上限$± δ r_max$],
 )<ogy-logistic>
-#genby("python/ch14_ogy_logistic.py")
 
 == 方法的特点
 <OGY-方法的特点>
@@ -119,7 +118,6 @@ $ det(bold(J) + bold(K)(e^(-λ τ) - 1) - λ bold(I)) = 0 $
   image("images/pyragas-lorenz.png", width: 78%),
   caption: [时滞反馈对 Lorenz 系统临界点$C_+$的镇定，$τ = 0.5$。上图为$K = 2$时的$x(t)$，下图为两种增益下轨道到$C_+$的距离],
 )<pyragas-lorenz>
-#genby("python/ch14_pyragas_lorenz.py")
 
 == 与延迟系统的关系
 <与延迟系统的关系>

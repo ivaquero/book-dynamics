@@ -5,7 +5,7 @@ using CairoMakie
 using Dynamics
 
 function create_spiral_plot()
-    fig = Figure(resolution=(480, 400))
+    fig = Figure(size=(480, 400))
     ax = Axis(fig[1, 1])
 
     for (xy_init, step_size, period) in zip((([0, 0.1], [1.2, 1.2])), (0.1, 0.1), (150, 80))

@@ -33,10 +33,7 @@
   )
 }
 
-// —— 可复用辅助：图溯源、章末配套代码 ——
-
-// 图/示例的“生成脚本”溯源注（放在 figure 之后）。
-#let genby(path) = text(size: 0.75em, fill: gray)[生成脚本：#path]
+// —— 可复用辅助：章末配套代码 ——
 
 // 章末“配套代码”清单：一条调用列出该章所有脚本（路径相对于仓库根目录）。
 #let companion(..paths) = grid(
@@ -46,51 +43,3 @@
   inset: 0pt,
   ..paths.map(p => [#raw(p, block: false)]),
 )
-
-// —— 章内独立编号：例 / 定理 / 定义 / 推论 ——
-// 章号由 dynamics.typ 的 chapter 包装写入 counter-chapter-local，各计数器每章重置。
-// 定理与推论共用一套编号（LaTeX 惯例），定义另立一套。
-
-#let counter-chapter-local = counter("chapter-local")
-#let counter-example = counter("example-local")
-#let counter-theorem-local = counter("theorem-local")
-#let counter-definition-local = counter("definition-local")
-
-// 章内编号的公共渲染：粗体标签 + 编号 + 正文。块内统一顶格，避免与正文缩进规则冲突。
-#let numbered-block(label, counter, title: none, body) = {
-  counter.step()
-  block(
-    above: 1.1em,
-    below: 1.1em,
-    width: 100%,
-    {
-      set par(first-line-indent: 0em)
-      context {
-        let c = counter-chapter-local.get().first()
-        let n = counter.get().first()
-        let head = if title == none {
-          text(weight: "bold")[#label #c.#n.]
-        } else {
-          text(weight: "bold")[#label #c.#n（#title）.]
-        }
-        [#head #body]
-      }
-    },
-  )
-}
-
-// 兼容两种调用形式：#theorem[正文] 与 #theorem(ctext("名称"))[正文]。
-#let numbered-env(label, counter, args) = {
-  let pos = args.pos()
-  let title = args.named().at("title", default: none)
-  if title == none and pos.len() >= 2 { title = pos.at(0) }
-  numbered-block(label, counter, pos.last(), title: title)
-}
-
-#let example(..args) = numbered-env("例", counter-example, args)
-
-#let theorem(..args) = numbered-env("定理", counter-theorem-local, args)
-
-#let corollary(..args) = numbered-env("推论", counter-theorem-local, args)
-
-#let definition(..args) = numbered-env("定义", counter-definition-local, args)
