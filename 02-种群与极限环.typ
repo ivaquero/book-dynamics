@@ -143,7 +143,7 @@ $
 $O$处特征值为$α$与$-γ$，是鞍点：两个物种都缺席的状态经不起猎物的侵入。$R$处线性化的结论要慢一步，留到下面的例子里处理。
 
 #figure(
-  image("images/lotka-volterra.png", width: 80%),
+  image("images/lotka-volterra.svg", width: 80%),
   caption: "Lotka–Volterra 模型的相轨线",
 )
 
@@ -308,7 +308,7 @@ $
 还有一层问题这里回答不了：环是随参数$N$“从哪个临界值生出来的”——内点失稳与闭轨出现是同一个事件的两面。那是第 5 章的 Hopf 分岔；存在性判据说环“在”，分岔理论说环“从哪来”。
 
 #figure(
-  image("images/holling-tanner.png", width: 60%),
+  image("images/holling-tanner.svg", width: 60%),
   caption: "Holling–Tanner 模型",
 )
 
@@ -402,10 +402,10 @@ $ I_bold(X) (J) = frac(Δ Θ, 2pi) $
 本章种群动力学模型的数值模拟由以下脚本生成：
 
 #companion(
-  "python/ch02_logistic_eq.py",
-  "python/ch02_growth_rate.py",
-  "python/ch02_lotka_volterra.py",
-  "python/ch02_holling_tanner.py",
-  "python/ch02_mod_sir.py",
-  "python/ch02_mod_seir.py",
+  "julia/ch02_logistic_eq.jl",
+  "julia/ch02_growth_rate.jl",
+  "julia/ch02_lotka_volterra.jl",
+  "julia/ch02_holling_tanner.jl",
+  "julia/ch02_mod_sir.jl",
+  "julia/ch02_mod_seir.jl",
 )

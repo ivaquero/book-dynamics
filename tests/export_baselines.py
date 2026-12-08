@@ -1,9 +1,9 @@
-"""导出 ch01 数值基线，供 julia/Dynamics 契约测试比对。
+"""导出 ch01、ch02 数值基线，供 julia/Dynamics 契约测试比对。
 
 运行（仓库根目录）：
     .venv/Scripts/python.exe tests/export_baselines.py
 
-产出 julia/Dynamics/test/baselines/ch01.jl（Julia 字面量 NamedTuple）。
+产出 julia/Dynamics/test/baselines/ch01.jl、ch02.jl（Julia 字面量 NamedTuple）。
 双轨迁移期间每迁一章，在此追加对应章节的基线条目。
 """
 
@@ -19,7 +19,15 @@ if str(ROOT) not in sys.path:
 
 from python.dynamics.integrators import euler_fixed
 from python.dynamics.plotting import derivatives
-from python.dynamics.systems import clarinet, collins
+from python.dynamics.systems import (
+    SEIR,
+    SIR,
+    Holling_Tanner,
+    clarinet,
+    collins,
+    logistic_eq,
+    lotka_volterra,
+)
 
 OUT = ROOT / "julia" / "Dynamics" / "test" / "baselines"
 
@@ -68,8 +76,38 @@ def ch01():
     }
 
 
+def ch02():
+    """ch02 基线：右端函数逐点取值、固定步长 Euler、高精度参考解终点。"""
+    from scipy.integrate import solve_ivp
+
+    rhs = {
+        "lv_rhs": lotka_volterra(0.0, [1.0, 2.0]),
+        "lv_rhs_coefs": lotka_volterra(0.0, [1.0, 2.0], [1.0, 0.7, 0.35, 1.0]),
+        "ht_rhs": Holling_Tanner(0.0, [7.0, 0.1]),
+        "logistic_rhs": [logistic_eq(0.0, 50.0)],
+        "sir_rhs": SIR(0.0, [9999.0, 1.0, 0.0]),
+        "seir_rhs": SEIR(0.0, [999999.0, 0.0, 1.0, 0.0], 0.6),
+    }
+
+    # 与 Julia euler_fixed 逐步一致
+    traj, _ = euler_fixed(lambda t, z: lotka_volterra(t, z), [80.0, 60.0], 0.01, 500)
+    rhs["euler_last"] = traj[-1]
+
+    # 高精度参考解，校验 Julia solve_traj（RK4）终点
+    def ref(func, u0, tspan):
+        sol = solve_ivp(func, tspan, u0, dense_output=True, rtol=1e-10, atol=1e-12)
+        return sol.sol(tspan[1])
+
+    rhs["logistic_end"] = ref(logistic_eq, [50.0], (0.0, 50.0))
+    rhs["sir_end"] = ref(SIR, [9999.0, 1.0, 0.0], (0.0, 50.0))
+    rhs["seir_end"] = ref(
+        lambda t, z: SEIR(t, z, 1.0), [999999.0, 0.0, 1.0, 0.0], (0.0, 100.0)
+    )
+    return rhs
+
+
 def main():
-    sections = {"ch01": ch01()}
+    sections = {"ch01": ch01(), "ch02": ch02()}
     for name, data in sections.items():
         lines = [
             "# 自动生成，勿手改：python tests/export_baselines.py",
