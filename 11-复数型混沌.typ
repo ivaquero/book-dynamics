@@ -262,6 +262,6 @@ Julia 集与 Mandelbrot 集是同一迭代在两个空间中的投影。对固�
 本章 Julia 集与 Mandelbrot 集的数值图像由以下脚本生成（脚本沿用原书编号 `ch12`）：
 
 #companion(
-  "python/ch11_set_julia.py",
-  "python/ch11_set_mandelbrot.py",
+  "julia/ch11_set_julia.jl",
+  "julia/ch11_set_mandelbrot.jl",
 )

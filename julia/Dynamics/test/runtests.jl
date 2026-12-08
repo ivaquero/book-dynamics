@@ -184,3 +184,86 @@ if isfile(ch07_file)
 else
     @warn "缺少基线 julia/Dynamics/test/baselines/ch07.jl —— 先运行：python tests/export_baselines.py"
 end
+
+ch08_file = joinpath(@__DIR__, "baselines", "ch08.jl")
+if isfile(ch08_file)
+    include(ch08_file)  # 定义 const CH08 :: NamedTuple
+    @testset "contracts/ch08" begin
+        @test contract_eq(lorenz([0.0, 1.0, 1.05], 0.0), CH08.lorenz_rhs; rtol=1e-12)
+        @test contract_eq(rossler([1.0, 1.0, 1.0], 0.0), CH08.rossler_rhs; rtol=1e-12)
+        @test contract_eq(HPG([1.0, 0.2, 2.0], 0.0), CH08.hpg_rhs; rtol=1e-12)
+        @test contract_eq(HPG2([1.5, 0.0], 0.0), CH08.hpg2_rhs; rtol=1e-12)
+        @test contract_eq(food_chain([1.0, 0.5, 8.0], 0.0), CH08.food_chain_rhs; rtol=1e-12)
+        @test contract_eq(bz_reaction([0.0, 0.0, 0.1],
+                                      (q=3.1746e-5, f=1.0, eps=0.0099, delta=2.4802e-5), 0.0),
+                          CH08.bz_rhs; rtol=1e-12)
+
+        traj, = euler_fixed(rossler, [1.0, 1.0, 1.0], (a=0.2, b=0.2, c=6.3), 0.01, 500)
+        @test contract_eq(traj[:, end], CH08.rossler_euler_last; rtol=1e-12)
+
+        traj, = solve_traj(lorenz, [0.0, 1.0, 1.05], (sigma=10.0, beta=2.667, rho=28.0),
+                           (0.0, 1.0), 4000)
+        @test contract_eq(traj[:, end], CH08.lorenz_end1; rtol=1e-4)
+        traj, = solve_traj(rossler, [1.0, 1.0, 1.0], (a=0.2, b=0.2, c=6.3),
+                           (0.0, 1.0), 4000)
+        @test contract_eq(traj[:, end], CH08.rossler_end1; rtol=1e-4)
+        traj, = solve_traj(HPG, [1.0, 0.2, 2.0], NamedTuple(), (0.0, 5.0), 4000)
+        @test contract_eq(traj[:, end], CH08.hpg_end5; rtol=1e-4)
+        traj, = solve_traj(HPG2, [1.5, 0.0], NamedTuple(), (0.0, 5.0), 4000)
+        @test contract_eq(traj[:, end], CH08.hpg2_end5; rtol=1e-4)
+        traj, = solve_traj(food_chain, [1.0, 0.5, 8.0],
+                           (a1=5.0, a2=0.1, b1=3.0, b2=2.0, d1=0.4, d2=0.01),
+                           (0.0, 5.0), 4000)
+        @test contract_eq(traj[:, end], CH08.food_chain_end5; rtol=1e-4)
+    end
+else
+    @warn "缺少基线 julia/Dynamics/test/baselines/ch08.jl —— 先运行：python tests/export_baselines.py"
+end
+
+ch09_file = joinpath(@__DIR__, "baselines", "ch09.jl")
+if isfile(ch09_file)
+    include(ch09_file)  # 定义 const CH09 :: NamedTuple
+    @testset "contracts/ch09" begin
+        L = [0.0 3.0 1.0; 0.3 0.0 0.0; 0.0 0.5 0.0]
+        X50 = round.(L^50 * [1000.0, 2000.0, 3000.0])
+        @test contract_eq(X50, CH09.leslie_x50; rtol=1e-12)
+        @test contract_eq(sort(real.(eigvals(L))), CH09.leslie_eigvals; rtol=1e-12)
+    end
+else
+    @warn "缺少基线 julia/Dynamics/test/baselines/ch09.jl —— 先运行：python tests/export_baselines.py"
+end
+
+ch10_file = joinpath(@__DIR__, "baselines", "ch10.jl")
+if isfile(ch10_file)
+    include(ch10_file)  # 定义 const CH10 :: NamedTuple
+    @testset "contracts/ch10" begin
+        @test contract_eq([logistic_map(0.4, 4.0), logistic_map(0.99, 4.0)],
+                          CH10.logistic_map_pts; rtol=1e-12)
+        @test contract_eq(cobweb_points(0.01, 4.0, 10), CH10.cobweb_first10; rtol=1e-12)
+        @test contract_eq(collect(henon([1.0, 0.5], (a=1.2, b=0.4))),
+                          CH10.henon_rhs; rtol=1e-12)
+        X, Y = iterate_map_2d(henon, [0.3, 0.3], 10, (a=1.2, b=0.4))
+        @test contract_eq([v for pair in zip(X, Y) for v in pair],
+                          CH10.henon_first10; rtol=1e-12)
+        # 长时 Lyapunov 指数对初值的舍入敏感，仅比对 20 步短时轨道
+        @test contract_eq(collect(compute_henon_lyapunov_exponents(1.2, 0.4, 20, 0.0, 0.0)),
+                          CH10.lyap_short20; rtol=1e-12)
+    end
+else
+    @warn "缺少基线 julia/Dynamics/test/baselines/ch10.jl —— 先运行：python tests/export_baselines.py"
+end
+
+ch11_file = joinpath(@__DIR__, "baselines", "ch11.jl")
+if isfile(ch11_file)
+    include(ch11_file)  # 定义 const CH11 :: NamedTuple
+    @testset "contracts/ch11" begin
+        J = julia_set(complex(0.9, 0.5))
+        @test contract_eq([J[1, 1], J[101, 101], J[151, 51]],
+                          CH11.julia_samples; rtol=1e-12)
+        X, Y, Q = complex_set(50, 200, (-2.0, 2.0, -2.0, 2.0))
+        @test contract_eq([Q[101, 101], Q[101, 51], Q[151, 151], Q[51, 151]],
+                          CH11.mandel_samples; rtol=1e-12)
+    end
+else
+    @warn "缺少基线 julia/Dynamics/test/baselines/ch11.jl —— 先运行：python tests/export_baselines.py"
+end

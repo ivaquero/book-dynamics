@@ -1,9 +1,9 @@
-"""导出 ch01–ch04、ch06、ch07 数值基线，供 julia/Dynamics 契约测试比对。
+"""导出 ch01–ch04、ch06–ch11 数值基线，供 julia/Dynamics 契约测试比对。
 
 运行（仓库根目录）：
     .venv/Scripts/python.exe tests/export_baselines.py
 
-产出 julia/Dynamics/test/baselines/ch01.jl–ch04.jl、ch06.jl、ch07.jl（Julia 字面量 NamedTuple）。
+产出 julia/Dynamics/test/baselines/ch01.jl–ch04.jl、ch06.jl–ch11.jl（Julia 字面量 NamedTuple）。
 双轨迁移期间每迁一章，在此追加对应章节的基线条目。
 """
 
@@ -29,13 +29,23 @@ from python.dynamics.bifurcations import (
     stability,
     track_in_3D,
 )
+from python.dynamics.fractals import complex_set, julia_set
 from python.dynamics.integrators import euler_fixed
+from python.dynamics.maps import cobweb_points, iterate_map_2d
 from python.dynamics.plotting import derivatives
 from python.dynamics.systems import (
+    HPG,
+    HPG2,
     SEIR,
     SIR,
     Holling_Tanner,
+    bz_reaction,
     clarinet,
+    food_chain,
+    henon,
+    lorenz,
+    logistic_map,
+    rossler,
     collins,
     duffing,
     duffing_simple,
@@ -142,7 +152,11 @@ def ch03():
     def ref(t_end):
         sol = solve_ivp(
             lambda t, z: duffing_simple(t, z, 0.01),
-            (0.0, t_end), [1.0, 0.0], dense_output=True, rtol=1e-12, atol=1e-14,
+            (0.0, t_end),
+            [1.0, 0.0],
+            dense_output=True,
+            rtol=1e-12,
+            atol=1e-14,
         )
         return sol.sol(t_end)
 
@@ -179,17 +193,19 @@ def ch04():
 
     for name, func, mu in (("hopf_end", hopf, 0.4), ("snic_end", snic, -0.5)):
         sol = solve_ivp(
-            lambda t, z: func(t, z, mu), (0.0, 20.0), [1.0, 0.0],
-            dense_output=True, rtol=1e-12, atol=1e-14,
+            lambda t, z: func(t, z, mu),
+            (0.0, 20.0),
+            [1.0, 0.0],
+            dense_output=True,
+            rtol=1e-12,
+            atol=1e-14,
         )
         rhs[name] = sol.sol(20.0)
 
     # ch04 新复现脚本：受迫 Duffing、4D 哈密顿、庞加莱系统
     rhs["forced_duffing_rhs"] = duffing(0.0, [1.0, 0.0], 1, -1, 1.25, 0.5, 0.3)
     rhs["forced_duffing_rhs_t1"] = duffing(1.0, [0.5, -0.2], 1, -1, 1.25, 0.5, 0.3)
-    rhs["hamiltonian4d_rhs"] = hamiltonian_4d(
-        0.0, [0.5, 1.5, 0.5, 0.0], np.sqrt(2), 1
-    )
+    rhs["hamiltonian4d_rhs"] = hamiltonian_4d(0.0, [0.5, 1.5, 0.5, 0.0], np.sqrt(2), 1)
     rhs["poincare_derivatives_rhs"] = poincare_derivatives(0.0, [1.0, 0.0])
     rhs["poincare_dx_dt_rhs"] = poincare_dx_dt([0.5, 0.5], 0.0)
 
@@ -214,8 +230,13 @@ def ch06():
     from scipy.integrate import solve_ivp
 
     sol = solve_ivp(
-        homoclinic, (0.0, 5.0), [1.0, 0.0], args=(0.0,),
-        dense_output=True, rtol=1e-12, atol=1e-14,
+        homoclinic,
+        (0.0, 5.0),
+        [1.0, 0.0],
+        args=(0.0,),
+        dense_output=True,
+        rtol=1e-12,
+        atol=1e-14,
     )
     return {
         "homoclinic_rhs": homoclinic(0.0, [1.0, 0.0], 0.0),
@@ -229,8 +250,13 @@ def ch07():
     from scipy.integrate import solve_ivp
 
     sol = solve_ivp(
-        lienard, (0.0, 5.0), [1.0, 0.0], args=(1.0,),
-        dense_output=True, rtol=1e-12, atol=1e-14,
+        lienard,
+        (0.0, 5.0),
+        [1.0, 0.0],
+        args=(1.0,),
+        dense_output=True,
+        rtol=1e-12,
+        atol=1e-14,
     )
     return {
         "lienard_rhs": lienard(0.0, [1.0, 0.0], 1.0),
@@ -239,10 +265,97 @@ def ch07():
     }
 
 
+def ch08():
+    """ch08 基线：连续混沌系统右端、Euler 终态与短时高精度参考解。"""
+    from scipy.integrate import solve_ivp
+
+    p_bz = (3.1746e-5, 1, 0.0099, 2.4802e-5)
+    traj, _ = euler_fixed(rossler, [1.0, 1.0, 1.0], 0.01, 500)
+
+    def ref(func, u0, t_end, args=()):
+        sol = solve_ivp(func, (0.0, t_end), u0, args=args, dense_output=True,
+                        rtol=1e-12, atol=1e-14)
+        return sol.sol(t_end)
+
+    return {
+        "lorenz_rhs": lorenz(0.0, [0.0, 1.0, 1.05], 10, 2.667, 28),
+        "rossler_rhs": rossler(0.0, [1.0, 1.0, 1.0]),
+        "hpg_rhs": HPG(0.0, [1.0, 0.2, 2.0]),
+        "hpg2_rhs": HPG2(0.0, [1.5, 0.0]),
+        "food_chain_rhs": food_chain(0.0, [1.0, 0.5, 8.0]),
+        "bz_rhs": bz_reaction(0.0, [0.0, 0.0, 0.1], *p_bz),
+        "rossler_euler_last": traj[-1],
+        "lorenz_end1": ref(lorenz, [0.0, 1.0, 1.05], 1.0, (10, 2.667, 28)),
+        "rossler_end1": ref(rossler, [1.0, 1.0, 1.0], 1.0),
+        "hpg_end5": ref(HPG, [1.0, 0.2, 2.0], 5.0),
+        "hpg2_end5": ref(HPG2, [1.5, 0.0], 5.0),
+        "food_chain_end5": ref(food_chain, [1.0, 0.5, 8.0], 5.0),
+    }
+
+
+def ch09():
+    """ch09 基线：Leslie 矩阵 50 步终态与特征值。"""
+    L = np.array([[0, 3, 1], [0.3, 0, 0], [0, 0.5, 0]])
+    X0 = np.array([[1000], [2000], [3000]])
+    x50 = np.round(np.linalg.matrix_power(L, 50) @ X0).ravel()
+    eigvals = sorted(np.linalg.eig(L)[0].real.tolist())
+    return {"leslie_x50": x50, "leslie_eigvals": eigvals}
+
+
+def _henon_lyap_short(iterations, a=1.2, b=0.4):
+    """本地实现，避免 python/dynamics/maps.py 对已移除 attractors 模块的依赖。"""
+    x, y = 0.0, 0.0
+    u1, u2 = np.array([1.0, 0.0]), np.array([0.0, 1.0])
+    s1 = s2 = 0.0
+    for _ in range(iterations):
+        xn, yn = henon([x, y], a, b)
+        J = np.array([[-2 * a * x, 1], [b, 0]])
+        v1, v2 = J @ u1, J @ u2
+        n1 = np.linalg.norm(v1)
+        u1 = v1 / n1
+        u2 = v2 - np.dot(v2, u1) * u1
+        n2 = np.linalg.norm(u2)
+        u2 = u2 / n2
+        s1 += np.log(n1)
+        s2 += np.log(n2)
+        x, y = xn, yn
+    return [s1 / iterations, s2 / iterations]
+
+
+def ch10():
+    """ch10 基线：映射右端、蛛网迭代与短时 Lyapunov 指数。"""
+    X, Y = iterate_map_2d(henon, [0.3, 0.3], 10, 1.2, 0.4)
+    return {
+        "logistic_map_pts": [logistic_map(0.4, 4), logistic_map(0.99, 4)],
+        "cobweb_first10": cobweb_points(0.01, 4, 10),
+        "henon_rhs": henon([1.0, 0.5], 1.2, 0.4),
+        "henon_first10": [x for pair in zip(X, Y) for x in pair],
+        "lyap_short20": _henon_lyap_short(20),
+    }
+
+
+def ch11():
+    """ch11 基线：Julia / Mandelbrot 逃逸计数的抽样点。"""
+    J = julia_set(complex(0.9, 0.5))
+    _, _, Q = complex_set(50, 200, [-2, 2, -2, 2], "Mandelbrot")
+    return {
+        "julia_samples": [J[0, 0], J[100, 100], J[150, 50]],
+        "mandel_samples": [Q[100, 100], Q[100, 50], Q[150, 150], Q[50, 150]],
+    }
+
+
 def main():
     sections = {
-        "ch01": ch01(), "ch02": ch02(), "ch03": ch03(), "ch04": ch04(),
-        "ch06": ch06(), "ch07": ch07(),
+        "ch01": ch01(),
+        "ch02": ch02(),
+        "ch03": ch03(),
+        "ch04": ch04(),
+        "ch06": ch06(),
+        "ch07": ch07(),
+        "ch08": ch08(),
+        "ch09": ch09(),
+        "ch10": ch10(),
+        "ch11": ch11(),
     }
     for name, data in sections.items():
         lines = [

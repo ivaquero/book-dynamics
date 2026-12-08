@@ -368,6 +368,6 @@ Leslie 矩阵把这套结论用到年龄结构种群上：主导特征根的模�
 Leslie 模型的 50 年演化与稳定年龄分布（特征值/特征向量）由以下脚本复现（注意脚本沿用原书编号 `ch10`）：
 
 #companion(
-  "python/ch09_leslie.py",
-  "python/ch09_leslie_eig.py",
+  "julia/ch09_leslie.jl",
+  "julia/ch09_leslie_eig.jl",
 )

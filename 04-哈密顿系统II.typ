@@ -275,9 +275,9 @@ Poincaré 映射把连续时间的动力学折叠成离散迭代：闭轨对应�
 本章 Poincaré 映射、准周期与 Duffing 的图示由以下脚本生成：
 
 #companion(
-  "python/ch04_map_poincare.py",
-  "python/ch04_map_poincare_pts.py",
-  "python/ch04_hamiltonian2.py",
-  "python/ch04_eq_duffing.py",
-  "python/ch04_bif_duffing.py",
+  "julia/ch04_map_poincare.jl",
+  "julia/ch04_map_poincare_pts.jl",
+  "julia/ch04_hamiltonian2.jl",
+  "julia/ch04_eq_duffing.jl",
+  "julia/ch04_bif_duffing.jl",
 )

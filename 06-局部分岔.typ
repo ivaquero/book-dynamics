@@ -386,5 +386,5 @@ $ (C, frac(1, 20 C) ± sqrt((frac(1, 20 C))^2 + 0.1)) $
 本章同宿分岔的图示由以下脚本生成；Gröbner 基与 Buchberger 算法的演算可对照符号计算软件（如 SymPy 的 `groebner`）复算：
 
 #companion(
-  "python/ch06_bif_homoclinic.py",
+  "julia/ch06_bif_homoclinic.jl",
 )
