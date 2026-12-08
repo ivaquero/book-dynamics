@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from .dynamics.bifurcations import number_track
+from .dynamics.plot_style import use_book_style
 
 
 def prepare_bifurcation_data(h_range=(0, 1, 20), a_range=(0, 1, 20)):
@@ -34,6 +35,7 @@ def create_bifurcation_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, ax, image = create_bifurcation_plot()
     plt.show()
     return fig, ax, image

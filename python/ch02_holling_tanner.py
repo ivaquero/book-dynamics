@@ -2,7 +2,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import Holling_Tanner
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import Holling_Tanner
 
 
 def solve_holling_tanner_trajectory(initial_conditions, t_span, n_points=1000):
@@ -52,6 +53,7 @@ def create_holling_tanner_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, axes = create_holling_tanner_plot()
     plt.show()
     return fig, axes

@@ -1,7 +1,8 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .dynamics.attractors import logistic_map
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import logistic_map
 
 
 def prepare_feigenbaum_data(
@@ -48,6 +49,7 @@ def create_feigenbaum_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, ax = create_feigenbaum_plot()
     plt.show()
     return fig, ax

@@ -6,7 +6,7 @@ dynamical properties like Lyapunov exponents.
 
 import numpy as np
 
-from .attractors import logistic_map
+from .systems import logistic_map
 
 
 def cobweb_points(x_init, r, steps):

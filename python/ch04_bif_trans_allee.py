@@ -1,10 +1,12 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .dynamics.bifurcations import allee, arrows_param, stablity
+from .dynamics.bifurcations import allee, arrows_param, stability
+from .dynamics.plot_style import use_book_style
 
 
 def main():
+    use_book_style()
     x_range = [1, 2000]
     interval = 1
 
@@ -16,21 +18,21 @@ def main():
     zero_x_unstable, zero_y_unstable = [], []
 
     for a in a_array:
-        if stablity(a, allee, a):
+        if stability(a, allee, a):
             stable_x.append(a)
             stable_y.append(a)
         else:
             unstable_x.append(a)
             unstable_y.append(a)
 
-        if stablity(1000, allee, a):
+        if stability(1000, allee, a):
             stable_x.append(a)
             stable_y.append(1000)
         else:
             unstable_x.append(a)
             unstable_y.append(1000)
 
-        if stablity(0, allee, a):
+        if stability(0, allee, a):
             zero_x_stable.append(a)
             zero_y_stable.append(0)
         else:

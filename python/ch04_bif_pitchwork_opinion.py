@@ -3,7 +3,8 @@ import numpy as np
 from scipy.optimize import brentq
 from sympy import symbols
 
-from .dynamics.bifurcations import opinion, stablity
+from .dynamics.bifurcations import opinion, stability
+from .dynamics.plot_style import use_book_style
 
 
 def pitchwork(a_vals, x_vals):
@@ -25,7 +26,7 @@ def pitchwork(a_vals, x_vals):
             null_points[i] = brentq(opinion, x - 0.02, x + 0.02, args=(a,))
             # 0.01 is the spacing between 2 points with different sign -> 0.02 certainly
         for null_point in null_points:
-            if stablity(null_point, opinion, a):
+            if stability(null_point, opinion, a):
                 final_xs.append(a)
                 final_ys.append(null_point)
             else:
@@ -44,6 +45,7 @@ X = symbols("X")
 
 
 def main():
+    use_book_style()
     final_xs, final_ys, final_x, final_y = pitchwork(a_vals, x_vals)
 
     _, ax = plt.subplots()

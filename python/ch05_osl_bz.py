@@ -2,10 +2,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import bz_reaction
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import bz_reaction
 
 
 def main():
+    use_book_style()
     q, f, ϵ, δ = 3.1746e-5, 1, 0.0099, 2.4802e-5
     xyz_init = [0, 0, 0.1]
     t_span = [0, 50]

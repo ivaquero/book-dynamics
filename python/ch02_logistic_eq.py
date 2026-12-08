@@ -2,7 +2,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import logistic_eq
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import logistic_eq
 
 
 def solve_logistic_trajectory(x_init, t_span, n_points=1000):
@@ -46,6 +47,7 @@ def create_logistic_equation_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, ax = create_logistic_equation_plot()
     plt.show()
     return fig, ax

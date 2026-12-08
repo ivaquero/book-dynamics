@@ -1,7 +1,8 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .dynamics.attractors import iterate_map as ppen
+from .dynamics.plot_style import use_book_style
+from .dynamics.trajectory_solvers import iterate_map as ppen
 
 
 def prepare_logistic_map_data(
@@ -36,6 +37,7 @@ def create_logistic_map_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, ax = create_logistic_map_plot()
     plt.show()
     return fig, ax

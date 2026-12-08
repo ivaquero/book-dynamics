@@ -8,9 +8,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 
+from .systems import clarinet
 
-def arrows(ax, x, y, a=1, step=50, head_width=0.05, scale=30, color="black"):
-    """Draw arrows for vector field visualization.
+
+def arrows(ax, x, y, a=1, step=50, head_width=0.05, scale=30, color="black", func=None):
+    """Draw unit-ish arrows along a grid for a 2D system.
 
     Parameters
     ----------
@@ -21,7 +23,7 @@ def arrows(ax, x, y, a=1, step=50, head_width=0.05, scale=30, color="black"):
     y : array-like
         y-coordinates of arrow positions
     a : float, optional
-        System parameter for clarinet system, by default 1
+        System parameter passed to ``func``, by default 1
     step : int, optional
         Step size for arrow placement, by default 50
     head_width : float, optional
@@ -30,8 +32,12 @@ def arrows(ax, x, y, a=1, step=50, head_width=0.05, scale=30, color="black"):
         Arrow scaling factor, by default 30
     color : str, optional
         Arrow color, by default "black"
+    func : callable, optional
+        Right-hand side with signature ``func(t, z, a)``, by default the
+        clarinet system from :mod:`dynamics.systems`.
     """
-    from .systems import clarinet
+    if func is None:
+        func = clarinet
 
     dx, dy = [], []
     for x_, y_ in zip(x, y, strict=True):
@@ -250,9 +256,6 @@ def time_series_from_pulsed_factory(
 
         integrator = _default_integrator
 
-    # delayed import to avoid circulars; pulsed factory is in attractors
-    from .attractors import pulsed_FHN_factory
-
     if factory_func is None:
         factory_func = pulsed_FHN_factory
 
@@ -288,8 +291,6 @@ def draw_cobweb(ax, steps, x_init, r, color="b"):
     - `x_init` initial x value.
     - `r` logistic map parameter.
     """
-    from .attractors import logistic_map
-
     X, Y = [], []
     X.append(x_init)
     Y.append(0)
@@ -304,7 +305,9 @@ def draw_cobweb(ax, steps, x_init, r, color="b"):
         ax.plot(X[-2:], Y[-2:], color=color)
 
 
-def plot_hpg_3d_with_vectors(ax, x, y, z, dx, dy, dz, **plot_kwargs):
+def plot_hpg_3d_with_vectors(
+    ax, x, y, z, dx, dy, dz, arrow_start=100, arrow_step=400, **plot_kwargs
+):
     """Plot HPG 3D trajectory with vector field.
 
     Parameters
@@ -324,7 +327,7 @@ def plot_hpg_3d_with_vectors(ax, x, y, z, dx, dy, dz, **plot_kwargs):
         The plotted line object.
     """
     # Add quiver arrows at intervals
-    for i in range(100, len(x), 400):
+    for i in range(arrow_start, len(x), arrow_step):
         ax.quiver(x[i], y[i], z[i], dx[i], dy[i], dz[i], color="red")
 
     line = ax.plot(x, y, z, label="Limit Cycle of HPG", **plot_kwargs)
@@ -348,7 +351,9 @@ def plot_hpg2_phase_portraits(ax, trajectories, **plot_kwargs):
         ax.plot(x_traj, y_traj, **plot_kwargs)
 
 
-def plot_poincare_section(ax, X, **plot_kwargs):
+def plot_poincare_section(
+    ax, X, xlim=(-0.5, 1.5), ylim=(-0.5, 0.5), **plot_kwargs
+):
     """Plot Poincare section on given axes.
 
     Parameters
@@ -366,5 +371,5 @@ def plot_poincare_section(ax, X, **plot_kwargs):
         The plotted line object.
     """
     line = ax.plot(X[:, 0], X[:, 1], "r-", **plot_kwargs)
-    ax.set(xlabel="x", ylabel="y", xlim=(-0.5, 1.5), ylim=(-0.5, 0.5))
+    ax.set(xlabel="x", ylabel="y", xlim=xlim, ylim=ylim)
     return line

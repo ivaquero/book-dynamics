@@ -4,6 +4,7 @@ from matplotlib.animation import FuncAnimation
 from scipy.integrate import solve_ivp
 
 from .dynamics.bifurcations import hopf
+from .dynamics.plot_style import use_book_style
 from .dynamics.plotting import make_multi_traj_anim
 
 
@@ -45,6 +46,7 @@ def create_hopf_bifurcation_animation():
 
 def main():
     """Main function to create and display the animation."""
+    use_book_style()
     fig, ax, anim = create_hopf_bifurcation_animation()
     plt.show()
     return fig, ax, anim

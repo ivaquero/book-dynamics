@@ -1,10 +1,12 @@
 import numpy as np
 from scipy.integrate import odeint
 
-from .dynamics.attractors import poincare_dx_dt as dx_dt
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import poincare_dx_dt as dx_dt
 
 
 def main():
+    use_book_style()
     t = np.linspace(0, 9 * 2 * np.pi, 900000)
     xs = odeint(dx_dt, [1, 0], t)
 

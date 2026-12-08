@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from .dynamics.bifurcations import track_in_3D
+from .dynamics.plot_style import use_book_style
 
 
 def prepare_3d_bifurcation_data(n_points=20, r_range=None, k_range=None):
@@ -51,6 +52,7 @@ def create_3d_bifurcation_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, ax = create_3d_bifurcation_plot()
     plt.show()
     return fig, ax

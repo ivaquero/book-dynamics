@@ -3,7 +3,8 @@ import numpy as np
 from matplotlib.animation import ArtistAnimation
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import lienard
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import lienard
 
 t_span = [0, 20]
 t = np.arange(t_span[0], t_span[1], 0.1)
@@ -12,6 +13,7 @@ x0 = [1, 0]
 
 
 def main():
+    use_book_style()
     fig, ax = plt.subplots()
 
     my_images = []

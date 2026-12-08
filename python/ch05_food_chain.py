@@ -2,10 +2,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import food_chain
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import food_chain
 
 
 def main():
+    use_book_style()
     _a1, _a2 = 5, 0.1
     _b1, _b2 = 3, 2
     _d1, _d2 = 0.4, 0.01

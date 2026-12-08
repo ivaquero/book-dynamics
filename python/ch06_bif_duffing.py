@@ -2,10 +2,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import duffing
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import duffing
 
 
 def main():
+    use_book_style()
     α, β, ω, γ = 1, -1, 1.25, 0.5
     k = 0.3
 

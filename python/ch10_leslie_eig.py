@@ -1,8 +1,11 @@
 import numpy as np
 from numpy.linalg import eig
 
+from .dynamics.plot_style import use_book_style
+
 
 def main():
+    use_book_style()
     L = np.array([[0, 3, 1], [0.3, 0, 0], [0, 0.5, 0]])
 
     dL, VL = eig(L)

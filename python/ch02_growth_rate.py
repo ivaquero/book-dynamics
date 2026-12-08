@@ -1,8 +1,9 @@
 import matplotlib.pyplot as plt
 
-from .dynamics.attractors import lotka_volterra
 from .dynamics.integrators import euler_fixed
+from .dynamics.plot_style import use_book_style
 from .dynamics.plotting import gen_mesh, vector_field
+from .dynamics.systems import lotka_volterra
 
 
 def prepare_growth_rate_data(xy_range=None, n_points=15):
@@ -54,6 +55,7 @@ def create_growth_rate_comparison_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, axes = create_growth_rate_comparison_plot()
     plt.show()
     return fig, axes

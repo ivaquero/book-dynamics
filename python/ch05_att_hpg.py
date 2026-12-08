@@ -1,14 +1,15 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .dynamics.attractors import (
+from .dynamics.plot_style import use_book_style
+from .dynamics.plotting import plot_hpg2_phase_portraits, plot_hpg_3d_with_vectors
+from .dynamics.trajectory_solvers import (
     compute_hpg_derivatives,
     prepare_hpg2_initial_conditions,
     prepare_hpg_initial_conditions,
     solve_hpg2_trajectories,
     solve_hpg_trajectory,
 )
-from .dynamics.plotting import plot_hpg2_phase_portraits, plot_hpg_3d_with_vectors
 
 
 def create_hpg_plot():
@@ -42,6 +43,7 @@ def create_hpg_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, axes = create_hpg_plot()
     plt.show()
     return fig, axes

@@ -1,11 +1,13 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .dynamics.bifurcations import lac, stablity
+from .dynamics.bifurcations import lac, stability
+from .dynamics.plot_style import use_book_style
 from .dynamics.plotting import arrows_with_r
 
 
 def main():
+    use_book_style()
     x_range = [0.001, 10]
     X = np.linspace(x_range[0], x_range[1], 2000)
     a = 0.006
@@ -17,7 +19,7 @@ def main():
     unstable_y = []
 
     for ri, x in zip(r, X, strict=True):
-        if stablity(x, lac, a, ri):
+        if stability(x, lac, a, ri):
             stable_x.append(ri)
             stable_y.append(x)
         else:

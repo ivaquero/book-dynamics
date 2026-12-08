@@ -10,6 +10,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
+from .dynamics.plot_style import use_book_style
+
 R_NOMINAL = 3.8
 X_FIXED = 1 - 1 / R_NOMINAL
 LAMBDA_U = R_NOMINAL * (1 - 2 * X_FIXED)
@@ -44,6 +46,7 @@ def run(x0, n_free, n_ctrl, dr_max):
 
 
 def main():
+    use_book_style()
     rng = np.random.default_rng(42)
     x, dr, captured = run(rng.uniform(0.3, 0.7), N_FREE, N_CTRL, DR_MAX)
     print(

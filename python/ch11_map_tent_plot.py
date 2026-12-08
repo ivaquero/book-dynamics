@@ -1,8 +1,11 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
+from .dynamics.plot_style import use_book_style
+
 
 def main():
+    use_book_style()
     μ = 2
 
     X1 = np.linspace(0, 0.5, 100, endpoint=True)

@@ -36,18 +36,13 @@ def euler(t, tmax, y, func_dx, step=1.0):
     return ys
 
 
-def dx(t, y):
-    """Test derivative function (legacy)."""
-    return y
-
-
 def euler_fixed(func, z0, step_size, n_steps, t0=0.0):
     """Simple fixed-step explicit Euler integrator.
 
     Parameters
     ----------
     func : callable
-        Function to integrate. May have signature f(t, z) or f(z).
+        Right-hand side with signature ``func(t, z)``.
     z0 : array-like
         Initial state (scalar or vector)
     step_size : float
@@ -71,40 +66,11 @@ def euler_fixed(func, z0, step_size, n_steps, t0=0.0):
     for i in range(n_steps):
         traj[i] = z
         times[i] = t
-        try:
-            dz = func(t, z)
-        except TypeError:
-            dz = func(z)
-        dz = np.asarray(dz, dtype=float)
+        dz = np.asarray(func(t, z), dtype=float)
         z = z + step_size * dz
         t += step_size
 
     return traj, times
-
-
-def euler_1d(func, x0, step_size, n_steps, t0=0.0):
-    """Convenience wrapper for scalar state.
-
-    Parameters
-    ----------
-    func : callable
-        Derivative function
-    x0 : float
-        Initial value
-    step_size : float
-        Time step size
-    n_steps : int
-        Number of steps
-    t0 : float, optional
-        Initial time, by default 0.0
-
-    Returns
-    -------
-    tuple
-        (traj, times) for scalar state
-    """
-    traj, times = euler_fixed(func, [x0], step_size, n_steps, t0=t0)
-    return traj.ravel(), times
 
 
 def euler_delay(func, x0, step_size, n_steps, tau, history_value=0.5, *args, **kwargs):

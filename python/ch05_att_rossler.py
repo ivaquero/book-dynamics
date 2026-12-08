@@ -1,7 +1,8 @@
 import matplotlib.pyplot as plt
 
-from .dynamics.attractors import rossler
 from .dynamics.integrators import euler_fixed
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import rossler
 
 
 def solve_rossler_trajectory(initial_conditions=None, dt=0.01, step_count=50000):
@@ -87,6 +88,7 @@ def create_rossler_plot(
 
 def main():
     """Main function to generate Rossler attractor plot."""
+    use_book_style()
     _fig, _ax, _line = create_rossler_plot()
     plt.show()
 

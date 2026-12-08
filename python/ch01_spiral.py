@@ -2,8 +2,9 @@ from functools import partial
 
 import matplotlib.pyplot as plt
 
-from .dynamics.attractors import clarinet
 from .dynamics.integrators import euler_fixed
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import clarinet
 
 
 def solve_trajectory(f, xy_init, step_size, period, integrator=euler_fixed):
@@ -51,6 +52,7 @@ def create_spiral_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, ax = create_spiral_plot()
     plt.show()
     return fig, ax

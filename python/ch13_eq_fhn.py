@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from .dynamics.integrators import euler_fixed
+from .dynamics.plot_style import use_book_style
 from .dynamics.plotting import time_series_from_pulsed_factory
 
 ts = np.arange(0, 4, 0.01)
@@ -18,6 +19,7 @@ def run_fhn(start_puls, stop_puls, recover_puls):
 
 
 def main():
+    use_book_style()
     _, axes = plt.subplots(1, 2, constrained_layout=1)
 
     v, w, i_ext = run_fhn(1, 1.20, 0.01)  # noqa: RUF059

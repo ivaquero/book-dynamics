@@ -1,8 +1,9 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .dynamics.attractors import solve_poincare_trajectory
+from .dynamics.plot_style import use_book_style
 from .dynamics.plotting import plot_poincare_section
+from .dynamics.trajectory_solvers import solve_poincare_trajectory
 
 
 def create_poincare_plot():
@@ -25,6 +26,7 @@ def create_poincare_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, ax = create_poincare_plot()
     plt.show()
     return fig, ax

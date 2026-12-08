@@ -2,7 +2,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import lorenz
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import lorenz
 
 
 def solve_lorenz_trajectory(xyz_init, t_span, params=(10, 2.667, 28), n_points=10_000):
@@ -49,6 +50,7 @@ def create_lorenz_attractor_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, ax = create_lorenz_attractor_plot()
     plt.show()
     return fig, ax

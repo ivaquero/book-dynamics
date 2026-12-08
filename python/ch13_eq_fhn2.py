@@ -1,8 +1,9 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .dynamics.attractors import pulsed_FHN_factory
 from .dynamics.integrators import euler_fixed
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import pulsed_FHN_factory
 
 ts = np.arange(0, 4, 0.01)
 
@@ -19,6 +20,7 @@ def run_fhn(start_puls, stop_puls, recover_puls):
 
 
 def main():
+    use_book_style()
     fig, axes = plt.subplots(1, 2, constrained_layout=1)  # noqa: RUF059
 
     v, w, i_ext = run_fhn(0, 4, 0.01)  # noqa: RUF059

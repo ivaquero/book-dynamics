@@ -1,7 +1,8 @@
 import matplotlib.pyplot as plt
 
-from .dynamics.attractors import henon
 from .dynamics.maps import iterate_map_2d
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import henon
 
 
 def prepare_henon_data(a=1.2, b=0.4, num_iterations=10000, warmup_iterations=100):
@@ -40,6 +41,7 @@ def create_henon_map_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, ax = create_henon_map_plot()
     plt.show()
     return fig, ax

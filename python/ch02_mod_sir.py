@@ -2,10 +2,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import SIR
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import SIR
 
 
 def main():
+    use_book_style()
     t_span = [0, 50]
     t = np.linspace(t_span[0], t_span[1], 5000)
 

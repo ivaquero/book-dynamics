@@ -3,8 +3,9 @@ import numpy as np
 from matplotlib.animation import FuncAnimation
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import clarinet
+from .dynamics.plot_style import use_book_style
 from .dynamics.plotting import make_multi_traj_anim
+from .dynamics.systems import clarinet
 
 
 def prepare_clarinet_initial_conditions(
@@ -65,6 +66,7 @@ def create_clarinet_animation():
 
 def main():
     """Main function to create and display the animation."""
+    use_book_style()
     fig, ax, anim = create_clarinet_animation()
     plt.show()
     return fig, ax, anim

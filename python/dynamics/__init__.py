@@ -1,6 +1,6 @@
 """跨章共享的动力系统实现。
 
-- ``attractors``：吸引子（Lorenz、Rössler、BZ 反应等）
+- ``systems``：系统定义（Lorenz、Rössler、FHN、遗传开关、化学振荡等）
 - ``bifurcations``：分岔图与参数扫描
 - ``fractals``：Julia 集、Mandelbrot 集等分形
 - ``maps``：离散映射（logistic、Hénon、tent 等）

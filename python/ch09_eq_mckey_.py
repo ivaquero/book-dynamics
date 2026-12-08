@@ -3,8 +3,9 @@ from functools import partial
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .dynamics.attractors import mckey_glass
 from .dynamics.integrators import euler_delay
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import mckey_glass
 
 n_list = np.arange(0, 0.5, 0.01)
 τ_list = np.arange(0, 0.5, 0.01)
@@ -13,6 +14,7 @@ L, Vmax = 6, 16
 
 
 def main():
+    use_book_style()
     matrix = np.zeros((len(n_list), len(τ_list)))
 
     step_size = ts[1] - ts[0]

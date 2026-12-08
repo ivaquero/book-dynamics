@@ -2,7 +2,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import duffing_simple
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import duffing_simple
 
 
 def solve_duffing_trajectory(initial_conditions, t_span, epsilon=0.01, n_points=2000):
@@ -51,6 +52,7 @@ def create_duffing_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, ax = create_duffing_plot()
     plt.show()
     return fig, ax

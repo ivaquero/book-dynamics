@@ -2,8 +2,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import lotka_volterra
+from .dynamics.plot_style import use_book_style
 from .dynamics.plotting import gen_mesh, vector_field
+from .dynamics.systems import lotka_volterra
 
 
 def prepare_lotka_volterra_data(coefs=None, xy_range=None, n_points=20):
@@ -99,6 +100,7 @@ def create_lotka_volterra_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, axes = create_lotka_volterra_plot()
     plt.show()
     return fig, axes

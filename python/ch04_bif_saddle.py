@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FuncAnimation
 
+from .dynamics.plot_style import use_book_style
 from .dynamics.plotting import make_param_anim
 
 xmin, xmax = -4, 4
@@ -15,6 +16,7 @@ def compute_xy_for_param(mu):
 
 
 def main():
+    use_book_style()
     fig, ax = plt.subplots()
 
     ax.plot([xmin, xmax], [0, 0], "m")

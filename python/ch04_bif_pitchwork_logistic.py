@@ -3,7 +3,8 @@ import numpy as np
 from scipy.optimize import brentq
 from sympy import symbols
 
-from .dynamics.bifurcations import logistic, stablity
+from .dynamics.bifurcations import logistic, stability
+from .dynamics.plot_style import use_book_style
 
 
 def bifurcation(a_values=None, h_values=None, x_values=None):
@@ -37,7 +38,7 @@ def bifurcation(a_values=None, h_values=None, x_values=None):
                 else:
                     null_points[ind] = x
             for null_point in null_points:
-                if stablity(null_point, logistic, h, a):
+                if stability(null_point, logistic, h, a):
                     x_s.append(h)
                     y_s.append(null_point)
                 else:
@@ -54,6 +55,7 @@ X = symbols("X", nonzero=True)
 
 
 def main():
+    use_book_style()
     final_xs, final_ys, final_x, final_y = bifurcation()
 
     _, ax = plt.subplots()

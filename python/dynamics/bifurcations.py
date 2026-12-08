@@ -99,7 +99,7 @@ def track_in_3D(rs, ks):
             equilibria = solve(r * (1 - X / k) - X / (1 + X**2), X)
             equilibria_vals = [float(e) for e in equilibria] if equilibria else [0.0]
             for x in equilibria_vals:
-                if stablity(x, budworm, k, r):
+                if stability(x, budworm, k, r):
                     stable_points[0].append(k)
                     stable_points[1].append(r)
                     stable_points[2].append(x)
@@ -211,7 +211,7 @@ def allee(X, a):
     return 0.1 * X * (1 - X / 1000) * (X / a - 1)
 
 
-def stablity(
+def stability(
     X_init, func, *func_args, perturbation=0.01, time_interval=0.01, iterations=100
 ):
     """Test stability of equilibrium point.

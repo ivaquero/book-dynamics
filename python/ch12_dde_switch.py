@@ -11,6 +11,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.special import lambertw
 
+from .dynamics.plot_style import use_book_style
+
 TAU_STABLE = 1.0
 TAU_UNSTABLE = 2.0
 DT = 0.002
@@ -20,8 +22,8 @@ OUT = Path(__file__).resolve().parent.parent / "images" / "ch12" / "dde-switch.s
 
 def solve_steps(tau, t_end, dt):
     """用时间步法（分段 Euler）求解 x' = -x(t - tau)，历史函数取 x = 1。"""
-    n = int(round(t_end / dt))
-    n_tau = int(round(tau / dt))
+    n = round(t_end / dt)
+    n_tau = round(tau / dt)
     x = np.ones(n + 1)
     for i in range(1, n + 1):
         past = x[max(i - n_tau, 0)]
@@ -30,6 +32,7 @@ def solve_steps(tau, t_end, dt):
 
 
 def main():
+    use_book_style()
     tau = np.linspace(0.05, 4.0, 800)
     root = lambertw(-tau) / tau
 

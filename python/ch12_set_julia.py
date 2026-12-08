@@ -1,7 +1,8 @@
 import matplotlib.pyplot as plt
 from matplotlib import cm
 
-from .dynamics.attractors import julia_set
+from .dynamics.fractals import julia_set
+from .dynamics.plot_style import use_book_style
 
 
 def prepare_julia_set_data(complex_constant=complex(0.9, 0.5)):
@@ -31,6 +32,7 @@ def create_julia_set_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, ax = create_julia_set_plot()
     plt.show()
     return fig, ax

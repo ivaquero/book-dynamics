@@ -3,9 +3,11 @@ import numpy as np
 from matplotlib import colors
 
 from .dynamics.bifurcations import number_track
+from .dynamics.plot_style import use_book_style
 
 
 def main():
+    use_book_style()
     n_points = 20
     r_range = [0, 0.6]
     k_range = [0, 40]

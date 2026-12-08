@@ -1,10 +1,12 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .dynamics.attractors import hamiltonian_fun
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import hamiltonian_fun
 
 
 def main():
+    use_book_style()
     xlist = np.linspace(-10.0, 10.0, 100)
     ylist = np.linspace(-4.0, 4.0, 100)
     X, Y = np.meshgrid(xlist, ylist)

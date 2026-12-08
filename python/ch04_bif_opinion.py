@@ -3,9 +3,11 @@ import numpy as np
 from scipy.optimize import brentq
 
 from .dynamics.bifurcations import opinion
+from .dynamics.plot_style import use_book_style
 
 
 def main():
+    use_book_style()
     a = 1.3
     x = np.arange(-1, 1, 0.01)
 

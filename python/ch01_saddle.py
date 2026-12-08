@@ -3,6 +3,7 @@ import numpy as np
 from scipy import integrate, linalg
 
 from .dynamics.bifurcations import pillar
+from .dynamics.plot_style import use_book_style
 from .dynamics.plotting import derivatives, gen_mesh, vector_field
 
 
@@ -90,6 +91,7 @@ def create_saddle_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, axes = create_saddle_plot()
     plt.show()
     return fig, axes

@@ -1,6 +1,9 @@
 #import "lib/lib.typ": *
 #show: chapter-style.with(title: "离散型混沌", info: info)
 
+一维映射就足以产生混沌，这是本章与第 8 章的根本差别：连续系统至少需要三维，离散系统只需一个变量加一个非线性项。帐篷映射最好算——分段线性、斜率恒为二，周期点与不变密度都能显式写出；Logistic 映射最好看——光滑单峰，参数$r$从一至四依次给出稳定定态、倍周期级联、周期窗口与混沌，而它只是第 2 章逻辑方程的离散版本。
+本章的主线是把"混沌"变成一个可计算的量：周期$N$的固定点由$F^N$的不动点计数，倍周期间距之比趋于普适常数$δ$，对初值的敏感程度由 Lyapunov 指数$λ$给出符号判据。各态历经一节说明为什么长期平均可以替代时间平均，章末的 Gauss 映射与 Hénon 映射则把图像推到二维与可逆情形。
+
 = 图的迭代
 <图的迭代>
 
@@ -23,6 +26,7 @@ $
   image("images/ch11/tent.png", width: 40%),
   caption: "帐篷映射",
 )
+#genby("python/ch11_map_tent_plot.py")
 
 #strong[数值迭代]：由
 
@@ -36,6 +40,7 @@ $ x_(n+1) = T(x_n) $
   image("images/ch11/cobweb.svg", width: 60%),
   caption: "蛛网图",
 )
+#genby("python/ch11_cobweb.py")
 
 == 周期 1 固定点
 <周期-1-固定点>
@@ -113,6 +118,7 @@ $ x_(n+1) = f_μ (x_n) $
   image("images/ch11/logistic.png", width: 40%),
   caption: "Logistic 映射",
 )
+#genby("python/ch11_map_logistic.py")
 
 与帐篷图一样，对于参数$μ$的不同值，可进行简单的数值和图迭代。为了找到周期
 1 点，有必要求解由以下给出的方程。
@@ -243,6 +249,7 @@ $ L = lim_(n → ∞)(1 / n sum ln |T^' (x_i)|) = ln μ $
   image("images/ch11/logistic-lyapunov.png", width: 60%),
   caption: "Lyapunov 指数",
 )
+#genby("python/ch11_ind_lyapunov.py")
 
 #example[
   帐篷映射$T(x) = 2 x$（$x ≤ 1 slash 2$）与$T(x) = 2(1 - x)$（$x > 1 slash 2$），除顶点外处处$|T'(x)| = 2$。于是 Lyapunov 指数
@@ -344,12 +351,19 @@ $ bold(J) = mat(delim: "[", - 2 α x, 1; β, 0) $
   image("images/ch11/henon-map.svg", width: 60%),
   caption: "Hénon 映射",
 )
+#genby("python/ch11_map_henon.py")
 
 #example[
   求 $α = 1.2$和$β = 0.4$时，Hénon 映射的 Lyapunov 指数。
 
   在这些情况下，初始条件的选择是很重要的，因为有些轨道是无界的，会移动到无穷大。必须从这个映射的吸引盆（basin of attraction）内的点开始。但对于 Hénon 映射来说，在$α$的参数值范围内，不同的混沌吸引子可同时存在，这个系统在某些参数值上也会出现滞后现象（hysteresis）。
 ]
+
+= 本章小结
+<本章小结>
+
+本章给出三个可操作的指标。周期$N$固定点的稳定性由$(F^N)'$的模判定，倍周期分岔发生在$(F^N)' = -1$处；相邻分岔参数之比趋于 Feigenbaum 常数，且该常数与映射的具体形式无关，只依赖映射在极大值点附近的阶数；Lyapunov 指数$λ = lim_(n→∞) (1 / n) sum_(k = 0)^(n - 1) ln |F^'(x_k)|$为正即混沌，为零对应分岔点，为负对应稳定周期。
+映射与连续系统的关系不止类比：Poincaré 截面把一个流的动力学压缩成映射（第 4、8 章），因此本章的结论反过来解释了连续系统中的混沌；Hénon 映射在保留 Logistic 的折叠结构的同时引入面积收缩，是从一维迭代通往奇怪吸引子的最短路径。各态历经一节则提醒：$λ$与不变密度都是长期量，有限样本上的估计需要按第 16 章的误差阶去核对。
 
 #chapterbib("10-离散型混沌.typ")
 
@@ -363,6 +377,7 @@ $ bold(J) = mat(delim: "[", - 2 α x, 1; β, 0) $
 + 【进阶】叙述"周期 3 意味着混沌"（Li–Yorke 定理）的结论，并解释为什么出现一个周期 3 点，就必然同时存在所有周期的周期点。
 + 【进阶】对 Hénon 映射$x_(n+1) = 1 - a x_n^2 + y_n$、$y_(n+1) = b x_n$，求 Jacobian 的行列式，说明它为什么与$(x, y)$无关；再据此解释面积收缩与吸引子的分形维数之间的关系。
 
++ 【挑战】编写脚本统计$F^n$的不动点个数（$n = 1, ..., 6$），分别对斜率为 2 的帐篷映射与$r = 4$的 Logistic 映射做数值计数，验证个数为$2^n$；再对两者画出 Lyapunov 指数随参数的曲线，解释为什么帐篷映射的$λ = ln 2$与参数无关，而 Logistic 要到$r = 4$才达到$ln 2$。
 = 配套代码
 
 本章帐篷映射、逻辑映射、Feigenbaum 常数与 Lyapunov 指数的数值图示由以下脚本生成（脚本沿用原书编号 `ch11`）：

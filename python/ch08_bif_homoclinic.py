@@ -3,7 +3,8 @@ import numpy as np
 from matplotlib.animation import ArtistAnimation
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import homoclinic
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import homoclinic
 
 x0 = [1, 0]
 t_span = [0, 200]
@@ -12,6 +13,7 @@ Cs = np.arange(-0.2, 0.2, 0.01)
 
 
 def main():
+    use_book_style()
     fig, ax = plt.subplots()
 
     my_images = []

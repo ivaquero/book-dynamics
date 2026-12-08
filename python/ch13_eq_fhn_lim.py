@@ -2,12 +2,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import fhn_lim_derivatives
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import fhn_lim_derivatives
 
 θ, ω, γ, ϵ = 0.14, 0.112, 2.54, 0.01
 
 
 def main():
+    use_book_style()
     x0 = [0.5, 0.09]
     t_span = [0, 100]
     sol = solve_ivp(fhn_lim_derivatives, t_span, x0, dense_output=True)

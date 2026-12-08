@@ -1,9 +1,11 @@
 import matplotlib.pyplot as plt
 
-from .dynamics.attractors import complex_set
+from .dynamics.fractals import complex_set
+from .dynamics.plot_style import use_book_style
 
 
 def main():
+    use_book_style()
     num_iter = 50
     n_points = 1000
     X0 = [-2, 2, -2, 2]

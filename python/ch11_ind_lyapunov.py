@@ -1,8 +1,11 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
+from .dynamics.plot_style import use_book_style
+
 
 def main():
+    use_book_style()
     n_points = 16_000
     result = []
     λs = []

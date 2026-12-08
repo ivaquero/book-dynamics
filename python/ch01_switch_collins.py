@@ -1,8 +1,9 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .dynamics.attractors import collins
+from .dynamics.plot_style import use_book_style
 from .dynamics.plotting import gen_mesh, vector_field
+from .dynamics.systems import collins
 
 
 def prepare_vector_field_data(xy_range=(0, 5, 0, 5), n_points=10, system_func=collins):
@@ -42,6 +43,7 @@ def create_switch_collins_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, ax = create_switch_collins_plot()
     plt.show()
     return fig, ax

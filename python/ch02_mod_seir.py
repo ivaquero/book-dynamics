@@ -2,10 +2,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .dynamics.attractors import SEIR
+from .dynamics.plot_style import use_book_style
+from .dynamics.systems import SEIR
 
 
 def main():
+    use_book_style()
     ρs = [1, 0.6, 0.4]
     seir_inits = [[999999, 0, 1, 0], [999999, 0, 1, 0], [999999, 0, 1, 0]]
     t_span = [0, 800]

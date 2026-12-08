@@ -4,9 +4,11 @@ from matplotlib.animation import ArtistAnimation
 from scipy.integrate import solve_ivp
 
 from .dynamics.bifurcations import snic
+from .dynamics.plot_style import use_book_style
 
 
 def main():
+    use_book_style()
     my_images = []
     t_span = [0, 200]
     t = np.arange(0, 200, 0.01)

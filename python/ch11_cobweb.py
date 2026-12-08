@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 
 from .dynamics.maps import prepare_cobweb_data
+from .dynamics.plot_style import use_book_style
 from .dynamics.plotting import draw_cobweb
 
 
@@ -46,6 +47,7 @@ def create_cobweb_plot():
 
 def main():
     """Main function to create and display the plot."""
+    use_book_style()
     fig, axes = create_cobweb_plot()
     plt.show()
     return fig, axes

@@ -4,9 +4,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FuncAnimation
 
-from .dynamics.attractors import mckey_glass
 from .dynamics.integrators import euler_delay
+from .dynamics.plot_style import use_book_style
 from .dynamics.plotting import make_multi_traj_anim
+from .dynamics.systems import mckey_glass
 
 ts = np.arange(0, 10, 0.01)
 τ = 0.2
@@ -25,6 +26,7 @@ def compute_trajs_for_param(n):
 
 
 def main():
+    use_book_style()
     fig, ax = plt.subplots()
 
     animate = make_multi_traj_anim(
