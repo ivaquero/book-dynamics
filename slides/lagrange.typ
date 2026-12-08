@@ -1,4 +1,4 @@
-#import "lib/lib.typ": *
+#import "../lib/lib.typ": *
 #show: touying-quick.with(
   title: "拉格朗日插值在羊群追踪中的应用",
   subtitle: "目标跟踪系列课程第1讲",
@@ -25,7 +25,7 @@
 
   #[
     #figure(
-      image("images/slides/grid.png", width: 100%),
+      image("../images/slides/grid.png", width: 100%),
       caption: "动物的运动轨迹",
       supplement: none,
     )
@@ -50,7 +50,7 @@
 
   #[
     #figure(
-      image("images/slides/interp-lagrange-5.png", width: 90%),
+      image("../images/slides/interp-lagrange-5.png", width: 90%),
       caption: none,
     )
   ]
@@ -62,7 +62,7 @@
 
 == Vandermonde 矩阵
 
-#let lagrange = csv("images/slides/lagrange.csv")
+#let lagrange = csv("../images/slides/lagrange.csv")
 
 #[
   #set text(size: 18pt)
@@ -128,15 +128,15 @@ $
 
 #sgrid(
   figure(
-    image("images/slides/interp-lagrange-51.png", width: 100%),
+    image("../images/slides/interp-lagrange-51.png", width: 100%),
     caption: "拉格朗日基1",
   ),
   figure(
-    image("images/slides/interp-lagrange-52.png", width: 100%),
+    image("../images/slides/interp-lagrange-52.png", width: 100%),
     caption: "拉格朗日基2",
   ),
   figure(
-    image("images/slides/interp-lagrange-53.png", width: 100%),
+    image("../images/slides/interp-lagrange-53.png", width: 100%),
     caption: "拉格朗日基3",
   ),
   columns: (200pt,) * 3,
@@ -146,11 +146,11 @@ $
 
 #sgrid(
   figure(
-    image("images/slides/interp-lagrange-54.png", width: 100%),
+    image("../images/slides/interp-lagrange-54.png", width: 100%),
     caption: "拉格朗日基4",
   ),
   figure(
-    image("images/slides/interp-lagrange-55.png", width: 100%),
+    image("../images/slides/interp-lagrange-55.png", width: 100%),
     caption: "拉格朗日基5",
   ),
   columns: (200pt,) * 2,
@@ -170,15 +170,15 @@ $
 
 #sgrid(
   figure(
-    image("images/slides/interp-lagrange-5x1.png", width: 100%),
+    image("../images/slides/interp-lagrange-5x1.png", width: 100%),
     caption: "基函数1+2",
   ),
   figure(
-    image("images/slides/interp-lagrange-5x2.png", width: 100%),
+    image("../images/slides/interp-lagrange-5x2.png", width: 100%),
     caption: "基函数1+2+3+4",
   ),
   figure(
-    image("images/slides/interp-lagrange-5y.png", width: 100%),
+    image("../images/slides/interp-lagrange-5y.png", width: 100%),
     caption: "插值多项式",
   ),
   columns: (240pt,) * 3,
@@ -237,7 +237,7 @@ $
   + 代入数据点纵坐标$y_i$，计算插值多项式
 
   #figure(
-    image("images/slides/interp-lagrange-5yy.png", width: 100%),
+    image("../images/slides/interp-lagrange-5yy.png", width: 100%),
     caption: none,
   )
 ])
@@ -260,7 +260,7 @@ $
 
   #[
     #figure(
-      image("images/slides/py.png", width: 90%),
+      image("../images/slides/py.png", width: 90%),
       caption: none,
     )
   ]
