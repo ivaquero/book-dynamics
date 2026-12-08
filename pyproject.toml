@@ -2,16 +2,16 @@
 name = "book-dynamics"
 version = "0.1.0"
 description = "《动力系统入门》配套代码"
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 dependencies = [
-  "matplotlib>=3.8",
-  "numpy>=1.26",
-  "scipy>=1.11",
-  "sympy>=1.12",
+  "matplotlib>=3.11.2",
+  "numpy>=2.5.5",
+  "scipy>=1.18.1",
+  "sympy>=1.14.0",
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
+test = ["pytest>=9.2.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -19,7 +19,7 @@ testpaths = ["tests"]
 [tool.ruff]
 fix = true
 fix-only = true
-target-version = "py311"
+target-version = "py314"
 line-length = 88
 
 [tool.ruff.format]

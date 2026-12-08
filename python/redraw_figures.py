@@ -49,7 +49,7 @@ def fig_fhn():
     ax.set(xlabel="u", ylabel="v", xlim=(-0.5, 1.5), ylim=(0, 0.3))
     x = np.arange(-0.5, 1.5, 0.01)
     ax.plot(x, x / gamma, "b--", x, -x * (x - theta) * (x - 1) + omega, "b--")
-    finish(fig, "ch13/fitzhugh-nagumo.svg")
+    finish(fig, "fitzhugh-nagumo.svg")
 
 
 def fig_henon():
@@ -61,7 +61,7 @@ def fig_henon():
     fig, ax = plt.subplots(figsize=(4, 4))
     ax.plot(xs, ys, "b.", ms=1)
     ax.set(xlabel="x", ylabel="y")
-    finish(fig, "ch11/henon-map.svg")
+    finish(fig, "henon-map.svg")
 
 
 def fig_cobweb():
@@ -82,7 +82,7 @@ def fig_cobweb():
         ax.plot([x, x], [x, y], color="b")
         ax.plot([x, y], [y, y], color="b")
         x = y
-    finish(fig, "ch11/cobweb.svg")
+    finish(fig, "cobweb.svg")
 
 
 def fig_logistic_bif():
@@ -100,7 +100,7 @@ def fig_logistic_bif():
             pts.append((mu, x))
     pts = np.array(pts)
     ax.plot(pts[:, 0], pts[:, 1], ".", ms=0.4, color="red", alpha=0.7, linestyle="none")
-    finish(fig, "ch11/bif-logistic.svg")
+    finish(fig, "bif-logistic.svg")
 
 
 def fig_gaussian():
@@ -116,7 +116,7 @@ def fig_gaussian():
         for _ in range(30):
             x = np.exp(-alpha * x * x) + beta
             ax.plot(beta, x, ",", color="red", alpha=0.6)
-    finish(fig, "ch11/gaussian-map.svg")
+    finish(fig, "gaussian-map.svg")
 
 
 def fig_lienard():
@@ -128,7 +128,7 @@ def fig_lienard():
     fig, ax = plt.subplots(figsize=(4, 4))
     ax.plot(X[:, 0], X[:, 1], "r-")
     ax.set(xlim=(-1.5, 1.5), ylim=(-5, 5), title="Liénard system")
-    finish(fig, "ch08/lienard-big-pm.svg")
+    finish(fig, "lienard-big-pm.svg")
 
 
 def fig_homoclinic():
@@ -140,7 +140,7 @@ def fig_homoclinic():
     fig, ax = plt.subplots(figsize=(4, 4))
     ax.plot(X[:, 0], X[:, 1], "r-")
     ax.set(xlim=(-1.25, 1.25), ylim=(-1, 1), title="Homoclinic Bifurcation")
-    finish(fig, "ch07/bif-homoclinic.svg")
+    finish(fig, "bif-homoclinic.svg")
 
 
 def fig_mandelbrot_boundary():
@@ -159,7 +159,7 @@ def fig_mandelbrot_boundary():
     # 坐标轴（原点处）
     ax.axhline(0, color="k", lw=0.8)
     ax.axvline(0, color="k", lw=0.8)
-    finish(fig, "ch12/mandelbrot-boundary.svg")
+    finish(fig, "mandelbrot-boundary.svg")
 
 
 if __name__ == "__main__":

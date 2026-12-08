@@ -94,7 +94,7 @@ $ z_(n+1) = z_n^2 $
 设$c = -0.5 + 0.3 i$，Julia 集$J(-0.5, 0.3)$定义了有界和无界轨道的边界。从$J(-0.5, 0.3)$集内$z_0 = 0 + 0 i$处开始的轨道仍然是有界的，而从$J(-0.5, 0.3)$集外$z = -1 - i$处开始的轨道是无界的。
 
 #figure(
-  image("images/ch12/julia-set.png", width: 80%),
+  image("images/julia-set.png", width: 80%),
   caption: "Julia 集",
 )
 #genby("python/ch12_set_julia.py")
@@ -115,8 +115,6 @@ $ z_(n+1) = z_n^2 $
   这个判据是数值绘图的全部基础：对每个初始点迭代有限步，只要模超过半径就标记为"逃出"，否则视为属于填充 Julia 集。$c = 0$时判据退化为$|z| > 2$，而 Julia 集恰好是单位圆——此时真正的逃逸边界比判据给出的 $2$ 更紧，说明"充分条件"不必是"必要条件"。
 ]
 
-
-
 = Mandelbrot 集
 <Mandelbrot-集>
 
@@ -129,7 +127,7 @@ $ 0 + 0 i, c, c^2 + c, (c^2 + c)^2 + c, … $
 若在 50 次迭代后，轨道仍然是有界的（在半径 4 的圆圈内），则该点被染成白色。若经过$m$次迭代后，轨道离开了半径 4 的圆圈，其中$1 < m < 50$，则该点将被染上阴影色。
 
 #figure(
-  image("images/ch12/mandelbrot-set.png", width: 80%),
+  image("images/mandelbrot-set.png", width: 80%),
   caption: "Mandelbrot 集",
 )
 #genby("python/ch12_set_mandelbrot.py")
@@ -215,7 +213,7 @@ $|dv(f_c^2, z)(z_(2, 1))|= |4 + 4 c|)$
 $ |c + 1| = 1 / 4 $
 
 #figure(
-  image("images/ch12/mandelbrot-boundary.svg", width: 60%),
+  image("images/mandelbrot-boundary.png", width: 60%),
   caption: "Mandelbrot 集的边界",
 )
 
@@ -252,6 +250,7 @@ Julia 集与 Mandelbrot 集是同一迭代在两个空间中的投影。对固�
 + 【进阶】后向迭代法（IFS）生成 Julia 集的原理是什么？说明为什么必须用不稳定的周期点作初始点，以及为什么每次要在两个逆像中随机取一个。
 
 + 【挑战】沿实轴扫描$c ∈ [-1.4, 0.25]$，对每个$c$数值求出$F(z) = z^2 + c$的周期 1 与周期 2 轨道及其乘数$(F^p)'$，标出两次失稳的$c$值，与主 cardioid、圆盘边界的解析结果对照；再取一个边界点$c$画出$K_c$，说明此时为什么$K_c$连通而内部为空。
+
 = 配套代码
 
 本章 Julia 集与 Mandelbrot 集的数值图像由以下脚本生成（脚本沿用原书编号 `ch12`）：

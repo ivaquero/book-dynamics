@@ -129,7 +129,7 @@ $
 - 若特征值异号（积小于零），则称临界点为鞍点（saddle）
 
 #figure(
-  image("images/ch01/eigen-real-distinct.png", width: 60%),
+  image("images/eigen-real-distinct.png", width: 60%),
   caption: "实数特征值",
 )
 
@@ -155,7 +155,7 @@ $
 - 若$α = 0$，则临界点被称为中心（center）
 
 #figure(
-  image("images/ch01/eigen-complex.png", width: 60%),
+  image("images/eigen-complex.png", width: 60%),
   caption: "复数特征值",
 )
 
@@ -170,7 +170,7 @@ $
 - 若有一个线性无关的特征向量，则临界点被称为退化结点（degenerate node）
 
 #figure(
-  image("images/ch01/eigen-repeated.png", width: 50%),
+  image("images/eigen-repeated.png", width: 50%),
   caption: "重复特征值",
 )
 
@@ -227,7 +227,7 @@ $ T^2 - 4 D = 0 $
 其中，$D = det(bold(A))$，$T = tr(bold(A))$。可得这样的结论：抛物线$T^2 = 4 D$是结点与焦点的分界，纵轴$T = 0$是稳定与不稳定的分界，两者把$(T, D)$平面分成若干区域，每个区域对应一类临界点。
 
 #figure(
-  image("images/ch01/td-plane.svg", width: 62%),
+  image("images/td-plane.png", width: 62%),
   caption: [迹-行列式平面上的临界点分类。抛物线以上是结点（特征值为实），以下 $D > 0$ 区是焦点（特征值为复）；纵轴以左稳定，以右不稳定],
 )
 #genby("python/ch01_td_plane.py")
@@ -327,6 +327,7 @@ $ bold(x)(t) = C_1 exp(t)(1, - 1)^⊤ + C_2 exp(3 t)(1, 1)^⊤ $
 + 【进阶】在$(op("tr"), det)$平面上画出抛物线$T^2 = 4 D$，把平面分成若干区域，标注每个区域对应的临界点类型；再说明$det = 0$时为何不能按上述判据分类，此时系统的临界点有多少个。
 
 + 【挑战】取$dot(bold(x)) = bold(A)(a) bold(x)$，其中$bold(A)(a) = mat(1 - a, -a; 2, 1)$。编写脚本在$a$从$-1$到$3$上扫描，把对应的$(T, D)$点画在迹–行列式平面上，读出曲线穿过哪几条界线；再在$a = -1$、$0$、$2$三个值两侧各取一个参数做数值积分，验证每次穿越对应的临界点类型改变。
+
 = 配套代码
 
 本章的相图与流形示意图由以下脚本生成：

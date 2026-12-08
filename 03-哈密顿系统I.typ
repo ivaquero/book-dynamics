@@ -44,7 +44,7 @@ $ dot.double(x) + x = ɛ (x^2 - 1) dot(x) $
 $ dot.double(x) + x = ɛ x^3 $
 
 #figure(
-  image("images/ch03/eq-duffing.png", width: 60%),
+  image("images/eq-duffing-perturbation.png", width: 60%),
   caption: "Duffing 方程的相轨线",
 )
 #genby("python/ch03_eq_duffing.py")
@@ -89,7 +89,7 @@ $
 - 若$n$是偶数，则是非双曲，不能应用 Hartman 定理。
 
 #figure(
-  image("images/ch03/hamiltonian.png", width: 80%),
+  image("images/hamiltonian.png", width: 80%),
   caption: "Hamilton 系统的相轨线",
 )
 #genby("python/ch03_hamiltonian.py")
@@ -215,6 +215,7 @@ $ lim_(t → ∞) norm(x(t) - x_0(t)) = 0 $
 + 【进阶】对$dot.double(x) + x = ɛ x^3$，设解形如$x = A cos(ω t) + ɛ x_1(t)$，消去久期项，求至$O(ɛ)$的频率修正（结果应为$ω = 1 - 3 ɛ A^2 slash 8$），并说明修正项为什么是负的。
 
 + 【挑战】对阻尼摆$dot.double(x) + γ dot(x) + sin(x) = 0$，编写脚本分别取$γ = 0$与$γ = 0.1$，在同一初值族下积分，比较相邻两条轨线围成的面积随时间如何变化，由此直接验证散度与面积收缩率的关系。再取$V = (1 - cos(x)) + dot(x)^2 / 2$，画出$dot(V)$的等值线，说明它为什么只能证明渐近稳定而给不出收敛速率。
+
 = 配套代码
 
 本章哈密顿系统与 Duffing 方程的图示由以下脚本生成：

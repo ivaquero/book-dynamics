@@ -23,7 +23,7 @@ $
 其中，$0 ≤ μ ≤ 2$。帐篷映射由两条直线构造而成，这使得分析比真正的非线性系统更简单。
 
 #figure(
-  image("images/ch11/tent.png", width: 40%),
+  image("images/tent.png", width: 40%),
   caption: "帐篷映射",
 )
 #genby("python/ch11_map_tent_plot.py")
@@ -37,7 +37,7 @@ $ x_(n+1) = T(x_n) $
 #strong[图迭代]：从初始点$x_0$开始，画一条垂直线，直至函数$T(x)$。从这一点开始，向左或向右画一条水平线，连接对角线$y = x$，$x$坐标对应于迭代$x_1 = T(x_0)$。从点$(x_1, T(x_0))$出发，向上或向下画一条垂直线，连接函数$T(x)$。从这一点到对角线的点$(x_2, T(x_1))$画一条水平线。
 
 #figure(
-  image("images/ch11/cobweb.svg", width: 60%),
+  image("images/cobweb.png", width: 60%),
   caption: "蛛网图",
 )
 #genby("python/ch11_cobweb.py")
@@ -115,7 +115,7 @@ $ x_(n+1) = f_μ (x_n) $
 其中，$f_μ(x) = μ x(1 - x)$。参数$μ$位于区间$[0, 4]$。
 
 #figure(
-  image("images/ch11/logistic.png", width: 40%),
+  image("images/logistic.png", width: 40%),
   caption: "Logistic 映射",
 )
 #genby("python/ch11_map_logistic.py")
@@ -196,15 +196,13 @@ $|pdv(f_μ^2, x) (x_(2, 1))|= 1$
   实测值 $3.544$，误差在千分之一量级。这条链在$μ_∞ ≈ 3.5699$处收敛，之后进入混沌区——但混沌区里仍有周期窗口，最著名的是$μ = 1 + sqrt(8) ≈ 3.828$处的周期 3 窗口。
 ]
 
-
-
 == Feigenbaum 常数
 <Feigenbaum-常数>
 
 分岔理论中，Feigenbaum 常数是两个数学常数，它们都表示非线性图的分岔图中的比率。费根鲍姆（Mitchell J. Feigenbaum，1944\~2019）在 1975 年将一个常数与周期倍增分岔（period-doubling bifurcation）关联@feigenbaumUniversalityComplexDiscrete1975。
 
 #figure(
-  image("images/ch11/bif-logistic.svg", width: 60%),
+  image("images/bif-logistic.png", width: 60%),
   caption: "Logistic 映射的分岔图",
 )
 
@@ -246,7 +244,7 @@ $ L = 1 / n (sum ln |f_μ^' (x_i)|) $
 $ L = lim_(n → ∞)(1 / n sum ln |T^' (x_i)|) = ln μ $
 
 #figure(
-  image("images/ch11/logistic-lyapunov.png", width: 60%),
+  image("images/logistic-lyapunov.png", width: 60%),
   caption: "Lyapunov 指数",
 )
 #genby("python/ch11_ind_lyapunov.py")
@@ -262,8 +260,6 @@ $ L = lim_(n → ∞)(1 / n sum ln |T^' (x_i)|) = ln μ $
 
   逻辑映射在$μ = 4$时的 Lyapunov 指数也是$ln 2$。原因不是巧合：令$x = sin^2(pi θ slash 2)$，逻辑映射$μ = 4$就化为$θ -> 2θ mod 2$，与帐篷映射共轭。共轭保持 Lyapunov 指数不变——这条性质在判断两个映射是否"同一个混沌"时很有用。
 ]
-
-
 
 = 各态历经假说
 <各态历经假说>
@@ -287,7 +283,7 @@ $ G(x) = e^(-α x^2) + β $
 $ x_(n+1) = G(x_n) $
 
 #figure(
-  image("images/ch11/gaussian-map.svg", width: 60%),
+  image("images/gaussian-map.png", width: 60%),
   caption: "Gauss 映射",
 )
 由于该迭代有两个参数，预期动态比逻辑映射更复杂。在逻辑映射中出现的所有特征在 Gauss 映射中也都存在。但后者的某些特征在逻辑映射中完全没有表现出来。这些额外的现象中的一些可被描述为周期气泡（period bubblings）、周期去倍增（period undoublings）和双稳态。这些特征可出现在分岔图中。
@@ -348,7 +344,7 @@ $ bold(J) = mat(delim: "[", - 2 α x, 1; β, 0) $
 定点$bold(A)$的特征值为$λ_1 ≈ - 0.28, λ_2 ≈ 1.78$，故$bold(A)$为鞍点。定点$B$的特征值为$λ_1 = -1, λ_2 = 0.5$。因此这个临界点是双曲的。
 
 #figure(
-  image("images/ch11/henon-map.svg", width: 60%),
+  image("images/henon-map.png", width: 60%),
   caption: "Hénon 映射",
 )
 #genby("python/ch11_map_henon.py")
@@ -378,6 +374,7 @@ $ bold(J) = mat(delim: "[", - 2 α x, 1; β, 0) $
 + 【进阶】对 Hénon 映射$x_(n+1) = 1 - a x_n^2 + y_n$、$y_(n+1) = b x_n$，求 Jacobian 的行列式，说明它为什么与$(x, y)$无关；再据此解释面积收缩与吸引子的分形维数之间的关系。
 
 + 【挑战】编写脚本统计$F^n$的不动点个数（$n = 1, ..., 6$），分别对斜率为 2 的帐篷映射与$r = 4$的 Logistic 映射做数值计数，验证个数为$2^n$；再对两者画出 Lyapunov 指数随参数的曲线，解释为什么帐篷映射的$λ = ln 2$与参数无关，而 Logistic 要到$r = 4$才达到$ln 2$。
+
 = 配套代码
 
 本章帐篷映射、逻辑映射、Feigenbaum 常数与 Lyapunov 指数的数值图示由以下脚本生成（脚本沿用原书编号 `ch11`）：

@@ -55,7 +55,7 @@ $
 不难得出，$A$是一个稳定结点，$B$是一个是鞍点。当参数$μ$通过分岔值$μ_0 = 0$时，系统的定性行为发生变化。
 
 #figure(
-  image("images/ch04/bif-saddle.png", width: 40%),
+  image("images/bif-saddle.png", width: 40%),
   caption: "鞍结分岔",
 )
 
@@ -91,7 +91,7 @@ $
 $ dv(y, x) = y / x^2 $
 
 #figure(
-  image("images/ch04/bif-transcritical.png", width: 40%),
+  image("images/bif-transcritical.png", width: 40%),
   caption: "跨临界分岔",
 )
 
@@ -130,7 +130,7 @@ $ dv(y, x) = y / x^3 $
 - 当$μ > 0$时：有三个临界点，$O = (0, 0)$，$A = (sqrt(μ), 0)$和$B = (-sqrt(μ), 0)$。$O$是一个鞍点，$A$和$B$是稳定结点。
 
 #figure(
-  image("images/ch04/bif-pitchfork.png", width: 40%),
+  image("images/bif-pitchfork.png", width: 40%),
   caption: "叉形分岔",
 )
 
@@ -148,7 +148,7 @@ $
 - 当$μ > 0$时：$O = (0, 0)$是一个不稳定焦点，在$r = sqrt(μ)$处有一个稳定的极限环。
 
 #figure(
-  image("images/ch04/bif-hopf.png", width: 60%),
+  image("images/bif-hopf.png", width: 60%),
   caption: "Hopf 分岔",
 )
 #genby("python/ch04_bif_hopf.py")
@@ -221,7 +221,7 @@ $
 Hopf 分岔。
 
 #figure(
-  image("images/ch04/bistability1.png", width: 50%),
+  image("images/bistability1.png", width: 50%),
   caption: "双稳态（一）",
 )
 
@@ -247,7 +247,7 @@ $
 $
 
 #figure(
-  image("images/ch04/bistability2.png", width: 50%),
+  image("images/bistability2.png", width: 50%),
   caption: "双稳态（二）",
 )
 
@@ -282,7 +282,7 @@ $ bold(J) = mat(delim: "[", 1 - 3 r^2, 0; cos θ, - r sin θ) $
 - 当$γ > 0$或$γ< - 2$时，在$O$有一个半径为$1$的稳定极限环和一个不稳定的临界点。
 
 #figure(
-  image("images/ch04/bif-snic.png", width: 60%),
+  image("images/bif-snic.png", width: 60%),
   caption: "不变圆上的鞍结分岔",
 )
 #genby("python/ch04_bif_snic.py")
@@ -305,6 +305,7 @@ $ bold(J) = mat(delim: "[", 1 - 3 r^2, 0; cos θ, - r sin θ) $
 + 【进阶】比较$dot(r) = μ r - r^3$与$dot(r) = μ r + r^3$（两式都配$dot(θ) = -1$）：分别求出$μ > 0$时的极限环及其稳定性，说明哪一个对应超临界（软）分岔、哪一个对应亚临界（硬）分岔，并解释为什么后者在工程上更危险。
 
 + 【挑战】取$dot(x) = r x - x^3 + c x^2$，编写脚本在$(r, c)$平面上画出全部平衡分支并逐点判定稳定性。说明$c != 0$如何把对称的音叉分岔拆成一次鞍结与一次跨临界，并从图中读出这两个事件的分岔点随$c$移动的轨迹。
+
 = 配套代码
 
 本章各类型分岔图与双稳态图示由以下脚本生成：

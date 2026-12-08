@@ -1,18 +1,20 @@
 """全书脚本共用的绘图样式与输出约定。
 
-约定：图一律写到 ``images/chNN/<name>.<ext>``，默认矢量格式；
+约定：图一律写到 ``images/<name>.<ext>``，默认矢量格式；
 ``BOOK_HEADLESS=1`` 时跳过 ``plt.show()``，便于批量重绘与 CI。
 """
 
 import os
 from pathlib import Path
+from typing import Any
 
 import matplotlib.pyplot as plt
+from matplotlib.typing import RcKeyType
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 IMAGE_DIR = ROOT / "images"
 
-RC = {
+RC: dict[RcKeyType, Any] = {
     "font.family": "serif",
     "font.size": 9.5,
     "axes.titlesize": 10.5,
@@ -36,18 +38,17 @@ def use_book_style():
     plt.rcParams.update(RC)
 
 
-def figure_path(name, chapter, fmt="svg"):
-    """返回 ``images/chNN/<name>.<fmt>``，父目录不存在时自动创建。
+def figure_path(name, chapter=None, fmt="svg"):
+    """返回 ``images/<name>.<fmt>``，父目录不存在时自动创建。
 
-    ``chapter`` 接受 ``16``、``"16"`` 或 ``"ch16"``。
+    ``chapter`` 保留以兼容既有调用，图片路径不再按章分目录。
     """
-    tag = f"ch{int(str(chapter).removeprefix('ch')):02d}"
-    out = IMAGE_DIR / tag / f"{name}.{fmt}"
+    out = IMAGE_DIR / f"{name}.{fmt}"
     out.parent.mkdir(parents=True, exist_ok=True)
     return out
 
 
-def save(fig, name, chapter, fmt="svg", show=True):
+def save(fig, name, chapter=None, fmt="svg", show=True):
     """保存图片并按 ``BOOK_HEADLESS`` 决定是否弹窗显示。"""
     path = figure_path(name, chapter, fmt)
     fig.savefig(path)

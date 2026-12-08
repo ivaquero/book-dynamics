@@ -1,0 +1,44 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Typst
+        run: |
+          TAG=$(curl -s https://api.github.com/repos/typst/typst/releases/latest | jq -r .tag_name)
+          curl -sL "https://github.com/typst/typst/releases/download/${TAG}/typst-x86_64-unknown-linux-musl.tar.xz" \
+            | tar -xJ
+          echo "$GITHUB_WORKSPACE/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+
+      - name: Compile book
+        run: typst compile --root . dynamics.typ dynamics.pdf
+
+      - name: Compile slide deck
+        run: typst compile --root . slides/lagrange.typ slides/lagrange.pdf
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy scipy matplotlib sympy pytest
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pdf
+          path: |
+            dynamics.pdf
+            slides/lagrange.pdf
+          if-no-files-found: ignore

@@ -58,8 +58,6 @@ $ H_n = "sup" {pi(P, Q) : ∂P, ∂Q ≤ n} $
   这个例子说明了本章开头那两组词的区别。Hilbert 数问的是"最多有几个"，这个系统给出 $2$，只涉及计数；而"相对配置"问的是"它们怎么排"，这里是一内一外交替、稳定与不稳定相间。后者是更强的要求：两个环若一稳定一不稳定且同心，与两个都稳定只能并排（中间必有第三个不稳定环隔开），是完全不同的定性图景。计数能回答的问题，配置未必能；反过来，能给出配置的构造，计数问题自然也就推进了。
 ]
 
-
-
 == Poincaré 压实
 <Poincaré-压实>
 
@@ -79,7 +77,7 @@ $
 其中，$r^2 = x^2 + y^2$。
 
 #figure(
-  image("images/ch08/compactification.png", width: 40%),
+  image("images/compactification.png", width: 40%),
   caption: "压实法",
 )
 
@@ -200,7 +198,7 @@ $
 其中，$F(x) = ∫_0^x f(s) d s = -x + x^3$，在 Liénard 平面内。Liénard 证明了系统有一个唯一的极限环。包含小参数的系统用 Melnikov 积分进行了考虑。
 
 #figure(
-  image("images/ch08/lienard-big-pm.svg", width: 50%),
+  image("images/lienard-big-pm.png", width: 50%),
   caption: "Liénard 系统",
 )
 #genby("python/ch08_lienard.py")
@@ -232,8 +230,6 @@ $
 
   值得注意的是推导方式：这里没有解方程，也没有算 Lyapunov 量，靠的是几何上"慢流形加快速跳跃"的结构。本章后面处理大参数 Liénard 系统，用的正是这套几何方法。
 ]
-
-
 
 == 局部性质
 <局部性质>
@@ -268,7 +264,7 @@ Christopher 和 Lynch @christopherSmallAmplitudeLimitCycle1999 最近又提出�
 - $hat(H)(m, 3) = 2 [frac(3 m + 6, 8)], ∀1 < m ≤ 50$
 
 #figure(
-  image("images/ch08/table-lynch.png", width: 80%),
+  image("images/table-lynch.png", width: 80%),
   caption: "Lynch 极限环统计表",
 )
 
@@ -298,6 +294,7 @@ Poincaré 紧化把无穷远当作普通临界点处理，否则从无穷远进�
 + 【进阶】设原点的焦值为$η_2, η_4, dots, η_(2 k)$。说明"前$k$个为零而$η_(2 k + 2) != 0$"为什么恰好意味着原点可分岔出$k$个小幅极限环，而"全部为零"才意味着非线性中心。
 
 + 【挑战】对$L_1$与$L_2$两类 Lienard 系统，分别取$F_1(x) = x^3 / 3 - x$与$F_2(x) = x^5 / 5 - x^3$，编写脚本画出零倾线与若干条轨线，数出$F$在$x > 0$上的零点个数，据此判断 Liénard 定理的条件是否满足，并把"定理说唯一"与"图上数出几条"对照起来说明差异从何而来。
+
 = 配套代码
 
 本章 Liénard 系统的数值图示由以下脚本生成：

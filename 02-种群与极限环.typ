@@ -1,7 +1,6 @@
 #import "lib/lib.typ": *
 #show: chapter-style.with(title: "种群与极限环", info: info)
 
-
 第 1 章的分类只关心临界点本身：轨线要么聚拢，要么飞散。本章把问题放大一圈——是否存在一条既不收敛也不发散的闭轨？种群模型是最好的靶子：单变量的 Malthus 与逻辑方程只能单调趋向平衡；双变量的 Lotka–Volterra 第一次出现周期，但那些闭轨是"中心"的等值线，换一点初值就换一条轨线，算不上真正的自持振荡。要到 Holling–Tanner 方程，闭轨才成为吸引子，即极限环。
 
 判据也要随之更换。临界点的分类逐点算特征值即可，闭轨的存在却是对整条轨线的陈述，只能借助积分工具：Green 定理引出 Bendixson 与 Dulac 两个准则，用散度的符号排除闭轨；Poincaré–Bendixson 定理反向给出存在性——在有界区域内，轨线的归宿被压缩成"临界点或闭轨"两种。一正一负，合起来才是完整判据。
@@ -25,7 +24,7 @@
   #colbreak()
 
   #[
-    #image("images/fermenter.svg", width: 100%)
+    #image("images/fermenter.png", width: 100%)
   ]
 ]
 
@@ -175,7 +174,7 @@ $
 $
 
 #figure(
-  image("images/ch02/lotka-volterra.png", width: 80%),
+  image("images/lotka-volterra.png", width: 80%),
   caption: "Lotka–Volterra 模型的相轨线",
 )
 #genby("python/ch02_lotka_volterra.py")
@@ -300,7 +299,7 @@ $
 当$N = 0.5$，得到的两个关键的都不稳定。无论$X(t)$和$y(t)$的初始值是多少，种群最终会周期性地上升和下降。这种孤立的周期性轨迹称为稳定的极限环。从长远来看，第一象限的所有轨迹都会被吸引到这个周期性的循环中，一旦到了那里，就会永远留在那里。
 
 #figure(
-  image("images/ch02/holling-tanner.png", width: 60%),
+  image("images/holling-tanner.png", width: 60%),
   caption: "Holling–Tanner 模型",
 )
 #genby("python/ch02_holling_tanner.py")
@@ -407,6 +406,7 @@ $ I_bold(X) (J) = frac(Δ Θ, 2pi) $
 + 【进阶】SIR 模型中$R_0 = β slash γ$。设总人口$N = 1000$，取$β = 0.4$（每天）、$γ = 0.2$（每天），初值$S(0) = 999$、$I(0) = 1$。证明感染者人数在$S = γ N slash β$处达到峰值，并求该峰值对应的$S$；再说明$R_0 < 1$时疫情为何不会暴发。
 
 + 【挑战】对 Holling–Tanner 系统编写脚本：先在参数平面的网格上计算散度$∂dot(x)/∂x + ∂dot(y)/∂y$，标出"该区域内散度不变号"的范围；再各取区域内与区域外的一组参数做长期积分，用相邻两次横截$dot(x) = 0$时$x$值之差判定轨线是否闭合。据此说明为什么 Bendixson–Dulac 型判据只能排除闭轨，不能保证闭轨存在。
+
 = 配套代码
 
 本章种群动力学模型的数值模拟由以下脚本生成：

@@ -3,7 +3,7 @@
 对应 01 章「系统的分类」一节：横轴 T = tr(A)，纵轴 D = det(A)，
 抛物线 T^2 = 4D 与纵轴把平面分成若干区域，每区对应一类临界点。
 
-输出：images/ch01/td-plane.svg（矢量）
+输出：images/td-plane.svg（矢量）
 
 运行（仓库根目录）：
     python -m python.ch01_td_plane

@@ -30,7 +30,7 @@ $ r_(n+1) = P(r_n) $
 其中，$r_n$映射到$r_(n+1)$，所有点都位于$Σ$上。求函数$bold(P)$相当于求解微分方程。
 
 #figure(
-  image("images/ch06/poincare-sec.png", width: 40%),
+  image("images/poincare-sec.png", width: 40%),
   caption: "Poincaré 截面",
 )
 #genby("python/ch06_map_poincare.py")
@@ -52,7 +52,7 @@ $
 $
 
 #figure(
-  image("images/ch06/poincare-sec2.png", width: 60%),
+  image("images/poincare-sec2.png", width: 60%),
   caption: "Poincaré 截面（二）",
 )
 
@@ -125,7 +125,7 @@ $ H(p, q) = ω_1 / 2 (p_1^2 + q_1^2) + ω_2 / 2 (p_2^2 + q_2^2) $
 这些结果可解释为：在情况 (1) 和 (2) 下，解是周期性的；在情况 (3) 下，解是准周期性的（quasi-periodic）。对于准周期解，随着迭代次数走向无穷大，将在$p_1 q_1$平面上形成一条闭合曲线。准周期的循环永远不会自我闭合，但运动并非混沌的。但轨迹依然被限制在不变的环形上。
 
 #figure(
-  image("images/ch06/hamiltonian2.png", width: 50%),
+  image("images/hamiltonian2.png", width: 50%),
   caption: "准周期解在 Poincaré 截面上的闭合曲线",
 )
 #genby("python/ch06_hamiltonian2.py")
@@ -166,7 +166,7 @@ $
 $
 
 #figure(
-  image("images/ch06/mod-duffing.png", width: 40%),
+  image("images/mod-duffing.png", width: 40%),
   caption: "Duffing 模型",
 )
 
@@ -210,7 +210,7 @@ $
 ]
 
 #figure(
-  image("images/ch06/eq-duffing.png", width: 90%),
+  image("images/eq-duffing-phase.png", width: 90%),
   caption: "Duffing 方程的相图",
 )
 
@@ -230,7 +230,7 @@ $
 使用第二种迭代方法产生的可能的分岔。参数$Γ$从 0 增加到 0.4002，然后从 0.4002 减少回到 0。
 
 #figure(
-  image("images/ch06/bif-duffing.png", width: 60%),
+  image("images/bif-duffing.png", width: 60%),
   caption: "Duffing 系统的分岔图",
 )
 
@@ -260,6 +260,7 @@ Poincaré 映射把连续时间的动力学折叠成离散迭代：闭轨对应�
 + 【进阶】Duffing 分岔图显示$Γ$上升与下降两条路径并不重合。说明这意味着什么，用"双稳态"与"滞回"两个词各写一句话，并指出$0.28 < Γ < 0.32$区间内上升路径与下降路径的稳态解分别落在什么周期上。
 
 + 【挑战】对受驱阻尼 Duffing 方程取相位$φ = 0 mod 2 π$为横截线，编写脚本扫描阻尼系数$δ$从$0$到$0.3$，统计每个$δ$下截面上互不相邻的点层数（按最近邻距离聚类估计），画出层数随$δ$的变化曲线，并指出它与第 8 章吸引子薄层结构的联系。
+
 = 配套代码
 
 本章 Poincaré 映射、准周期与 Duffing 的图示由以下脚本生成：

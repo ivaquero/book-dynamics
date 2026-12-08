@@ -118,8 +118,6 @@ $ dot(x) = J x $
   恒为负，相体积按$e^(-13.67 t)$收缩，这是"有界"的来源；两个不稳定焦点提供的排斥方向是"拉伸"的来源；而两个鞍点的稳定流形把流从一片叶送进另一片叶，完成"折叠"。这三者缺一，就没有奇怪吸引子。
 ]
 
-
-
 = Rössler 系统
 <Rössler-系统>
 
@@ -154,7 +152,7 @@ $
 Lyapunov 指数谱（spectrum of Lyapunov exponents）是表征无限接近的轨迹的分离率的量。它们被用于确定动态系统的周期性、分岔或混沌。一个系统若至少有一个 Lyapunov 指数是正数，则是混沌的。这意味着两条轨迹在奇异吸引子上互相接近的开始。随着时间的增加，将出现发散。请注意，一个$n$维系统将有$n$个不同的 Lyapunov 指数。
 
 #figure(
-  image("images/ch05/attr-rossler.png", width: 50%),
+  image("images/attr-rossler.png", width: 50%),
   caption: "Rössler 吸引子",
 )
 #genby("python/ch05_att_rossler.py")
@@ -204,7 +202,7 @@ $
 Lorenz 得出的惊人结论，现在被广泛标榜为蝴蝶效应（butterfly effect）。即使是这个非常简单模型，也会显示出混沌。由于该系统对初始条件很敏感，如蝴蝶扇动翅膀产生的风速（对流翻转）的微小变化，就会大大改变结果。
 
 #figure(
-  image("images/ch05/attr-lorenz.png", width: 50%),
+  image("images/attr-lorenz.png", width: 50%),
   caption: "Lorenz 吸引子",
 )
 #genby("python/ch05_att_lorenz.py")
@@ -246,8 +244,6 @@ Lorenz 系统具有天然的对称性，其$z$轴是不变的，$(x, y, z) -> (-
 
   一对共轭复根的实部为正，故$C_±$都是不稳定焦点。既有鞍点、又有两个不稳定焦点，三者被同一条吸引子串起来——这正是 Lorenz 系统能在$ρ = 28$处产生奇怪吸引子的结构前提。
 ]
-
-
 
 == 变体
 <变体>
@@ -350,7 +346,7 @@ $
 不难看出，原点是一个鞍点，$A$是一个不稳定结点。轨迹沿极限周期的左右分支（上、下）快速移动，在水平方向上移动相对缓慢。这就说明了颜色的快速变化和这些变化之间的时间跨度。
 
 #figure(
-  image("images/ch05/reaction-bz.png", width: 40%),
+  image("images/reaction-bz.png", width: 40%),
   caption: "BZ 振荡反应",
 )
 #genby("python/ch05_osl_bz.py")
@@ -360,7 +356,7 @@ $
 BZ 反应也有可能表现出混沌现象。在这些情况下，存在某些物种的流入和流出，且可有多个稳态并存。最后，考虑无维系统，当$ɛ_1 = 0.0099, ɛ_2 = 2.4802 e^(-5), q = 3.1746 e^(-5), C = 1$。这是一个刚性 ODE 系统，对于分析方法来说是难以解决的，需要用数值方法求解。
 
 #figure(
-  image("images/ch05/reaction-bz2.png", height: 30%),
+  image("images/reaction-bz2.png", height: 30%),
   caption: "BZ 振荡反应（二）",
 )
 
@@ -383,6 +379,7 @@ BZ 反应也有可能表现出混沌现象。在这些情况下，存在某些�
 + 【进阶】用"拉伸、折叠、有界"三个条件分析 Lorenz 系统：分别指出哪一项对应散度、哪一项对应不稳定焦点、哪一项对应鞍点的稳定流形，并说明去掉其中一项会发生什么。
 
 + 【挑战】把`python/ch05_att_lorenz.py`中的$ρ$从$14$扫到$100$（步长$0.5$），对每个参数积分$10^4$拍，用相邻轨道距离的对数增长估计最大 Lyapunov 指数，画出$λ(ρ)$曲线并标出混沌区间与周期窗口；再取$ρ ≈ 99.96$附近的窗口，从时间序列中确认周期 3 的存在。
+
 = 配套代码
 
 本章各吸引子的数值图示由以下脚本生成：
