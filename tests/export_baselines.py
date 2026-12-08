@@ -1,9 +1,9 @@
-"""导出 ch01、ch02 数值基线，供 julia/Dynamics 契约测试比对。
+"""导出 ch01–ch03 数值基线，供 julia/Dynamics 契约测试比对。
 
 运行（仓库根目录）：
     .venv/Scripts/python.exe tests/export_baselines.py
 
-产出 julia/Dynamics/test/baselines/ch01.jl、ch02.jl（Julia 字面量 NamedTuple）。
+产出 julia/Dynamics/test/baselines/ch01.jl、ch02.jl、ch03.jl（Julia 字面量 NamedTuple）。
 双轨迁移期间每迁一章，在此追加对应章节的基线条目。
 """
 
@@ -25,6 +25,8 @@ from python.dynamics.systems import (
     Holling_Tanner,
     clarinet,
     collins,
+    duffing_simple,
+    hamiltonian_fun,
     logistic_eq,
     lotka_volterra,
 )
@@ -106,8 +108,33 @@ def ch02():
     return rhs
 
 
+def ch03():
+    """ch03 基线：Duffing 右端、哈密顿量取值、高精度参考解终点。"""
+    from scipy.integrate import solve_ivp
+
+    rhs = {
+        "duffing_rhs": duffing_simple(0.0, [1.0, 0.0], 0.01),
+        "duffing_rhs_eps0": duffing_simple(0.0, [2.0, 1.0], 0.0),
+        "hamiltonian_pts": [
+            hamiltonian_fun(x, y) for x, y in [(0.0, 0.0), (0.0, 2.0), (np.pi, 0.0)]
+        ],
+    }
+
+    # 高精度参考解，校验 Julia solve_traj（RK4）在短窗与长窗的终点
+    def ref(t_end):
+        sol = solve_ivp(
+            lambda t, z: duffing_simple(t, z, 0.01),
+            (0.0, t_end), [1.0, 0.0], dense_output=True, rtol=1e-12, atol=1e-14,
+        )
+        return sol.sol(t_end)
+
+    rhs["duffing_end20"] = ref(20.0)
+    rhs["duffing_end100"] = ref(100.0)
+    return rhs
+
+
 def main():
-    sections = {"ch01": ch01(), "ch02": ch02()}
+    sections = {"ch01": ch01(), "ch02": ch02(), "ch03": ch03()}
     for name, data in sections.items():
         lines = [
             "# 自动生成，勿手改：python tests/export_baselines.py",

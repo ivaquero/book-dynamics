@@ -79,3 +79,24 @@ if isfile(ch02_file)
 else
     @warn "缺少基线 julia/Dynamics/test/baselines/ch02.jl —— 先运行：python tests/export_baselines.py"
 end
+
+ch03_file = joinpath(@__DIR__, "baselines", "ch03.jl")
+if isfile(ch03_file)
+    include(ch03_file)  # 定义 const CH03 :: NamedTuple
+    @testset "contracts/ch03" begin
+        @test contract_eq(duffing_simple([1.0, 0.0], 0.0), CH03.duffing_rhs; rtol=1e-12)
+        @test contract_eq(duffing_simple([2.0, 1.0], (eps=0.0,), 0.0),
+                          CH03.duffing_rhs_eps0; rtol=1e-12)
+        @test contract_eq([hamiltonian_fun(0.0, 0.0), hamiltonian_fun(0.0, 2.0),
+                           hamiltonian_fun(pi, 0.0)], CH03.hamiltonian_pts; rtol=1e-12)
+
+        # RK4 与 python solve_ivp 高精度参考解终点比对
+        traj, = solve_traj(duffing_simple, [1.0, 0.0], (eps=0.01,), (0.0, 20.0), 8000)
+        @test contract_eq(traj[:, end], CH03.duffing_end20; rtol=1e-4)
+
+        traj, = solve_traj(duffing_simple, [1.0, 0.0], (eps=0.01,), (0.0, 100.0), 8000)
+        @test contract_eq(traj[:, end], CH03.duffing_end100; rtol=1e-4)
+    end
+else
+    @warn "缺少基线 julia/Dynamics/test/baselines/ch03.jl —— 先运行：python tests/export_baselines.py"
+end

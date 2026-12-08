@@ -1,6 +1,6 @@
 # 动力系统右端函数
 # 约定：f(u, p, t)，out-of-place，p::NamedTuple。
-# 已移植：ch01、ch02 所需；其余按章补充，与 python 侧保持同名同参数量级。
+# 已移植：ch01、ch02、ch03 所需；其余按章补充，与 python 侧保持同名同参数量级。
 
 """单簧管哨片系统`p = (a=1,)`。
 分量支持标量或网格数组（对应 numpy 的隐式广播）。"""
@@ -58,3 +58,15 @@ function SEIR(u, p, t)
             p.alpha .* E .- p.gamma .* II, p.gamma .* II]
 end
 SEIR(u, rho::Real, t) = SEIR(u, (rho=rho, population=1e6, alpha=0.2, beta=0.266, gamma=1 / 14), t)
+
+"""简化 Duffing 振子，`p = (eps=,)`，默认 `eps=0.01`，状态顺序 `(x, y)`。
+右端为 `[y, eps*x^3 - x]`；eps→0 时退化为简谐振子 x=cos(t)。"""
+function duffing_simple(u, p, t)
+    x, y = u
+    return [y, p.eps .* x .^ 3 .- x]
+end
+duffing_simple(u, t) = duffing_simple(u, (eps=0.01,), t)
+
+"""哈密顿量 `H(x, y) = y²/2 - 5 cos(x)`（非右端函数，无 t 参数）。
+x、y 可为标量或网格矩阵（逐元素广播）。"""
+hamiltonian_fun(x, y) = y .^ 2 ./ 2 .- 5 .* cos.(x)
