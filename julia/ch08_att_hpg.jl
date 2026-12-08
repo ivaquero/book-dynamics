@@ -24,12 +24,12 @@ function main()
     lines!(ax1, traj[1, :], traj[2, :], traj[3, :]; color=:red, label="Limit Cycle of HPG")
     for i in (100, 500, 900)
         arrows3d!(ax1, [traj[1, i]], [traj[2, i]], [traj[3, i]],
-                  [d[1, i]], [d[2, i]], [d[3, i]]; color=:red, arrowsize=0.04)
+                  [d[1, i]], [d[2, i]], [d[3, i]]; color=:red)
     end
 
     ax2 = Axis(fig[1, 2]; xlabel="H", ylabel="G")
     for k in 1:2:length(coords)
-        t2, = solve_traj(HPG2, (coords[k], coords[k + 1]), NamedTuple(),
+        t2, = solve_traj(HPG2, [coords[k], coords[k + 1]], NamedTuple(),
                          (0.0, 100.0), 1000)
         lines!(ax2, t2[1, :], t2[2, :]; linewidth=0.5)
     end

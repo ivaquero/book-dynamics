@@ -24,7 +24,9 @@ function main()
 
     fig = Figure(size=(680, 460))
     ax = Axis(fig[1, 1]; xlabel="μ", ylabel="x")
-    scatter!(ax, xs, ys; color=:red, markersize=0.8)
+    # SVG 散点抽样：每 10 点取 1 点，保持分岔结构同时控制文件体积
+    idx = 1:10:length(xs)
+    scatter!(ax, xs[idx], ys[idx]; color=:red, markersize=1.0)
     return fig, Dynamics.save(fig, "feigenbaum")
 end
 

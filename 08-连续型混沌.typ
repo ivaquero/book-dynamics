@@ -137,7 +137,7 @@ $
 给出吸引子分形维数的估计：Lorenz 系统$(0.906, 0, -14.57)$给出$D ≈ 2.06$，略大于 2——吸引子是折叠在薄层里的面，这正是它的几何画像。
 
 #figure(
-  image("images/attr-rossler.png", width: 50%),
+  image("images/attr-rossler.svg", width: 50%),
   caption: "Rössler 吸引子",
 )
 
@@ -186,7 +186,7 @@ $
 Lorenz 得出的惊人结论，现在被广泛标榜为蝴蝶效应（butterfly effect）。即使是这个非常简单模型，也会显示出混沌。由于该系统对初始条件很敏感，如蝴蝶扇动翅膀产生的风速（对流翻转）的微小变化，就会大大改变结果。
 
 #figure(
-  image("images/attr-lorenz.png", width: 50%),
+  image("images/attr-lorenz.svg", width: 50%),
   caption: "Lorenz 吸引子",
 )
 

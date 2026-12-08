@@ -143,7 +143,7 @@ $ bold(J) = mat(0, 1; -(g / l) cos(n pi), 0) = mat(0, 1; (-1)^(n + 1) g / l, 0),
 - 若$n$是偶数，$λ^2 = -g / l < 0$，特征值为纯虚数，临界点非双曲，不能应用 Hartman 定理——它就是摆竖直下垂的位置，事实上是中心，这一点由等能线在附近的闭合性直接确认。
 
 #figure(
-  image("images/hamiltonian.png", width: 80%),
+  image("images/hamiltonian.svg", width: 80%),
   caption: "Hamilton 系统的相轨线",
 )
 

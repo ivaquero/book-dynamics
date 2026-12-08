@@ -14,7 +14,8 @@ function main()
 
     fig = Figure(size=(620, 480))
     ax = Axis(fig[1, 1]; xlabel="x", ylabel="y")
-    scatter!(ax, X, Y; color=:blue, markersize=1)
+    idx = 1:3:length(X)
+    scatter!(ax, X[idx], Y[idx]; color=:blue, markersize=1)
     return fig, Dynamics.save(fig, "henon-map")
 end
 

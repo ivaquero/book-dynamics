@@ -15,7 +15,7 @@ function main()
     lines!(ax1, ts, traj[1, :]; label="Plant")
     lines!(ax1, ts, traj[2, :]; label="Herbivoor")
     lines!(ax1, ts, traj[3, :]; label="Carnivoor")
-    axislegend(ax1; position=:r)
+    axislegend(ax1; position=:rt)
 
     ax2 = Axis3(fig[1, 2]; xlabel="X", ylabel="Y", zlabel="Z")
     lines!(ax2, traj[1, :], traj[2, :], traj[3, :])

@@ -30,10 +30,11 @@ function main()
     ax = Axis(fig[1, 1]; xlabel="μ", ylabel="", limits=(nothing, (-1, 1)),
               title="Logistic map versus Lyapunov exponent")
     xs = range(3.0, 4.0; length=length(attractor))
-    lines!(ax, xs, zeros(length(xs)); color=:black)
-    scatter!(ax, xs, attractor; color=:red, markersize=3, label="Logistic map")
+    idx = 1:4:length(xs)
+    lines!(ax, xs[idx], zeros(length(idx)); color=:black)
+    scatter!(ax, xs[idx], attractor[idx]; color=:red, markersize=3, label="Logistic map")
     lines!(ax, μs, λs; color=:blue, linewidth=1, label="Lyapunov exponent")
-    axislegend(ax; position=:best)
+    axislegend(ax; position=:rt)
     return fig, Dynamics.save(fig, "logistic-lyapunov")
 end
 
