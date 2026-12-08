@@ -8,7 +8,7 @@ Dynamics —— 《动力系统入门》配套 Julia 包。
 - 教学性积分器（euler 系列）手写保留，不代理给微分方程库；
 - 绘图原语基于 CairoMakie，`book_theme!()` 复刻 matplotlib 侧的成书样式。
 
-模块状态：systems / integrators / plotting / style / bifurcations 已就位（ch01–ch04、ch06、ch07 所需），
+模块状态：systems / integrators / plotting / style / bifurcations / maps / fractals 已就位，
 其余为占位，随章节迁移逐步填充。
 """
 module Dynamics
@@ -32,6 +32,9 @@ export poincare_derivatives, poincare_dx_dt, homoclinic, lienard
 export derivatives, gen_mesh, vector_field!, pillar, pillars!, arrows_param!, arrows_with_r!
 export logistic, budworm, hopf, snic, opinion, lac, allee, stability
 export number_track, track_in_3D, cubic_real_roots
+export lorenz, rossler, HPG, HPG2, food_chain, bz_reaction, logistic_map, henon
+export cobweb_points, iterate_map_2d, prepare_cobweb_data, compute_henon_lyapunov_exponents
+export complex_set, julia_set
 export book_theme!, figure_path
 
 end

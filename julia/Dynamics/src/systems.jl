@@ -1,6 +1,5 @@
 # 动力系统右端函数
 # 约定：f(u, p, t)，out-of-place，p::NamedTuple。
-# 已移植：ch01–ch04、ch06、ch07 所需；其余按章补充，与 python 侧保持同名同参数量级。
 
 """单簧管哨片系统`p = (a=1,)`。
 分量支持标量或网格数组（对应 numpy 的隐式广播）。"""
@@ -112,3 +111,62 @@ function lienard(u, p, t)
     return [p.mu .* y .- p.mu .* (.-x .+ x .^ 3), .-x ./ p.mu]
 end
 lienard(u, t) = lienard(u, (mu=1.0,), t)
+
+"""Lorenz 系统，状态 `(x, y, z)`，`p = (sigma=, beta=, rho=)`。
+默认 `(10, 2.667, 28)`，与 python 侧 ch08 脚本一致。"""
+function lorenz(u, p, t)
+    x, y, z = u
+    return [.-p.sigma .* (x .- y), p.rho .* x .- y .- x .* z, .-p.beta .* z .+ x .* y]
+end
+lorenz(u, t) = lorenz(u, (sigma=10.0, beta=2.667, rho=28.0), t)
+
+"""Rössler 系统，状态 `(x, y, z)`，`p = (a=, b=, c=)`，默认 `(0.2, 0.2, 6.3)`。"""
+function rossler(u, p, t)
+    x, y, z = u
+    return [.-y .- z, x .+ p.a .* y, p.b .+ x .* z .- p.c .* z]
+end
+rossler(u, t) = rossler(u, (a=0.2, b=0.2, c=6.3), t)
+
+"""三维 Hindmarsh–Rose (HPG) 系统，状态 `(P, H, G)`，无参数。"""
+function HPG(u, p, t)
+    P, H, G = u
+    h = 1 ./ (1 .+ G .^ 9) .- 0.2 .* H
+    pp = H .- 0.2 .* P
+    g = P .- 0.2 .* G
+    return [pp, h, g]
+end
+HPG(u, t) = HPG(u, NamedTuple(), t)
+
+"""二维 HPG 子系统，状态 `(H, G)`，无参数。"""
+function HPG2(u, p, t)
+    H, G = u
+    return [1 ./ (1 .+ G .^ 9) .- 0.2 .* H, H .- 0.2 .* G]
+end
+HPG2(u, t) = HPG2(u, NamedTuple(), t)
+
+"""三级食物链系统，状态 `(X, Y, Z)`，`p = (a1=, a2=, b1=, b2=, d1=, d2=)`。"""
+function food_chain(u, p, t)
+    X, Y, Z = u
+    dX = X .* (1 .- X) .- p.a1 .* X ./ (1 .+ p.b1 .* X) .* Y
+    dY = (p.a1 .* X ./ (1 .+ p.b1 .* X) .* Y .- p.d1 .* Y
+          .- p.a2 .* Y ./ (1 .+ p.b2 .* Y) .* Z)
+    dZ = p.a2 .* Y ./ (1 .+ p.b2 .* Y) .* Z .- p.d2 .* Z
+    return [dX, dY, dZ]
+end
+food_chain(u, t) = food_chain(u, (a1=5.0, a2=0.1, b1=3.0, b2=2.0, d1=0.4, d2=0.01), t)
+
+"""Belousov–Zhabotinsky 反应，状态 `(x, y, z)`，`p = (q=, f=, eps=, delta=)`。"""
+function bz_reaction(u, p, t)
+    x, y, z = u
+    return [(p.q .* y .- x .* y .+ x .* (1 .- x)) ./ p.eps,
+            (.-p.q .* y .- x .* y .+ p.f .* z) ./ p.delta,
+            x .- z]
+end
+
+"""Logistic 映射 `T(x) = r·x·(1−x)`（离散映射，非 ODE 右端）。"""
+logistic_map(x, r) = r .* x .* (1 .- x)
+
+"""Hénon 映射 `p = (a=1.2, b=0.4)`，返回下一状态 `(xn, yn)`。"""
+henon(u, p::NamedTuple) = (1 .- p.a .* (u[1] * u[1]) .+ u[2], p.b .* u[1])
+henon(u, a::Real, b::Real) = henon(u, (a=a, b=b))
+henon(u) = henon(u, (a=1.2, b=0.4))
