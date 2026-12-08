@@ -1,6 +1,6 @@
 # Duffing 微扰：eps*x³ 项相对简谐振子的累积偏差
-# 运行（仓库根目录）：julia --project julia/ch03_eq_duffing.jl
-# 输出：images/eq-duffing-perturbation.svg
+# 运行（仓库根目录）：julia --project julia/ch03_duffing.jl
+# 输出：images/duffing-perturbation.svg
 
 using CairoMakie
 using Dynamics
@@ -26,7 +26,7 @@ end
 function main()
     book_theme!()
     fig, _ = create_duffing_plot()
-    return fig, Dynamics.save(fig, "eq-duffing-perturbation")
+    return fig, Dynamics.save(fig, "duffing-perturbation")
 end
 
 main()

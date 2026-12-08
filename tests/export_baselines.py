@@ -1,9 +1,9 @@
-"""导出 ch01–ch03 数值基线，供 julia/Dynamics 契约测试比对。
+"""导出 ch01–ch04 数值基线，供 julia/Dynamics 契约测试比对。
 
 运行（仓库根目录）：
     .venv/Scripts/python.exe tests/export_baselines.py
 
-产出 julia/Dynamics/test/baselines/ch01.jl、ch02.jl、ch03.jl（Julia 字面量 NamedTuple）。
+产出 julia/Dynamics/test/baselines/ch01.jl–ch04.jl（Julia 字面量 NamedTuple）。
 双轨迁移期间每迁一章，在此追加对应章节的基线条目。
 """
 
@@ -17,6 +17,18 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from python.dynamics.bifurcations import (
+    allee,
+    budworm,
+    hopf,
+    lac,
+    logistic,
+    number_track,
+    opinion,
+    snic,
+    stability,
+    track_in_3D,
+)
 from python.dynamics.integrators import euler_fixed
 from python.dynamics.plotting import derivatives
 from python.dynamics.systems import (
@@ -133,8 +145,43 @@ def ch03():
     return rhs
 
 
+def ch04():
+    """ch04 基线：分岔右端、根计数、稳定性标记与轨迹终点。"""
+    from scipy.integrate import solve_ivp
+
+    rhs = {
+        "logistic_rhs": [logistic(0.5, 0.2, 0.3)],
+        "budworm_rhs": [budworm(2.0, 10.0, 0.3)],
+        "hopf_rhs": hopf(0.0, [1.0, 0.5], 0.4),
+        "snic_rhs": snic(0.0, [0.5, 0.2], -0.5),
+        "opinion_rhs": [opinion(0.3, 1.3)],
+        "lac_rhs": [lac(2.0, 0.006, 0.2)],
+        "allee_rhs": [allee(200.0, 100.0)],
+        "number_track": number_track(
+            [0.0, 0.25, 0.5, 0.75, 1.0], [0.0, 0.25, 0.5, 0.75, 1.0]
+        ),
+        "stability_flags": [
+            float(stability(0.5, logistic, 0.2, 0.3)),
+            float(stability(0.99, opinion, 1.3)),
+            float(stability(0.0, allee, 100.0)),
+        ],
+    }
+
+    stable, unstable = track_in_3D([0.1, 0.3], [10.0, 20.0])
+    rhs["track3d_stable"] = stable
+    rhs["track3d_unstable"] = unstable
+
+    for name, func, mu in (("hopf_end", hopf, 0.4), ("snic_end", snic, -0.5)):
+        sol = solve_ivp(
+            lambda t, z: func(t, z, mu), (0.0, 20.0), [1.0, 0.0],
+            dense_output=True, rtol=1e-12, atol=1e-14,
+        )
+        rhs[name] = sol.sol(20.0)
+    return rhs
+
+
 def main():
-    sections = {"ch01": ch01(), "ch02": ch02(), "ch03": ch03()}
+    sections = {"ch01": ch01(), "ch02": ch02(), "ch03": ch03(), "ch04": ch04()}
     for name, data in sections.items():
         lines = [
             "# 自动生成，勿手改：python tests/export_baselines.py",

@@ -375,11 +375,11 @@ $ bold(J) = mat(delim: "[", - 2 α x, 1; β, 0) $
 本章帐篷映射、逻辑映射、Feigenbaum 常数与 Lyapunov 指数的数值图示由以下脚本生成（脚本沿用原书编号 `ch11`）：
 
 #companion(
-  "python/ch11_map_tent_plot.py",
-  "python/ch11_map_logistic.py",
-  "python/ch11_feigenbaum.py",
-  "python/ch11_cobweb.py",
-  "python/ch11_ind_lyapunov.py",
-  "python/ch11_map_henon.py",
-  "python/ch11_map_henon_lyapunov.py",
+  "python/ch10_map_tent_plot.py",
+  "python/ch10_map_logistic.py",
+  "python/ch10_feigenbaum.py",
+  "python/ch10_cobweb.py",
+  "python/ch10_ind_lyapunov.py",
+  "python/ch10_map_henon.py",
+  "python/ch10_map_henon_lyapunov.py",
 )

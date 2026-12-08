@@ -330,7 +330,6 @@ $ bold(x)(t) = C_1 exp(t)(1, - 1)^⊤ + C_2 exp(3 t)(1, 1)^⊤ $
 #companion(
   "julia/ch01_critical.jl",
   "julia/ch01_spiral.jl",
-  "julia/ch01_saddle.jl",
   "julia/ch01_eigen_real_distinct.jl",
   "julia/ch01_eigen_complex.jl",
   "julia/ch01_eigen_repeated.jl",

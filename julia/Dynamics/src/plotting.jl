@@ -45,3 +45,22 @@ function pillars!(ax, x, y, v; color=:blue)
     end
     return ax
 end
+
+"""参数轴上的流动箭头（对应 python/dynamics/bifurcations.py:arrows_param）。"""
+function arrows_param!(ax, param, X_list, func; color=:black, kw...)
+    vlines!(ax, [param], minimum(X_list) - 1, maximum(X_list) + 1; color)
+    for x in X_list
+        arrows2d!(ax, [param], [x], [0.0], [func(x, param)]; normalize=false, color, kw...)
+    end
+    return ax
+end
+
+"""给定 r 处的流动箭头（对应 python/dynamics/plotting.py:arrows_with_r）。"""
+function arrows_with_r!(ax, r_val, X_list, func, func_args...; color=:black, kw...)
+    vlines!(ax, [r_val], minimum(X_list) - 1, maximum(X_list) + 1; color)
+    for x in X_list
+        arrows2d!(ax, [r_val], [x], [0.0], [func(x, func_args..., r_val)];
+                  normalize=false, color, kw...)
+    end
+    return ax
+end

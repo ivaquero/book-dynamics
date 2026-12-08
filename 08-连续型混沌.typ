@@ -375,17 +375,17 @@ BZ 反应也有可能表现出混沌现象。在这些情况下，存在某些�
 + 【进阶】取 Lorenz 系统的 Lyapunov 指数$λ_1 ≈ 0.906$、$λ_2 ≈ 0$、$λ_3 ≈ -14.57$，用 Kaplan–Yorke 公式估计吸引子维数，并说明结果为什么略大于 $2$。
 + 【进阶】用"拉伸、折叠、有界"三个条件分析 Lorenz 系统：分别指出哪一项对应散度、哪一项对应不稳定焦点、哪一项对应鞍点的稳定流形，并说明去掉其中一项会发生什么。
 
-+ 【挑战】把`python/ch05_att_lorenz.py`中的$ρ$从$14$扫到$100$（步长$0.5$），对每个参数积分$10^4$拍，用相邻轨道距离的对数增长估计最大 Lyapunov 指数，画出$λ(ρ)$曲线并标出混沌区间与周期窗口；再取$ρ ≈ 99.96$附近的窗口，从时间序列中确认周期 3 的存在。
++ 【挑战】把`python/ch08_att_lorenz.py`中的$ρ$从$14$扫到$100$（步长$0.5$），对每个参数积分$10^4$拍，用相邻轨道距离的对数增长估计最大 Lyapunov 指数，画出$λ(ρ)$曲线并标出混沌区间与周期窗口；再取$ρ ≈ 99.96$附近的窗口，从时间序列中确认周期 3 的存在。
 
 = 配套代码
 
 本章各吸引子的数值图示由以下脚本生成：
 
 #companion(
-  "python/ch05_att_clarinet.py",
-  "python/ch05_att_hpg.py",
-  "python/ch05_att_lorenz.py",
-  "python/ch05_att_rossler.py",
-  "python/ch05_food_chain.py",
-  "python/ch05_osl_bz.py",
+  "python/ch08_att_clarinet.py",
+  "python/ch08_att_hpg.py",
+  "python/ch08_att_lorenz.py",
+  "python/ch08_att_rossler.py",
+  "python/ch08_food_chain.py",
+  "python/ch08_osl_bz.py",
 )

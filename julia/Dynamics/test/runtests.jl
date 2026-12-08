@@ -100,3 +100,38 @@ if isfile(ch03_file)
 else
     @warn "缺少基线 julia/Dynamics/test/baselines/ch03.jl —— 先运行：python tests/export_baselines.py"
 end
+
+ch04_file = joinpath(@__DIR__, "baselines", "ch04.jl")
+if isfile(ch04_file)
+    include(ch04_file)  # 定义 const CH04 :: NamedTuple
+    @testset "contracts/ch04" begin
+        @test contract_eq([logistic(0.5, 0.2, 0.3)], CH04.logistic_rhs; rtol=1e-12)
+        @test contract_eq([budworm(2.0, 10.0, 0.3)], CH04.budworm_rhs; rtol=1e-12)
+        @test contract_eq(hopf([1.0, 0.5], (mu=0.4,), 0.0), CH04.hopf_rhs; rtol=1e-12)
+        @test contract_eq(snic([0.5, 0.2], (mu=-0.5,), 0.0), CH04.snic_rhs; rtol=1e-12)
+        @test contract_eq([opinion(0.3, 1.3)], CH04.opinion_rhs; rtol=1e-12)
+        @test contract_eq([lac(2.0, 0.006, 0.2)], CH04.lac_rhs; rtol=1e-12)
+        @test contract_eq([allee(200.0, 100.0)], CH04.allee_rhs; rtol=1e-12)
+
+        # python 基线按行保存，Julia 矩阵按列存储，逐行比对
+        nt = number_track([0.0, 0.25, 0.5, 0.75, 1.0], [0.0, 0.25, 0.5, 0.75, 1.0])
+        @test all(contract_eq(nt[i, :], row; rtol=1e-12)
+                  for (i, row) in enumerate(CH04.number_track))
+
+        @test contract_eq([Float64(stability(0.5, logistic, 0.2, 0.3)),
+                           Float64(stability(0.99, opinion, 1.3)),
+                           Float64(stability(0.0, allee, 100.0))], CH04.stability_flags)
+
+        stable, unstable = track_in_3D([0.1, 0.3], [10.0, 20.0])
+        @test contract_eq(collect(stable), CH04.track3d_stable; rtol=1e-10)
+        @test contract_eq(collect(unstable), CH04.track3d_unstable; rtol=1e-10)
+
+        traj, = solve_traj(hopf, [1.0, 0.0], (mu=0.4,), (0.0, 20.0), 8000)
+        @test contract_eq(traj[:, end], CH04.hopf_end; rtol=1e-4)
+
+        traj, = solve_traj(snic, [1.0, 0.0], (mu=-0.5,), (0.0, 20.0), 8000)
+        @test contract_eq(traj[:, end], CH04.snic_end; rtol=1e-4)
+    end
+else
+    @warn "缺少基线 julia/Dynamics/test/baselines/ch04.jl —— 先运行：python tests/export_baselines.py"
+end
