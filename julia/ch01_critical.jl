@@ -1,4 +1,4 @@
-# 临界点分类图（第 1 章；对应已删除的 python/ch01_critical.py）。
+# 临界点分类图
 # 运行（仓库根目录）：julia --project julia/ch01_critical.jl
 
 using CairoMakie

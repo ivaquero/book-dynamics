@@ -1,4 +1,4 @@
-# clarinet 螺旋焦点轨迹（第 1 章；对应已删除的 python/ch01_spiral.py）。
+# clarinet 螺旋焦点轨迹
 # 运行（仓库根目录）：julia --project julia/ch01_spiral.jl
 
 using CairoMakie

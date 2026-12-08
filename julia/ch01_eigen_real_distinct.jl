@@ -1,4 +1,4 @@
-# 相异实特征值三情形相图（第 1 章；复现旧图 images/eigen-real-distinct.png）。
+# 相异实特征值三情形相图
 # 面板：a 鞍点（λ 异号）、b 不稳定结点（λ 皆正）、c 稳定结点（λ 皆负）。
 # 运行（仓库根目录）：julia --project julia/ch01_eigen_real_distinct.jl
 # 输出：images/eigen-real-distinct.svg
@@ -17,9 +17,9 @@ function base_panel!(ax, coefs)
     X, Y = gen_mesh((-3.5, 3.5, -3.5, 3.5), 15)
     p = (a=coefs[1], b=coefs[2], c=coefs[3], d=coefs[4])
     u, v = derivatives((X, Y), p)
-    vector_field!(ax, X, Y, u, v; color=FIELD_COLOR)
-    hlines!(ax, [0.0]; color=:black, linewidth=1.0)
-    vlines!(ax, [0.0]; color=:black, linewidth=1.0)
+    vector_field!(ax, X, Y, u, v; color=FIELD_COLOR, shaftwidth=0.4, tipwidth=0.8, tiplength=2.0)
+    hlines!(ax, [0.0]; color=:black, linewidth=0.6)
+    vlines!(ax, [0.0]; color=:black, linewidth=0.6)
     text!(ax, 3.45, 0.05; text="x", align=(:right, :bottom), fontsize=11)
     text!(ax, 0.1, 3.45; text="y", align=(:left, :top), fontsize=11)
     ax.xticks = -3:3
@@ -30,15 +30,15 @@ function base_panel!(ax, coefs)
 end
 
 function eigendirs!(ax; x=EIG_UNSTABLE, y=EIG_STABLE)
-    lines!(ax, [-3.5, 3.5], [0, 0]; color=x, linewidth=1.3)
-    lines!(ax, [0, 0], [-3.5, 3.5]; color=y, linewidth=1.3)
+    lines!(ax, [-3.5, 3.5], [0, 0]; color=x, linewidth=0.8)
+    lines!(ax, [0, 0], [-3.5, 3.5]; color=y, linewidth=0.8)
     return ax
 end
 
 function traj!(ax, coefs, u0, tspan; color)
     p = (a=coefs[1], b=coefs[2], c=coefs[3], d=coefs[4])
     sol, _ = solve_traj(derivatives, collect(u0), p, tspan, 4000)
-    lines!(ax, sol[1, :], sol[2, :]; color, linewidth=1.4)
+    lines!(ax, sol[1, :], sol[2, :]; color, linewidth=0.8)
     return ax
 end
 

@@ -1,4 +1,4 @@
-# Collins 遗传开关相图（第 1 章，第 13 章复用；对应已删除的 python/ch01_switch_collins.py）。
+# Collins 遗传开关相图
 # 运行（仓库根目录）：julia --project julia/ch01_switch_collins.jl
 
 using CairoMakie

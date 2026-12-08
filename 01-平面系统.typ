@@ -123,7 +123,7 @@ $
 - 若特征值异号（积小于零），则称临界点为鞍点（saddle）
 
 #figure(
-  image("images/eigen-real-distinct.png", width: 60%),
+  image("images/eigen-real-distinct.svg", width: 60%),
   caption: "实数特征值",
 )
 
@@ -149,7 +149,7 @@ $
 - 若$α = 0$，则临界点被称为中心（center）
 
 #figure(
-  image("images/eigen-complex.png", width: 60%),
+  image("images/eigen-complex.svg", width: 60%),
   caption: "复数特征值",
 )
 
@@ -164,7 +164,7 @@ $
 - 若只有一个线性无关的特征向量，则$bold(A)$亏损，通解含广义特征向量项$bold(x)(t) = (C_1 bold(v) + C_2 (t bold(v) + bold(w))) e^(λ t)$，其中$(bold(A) - λ bold(I)) bold(w) = bold(v)$。除特征方向所在的直线外，轨线都沿唯一特征方向切向进入或离开原点。临界点称为退化结点（degenerate node）。
 
 #figure(
-  image("images/eigen-repeated.png", width: 50%),
+  image("images/eigen-repeated.svg", width: 50%),
   caption: "重复特征值",
 )
 
@@ -221,7 +221,7 @@ $ T^2 - 4 D = 0 $
 其中，$D = det(bold(A))$，$T = tr(bold(A))$。可得这样的结论：抛物线$T^2 = 4 D$是结点与焦点的分界，纵轴$T = 0$是稳定与不稳定的分界，两者把$(T, D)$平面分成若干区域，每个区域对应一类临界点。
 
 #figure(
-  image("images/td-plane.svg", width: 62%),
+  image("images/td-plane.svg", width: 50%),
   caption: [迹-行列式平面上的临界点分类。抛物线以上是结点（特征值为实），以下 $D > 0$ 区是焦点（特征值为复）；纵轴以左稳定，以右不稳定],
 )
 
@@ -331,6 +331,9 @@ $ bold(x)(t) = C_1 exp(t)(1, - 1)^⊤ + C_2 exp(3 t)(1, 1)^⊤ $
   "julia/ch01_critical.jl",
   "julia/ch01_spiral.jl",
   "julia/ch01_saddle.jl",
+  "julia/ch01_eigen_real_distinct.jl",
+  "julia/ch01_eigen_complex.jl",
+  "julia/ch01_eigen_repeated.jl",
   "julia/ch01_orthogonalization.jl",
   "julia/ch01_switch_collins.jl",
   "julia/ch01_td_plane.jl",
