@@ -152,7 +152,7 @@ Lyapunov 指数谱（spectrum of Lyapunov exponents）是表征无限接近的�
 
 #figure(
   image("images/ch05/attr-rossler.png", width: 50%),
-  caption: "rössler attractor",
+  caption: "Rössler 吸引子",
 )
 
 想象一个三维系统的无限球体的扰动初始条件。随着时间的增加，球体将演变成一个无限小椭球。若$d_0$是球体的初始半径，则$d_j = d_0 e^(λ_j t)(j = 1, 2, 3)$定义椭球的轴。对于三维系统可知，
@@ -346,7 +346,7 @@ $
 
 #figure(
   image("images/ch05/reaction-bz.png", width: 40%),
-  caption: "bz reaction",
+  caption: "BZ 振荡反应",
 )
 
 需要注意的是，化学反应与许多其他类型的动力系统不同，封闭的化学反应不能围绕其化学平衡状态进行振荡。混合物中一些反应物的浓度反复通过同一数值；但，推动振荡的能量释放反应不断向完成方向移动，这意味着振荡最终会停止。
@@ -355,7 +355,7 @@ BZ 反应也有可能表现出混沌现象。在这些情况下，存在某些�
 
 #figure(
   image("images/ch05/reaction-bz2.png", height: 30%),
-  caption: "bz reaction 2",
+  caption: "BZ 振荡反应（二）",
 )
 
 #chapterbib("08-连续型混沌.typ")

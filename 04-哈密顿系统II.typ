@@ -27,7 +27,7 @@ $ r_(n+1) = P(r_n) $
 
 #figure(
   image("images/ch06/poincare-sec.png", width: 40%),
-  caption: "Poincaré section",
+  caption: "Poincaré 截面",
 )
 
 满足公式$P(r^*) = r *$的点$r^*$被称为周期 1 不动点（fixed point of period one）。
@@ -48,7 +48,7 @@ $
 
 #figure(
   image("images/ch06/poincare-sec2.png", width: 60%),
-  caption: "Poincaré section 2",
+  caption: "Poincaré 截面（二）",
 )
 
 不难知道，原点为稳定的焦点，流向为逆时针。对系统中的线段$Σ = (x, y) ∈ ℝ^2 : 0 ≤ x ≤ 1, y = 0$，转化为极坐标，$dot(r) = -r^2, dot(θ) = 1$，有初始条件：$r(0) = 1$和$θ(0) = 0$
@@ -121,7 +121,7 @@ $ H(p, q) = ω_1 / 2 (p_1^2 + q_1^2) + ω_2 / 2 (p_2^2 + q_2^2) $
 
 #figure(
   image("images/ch06/hamiltonian2.png", width: 50%),
-  caption: "hamiltonian 2",
+  caption: "准周期解在 Poincaré 截面上的闭合曲线",
 )
 
 设一个具有两个自由度的 Hamiltonian 由$H = H_0 + ɛ H_1$给出，其中，$ɛ$是一个小参数，$H_0$是不可逆的，$H_1$使$H$不可逆。在$ɛ = 0$时存在的准周期极限环（也称为 KAM 环面），在$0 < ɛ ≪ 1$时也会存在，但会被扰动变形。KAM 环面随着$ɛ$增加而逐个溶解，点开始散布在 Poincaré 平面周围。
@@ -161,7 +161,7 @@ $
 
 #figure(
   image("images/ch06/mod-duffing.png", width: 40%),
-  caption: "duffing model",
+  caption: "Duffing 模型",
 )
 
 - 当$β < 0$时，Duffing 方程建立了一个周期性受力钢梁在两块磁铁之间偏转的模型。
@@ -205,7 +205,7 @@ $
 
 #figure(
   image("images/ch06/eq-duffing.png", width: 90%),
-  caption: "duffing equation",
+  caption: "Duffing 方程的相图",
 )
 
 - 当$Γ = 0$时，系统有三个临界点，分别是$M = (-1, 0), N = (1, 0), O = (0, 0)$。
@@ -225,7 +225,7 @@ $
 
 #figure(
   image("images/ch06/bif-duffing.png", width: 60%),
-  caption: "duffing bifurcation",
+  caption: "Duffing 系统的分岔图",
 )
 
 - 当$0 ≤ Γ < 0.32$时，图中的实心曲线代表稳态行为。

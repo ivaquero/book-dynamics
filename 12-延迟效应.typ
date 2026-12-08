@@ -45,7 +45,7 @@ $
 
 #figure(
   image("images/ch09/step.png", width: 40%),
-  caption: "step",
+  caption: "阶跃函数的响应",
 )
 
 = 线性稳定性分析
@@ -155,7 +155,7 @@ $
 
 #figure(
   image("images/ch09/lv-delay.png", width: 60%),
-  caption: "lv delay",
+  caption: "时滞 Lotka–Volterra 模型",
 )
 
 == Mackey-Glass 方程

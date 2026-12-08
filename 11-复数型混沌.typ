@@ -92,7 +92,7 @@ $ z_(n+1) = z_n^2 $
 
 #figure(
   image("images/ch12/julia-set.png", width: 80%),
-  caption: "julia set",
+  caption: "Julia 集",
 )
 
 #example[
@@ -126,7 +126,7 @@ $ 0 + 0 i, c, c^2 + c, (c^2 + c)^2 + c, … $
 
 #figure(
   image("images/ch12/mandelbrot-set.png", width: 80%),
-  caption: "mandelbrot set",
+  caption: "Mandelbrot 集",
 )
 
 == 周期轨道的边界
@@ -210,8 +210,8 @@ $|dv(f_c^2, z)(z_(2, 1))|= |4 + 4 c|)$
 $ |c + 1| = 1 / 4 $
 
 #figure(
-  image("images/ch12/mandelbrot-boundary.png", width: 60%),
-  caption: "mandelbrot boundary",
+  image("images/ch12/mandelbrot-boundary.svg", width: 60%),
+  caption: "Mandelbrot 集的边界",
 )
 
 在 Argand 平面上形成了一个半径为 1/4 的以$(-1, 0)$为中心的圆。

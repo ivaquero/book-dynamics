@@ -21,7 +21,7 @@
   #colbreak()
 
   #[
-    #image("images/fermenter.png", width: 100%)
+    #image("images/fermenter.svg", width: 100%)
   ]
 ]
 
@@ -172,7 +172,7 @@ $
 
 #figure(
   image("images/ch02/lotka-volterra.png", width: 80%),
-  caption: "Lotka-Volterra",
+  caption: "Lotka–Volterra 模型的相轨线",
 )
 #genby("python/ch02_lotka_volterra.py")
 
@@ -297,7 +297,7 @@ $
 
 #figure(
   image("images/ch02/holling-tanner.png", width: 60%),
-  caption: "Holling-Tanner",
+  caption: "Holling–Tanner 模型",
 )
 #genby("python/ch02_holling_tanner.py")
 

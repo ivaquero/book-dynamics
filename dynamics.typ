@@ -1,7 +1,7 @@
 #import "lib/lib.typ": *
 
 #cover(info)
-#contents(depth: 1, info: info)
+#contents(depth: 2, info: info)
 
 #include "00-前言.typ"
 
@@ -20,6 +20,7 @@
   counter-definition-local.update(0)
   counter(math.equation).update(0)
   counter(figure.where(kind: image)).update(0)
+  counter(figure.where(kind: table)).update(0)
   set figure(numbering: chapter-figure-numbering)
   include filename
   counter(heading).update(0)

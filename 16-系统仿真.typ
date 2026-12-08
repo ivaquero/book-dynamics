@@ -22,7 +22,7 @@ Lagrangian 途径从运动物体的角度出发。给出所有感兴趣的物体
 
 #figure(
   image("images/ch16/approaches.png", width: 60%),
-  caption: "approaches",
+  caption: "Lagrangian 与 Eulerian 两种途径",
 )
 
 = 符号积分

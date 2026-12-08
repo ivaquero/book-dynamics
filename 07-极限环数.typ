@@ -200,7 +200,7 @@ $
 其中，$F(x) = ∫_0^x f(s) d s = -x + x^3$，在 Liénard 平面内。Liénard 证明了系统有一个唯一的极限环。包含小参数的系统用 Melnikov 积分进行了考虑。
 
 #figure(
-  image("images/ch08/lienard-big-pm.png", width: 50%),
+  image("images/ch08/lienard-big-pm.svg", width: 50%),
   caption: "Liénard 系统",
 )
 
@@ -268,7 +268,7 @@ Christopher 和 Lynch @christopherSmallAmplitudeLimitCycle1999 最近又提出�
 
 #figure(
   image("images/ch08/table-lynch.png", width: 80%),
-  caption: "table lynch",
+  caption: "Lynch 极限环统计表",
 )
 
 Christopher 和 Lloyd @christopherSmallAmplitudeLimitCycles1996 已经证明了上表是对称的，但只是在$f(x)$中的线性系数非零的情况下，最终目的是建立$hat(H)(m, n)$作为$f$和$g$的次数函数的一般公式。2013 年，韩茂安和 Romanovski @hanNumberLimitCycles2013 使用新的方法给出了更多的结果。

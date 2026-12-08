@@ -52,7 +52,7 @@ $
 
 #figure(
   image("images/ch04/bif-saddle.png", width: 40%),
-  caption: "saddle bifurcation",
+  caption: "鞍结分岔",
 )
 
 #example[
@@ -88,7 +88,7 @@ $ dv(y, x) = y / x^2 $
 
 #figure(
   image("images/ch04/bif-transcritical.png", width: 40%),
-  caption: "transcritical bifurcation",
+  caption: "跨临界分岔",
 )
 
 解由$|y| = K e^(-1 / x)$给出，其中$K$是一个常数。
@@ -127,7 +127,7 @@ $ dv(y, x) = y / x^3 $
 
 #figure(
   image("images/ch04/bif-pitchfork.png", width: 40%),
-  caption: "pitchfork bifurcation",
+  caption: "叉形分岔",
 )
 
 == Hopf 分岔
@@ -145,7 +145,7 @@ $
 
 #figure(
   image("images/ch04/bif-hopf.png", width: 60%),
-  caption: "hopf bifurcation",
+  caption: "Hopf 分岔",
 )
 
 #example[
@@ -217,7 +217,7 @@ Hopf 分岔。
 
 #figure(
   image("images/ch04/bistability1.png", width: 50%),
-  caption: "bistability 1",
+  caption: "双稳态（一）",
 )
 
 == 多稳态
@@ -243,7 +243,7 @@ $
 
 #figure(
   image("images/ch04/bistability2.png", width: 50%),
-  caption: "bistability 2",
+  caption: "双稳态（二）",
 )
 
 通过先增大再减小参数$μ$，可得到一个双稳态区域，在这种情况下，在$μ = 0$处出现超临界 Hopf 分岔，在$μ_A$和$μ_B$处分别出现极限环的鞍结分岔。在机械系统中已经观察到不同稳定状态之间的跳跃。需要选择能避免这种
@@ -278,7 +278,7 @@ $ bold(J) = mat(delim: "[", 1 - 3 r^2, 0; cos θ, - r sin θ) $
 
 #figure(
   image("images/ch04/bif-snic.png", width: 60%),
-  caption: "snic bifurcation",
+  caption: "不变圆上的鞍结分岔",
 )
 
 = 习题

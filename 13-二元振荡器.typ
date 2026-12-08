@@ -31,7 +31,7 @@ $ u = γ v $
 零倾线之所以有用，是因为在$dot(u) = 0$的曲线上水平分量为零，轨线只能竖直穿过；在$dot(v) = 0$的直线上竖直分量为零，轨线只能水平穿过。据此把相平面切成若干区域，各区中$dot(u)$与$dot(v)$的符号固定，不必求解方程就能勾出相图的骨架。
 
 #figure(
-  image("images/ch13/fitzhugh-nagumo.png", width: 70%),
+  image("images/ch13/fitzhugh-nagumo.svg", width: 70%),
   caption: [FitzHugh-Nagumo 系统的相平面：红色为极限环轨迹，蓝色虚线为两条零倾线（nullclines）],
 )<fhn-phase>
 

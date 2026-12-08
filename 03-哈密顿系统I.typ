@@ -12,7 +12,7 @@ $ x(t, ɛ) = sum_(i = 0) ɛ^i x_i(t) $
 
 $ f(ɛ) = sum_(n = 0)^N a_n ϕ_n (ɛ) + O (ϕ_(n+1)(ɛ)) "as" med ɛ → 0 $
 
-其中，序列构成一个渐进标度，使得每个$n ≥ 0$。
+其中，序列构成一个渐近标度，使得每个$n ≥ 0$。
 
 $ ϕ_(n+1)(ɛ) = o (ϕ_n (ɛ)) med "as" med ɛ → 0 $
 
@@ -41,7 +41,7 @@ $ dot.double(x) + x = ɛ x^3 $
 
 #figure(
   image("images/ch03/eq-duffing.png", width: 60%),
-  caption: "duffing",
+  caption: "Duffing 方程的相轨线",
 )
 
 = Hamiltonian 系统
@@ -85,7 +85,7 @@ $
 
 #figure(
   image("images/ch03/hamiltonian.png", width: 80%),
-  caption: "Hamiltonian",
+  caption: "Hamilton 系统的相轨线",
 )
 
 按能量给轨线分类，可以不必解方程就看懂这张相图。取$l = 1$、$g = 9.8$：
@@ -167,7 +167,7 @@ $ lim_(t → ∞) norm(x(t) - x_0(t)) = 0 $
   其中，$x ∈ n$，则
 
   + 若$∀x ∈ E$，$dot(V)(x) ≤ 0$，则$x_0$是稳定的。
-  + 若$∀x ∈ E$，$dot(V)(x) < 0$，则$x_0$是渐进稳定的。
+  + 若$∀x ∈ E$，$dot(V)(x) < 0$，则$x_0$是渐近稳定的。
   + 若$∀x ∈ E$，$dot(V)(x) > 0$，则$x_0$是不稳定的。
 ]
 

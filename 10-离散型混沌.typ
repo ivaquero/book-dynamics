@@ -21,7 +21,7 @@ $
 
 #figure(
   image("images/ch11/tent.png", width: 40%),
-  caption: "tent map",
+  caption: "帐篷映射",
 )
 
 #strong[数值迭代]：由
@@ -33,8 +33,8 @@ $ x_(n+1) = T(x_n) $
 #strong[图迭代]：从初始点$x_0$开始，画一条垂直线，直至函数$T(x)$。从这一点开始，向左或向右画一条水平线，连接对角线$y = x$，$x$坐标对应于迭代$x_1 = T(x_0)$。从点$(x_1, T(x_0))$出发，向上或向下画一条垂直线，连接函数$T(x)$。从这一点到对角线的点$(x_2, T(x_1))$画一条水平线。
 
 #figure(
-  image("images/ch11/cobweb.png", width: 60%),
-  caption: "cobweb",
+  image("images/ch11/cobweb.svg", width: 60%),
+  caption: "蛛网图",
 )
 
 == 周期 1 固定点
@@ -111,7 +111,7 @@ $ x_(n+1) = f_μ (x_n) $
 
 #figure(
   image("images/ch11/logistic.png", width: 40%),
-  caption: "logistic map",
+  caption: "Logistic 映射",
 )
 
 与帐篷图一样，对于参数$μ$的不同值，可进行简单的数值和图迭代。为了找到周期
@@ -198,8 +198,8 @@ $|pdv(f_μ^2, x) (x_(2, 1))|= 1$
 分岔理论中，Feigenbaum 常数是两个数学常数，它们都表示非线性图的分岔图中的比率。费根鲍姆（Mitchell J. Feigenbaum，1944\~2019）在 1975 年将一个常数与周期倍增分岔（period-doubling bifurcation）关联@feigenbaumUniversalityComplexDiscrete1975。
 
 #figure(
-  image("images/ch11/bif-logistic.png", width: 60%),
-  caption: "bifurcation",
+  image("images/ch11/bif-logistic.svg", width: 60%),
+  caption: "Logistic 映射的分岔图",
 )
 
 Feigenbaum 发现方程表现出周期性，且随着参数$μ$的不断增加，它表现出来的周期性会不断增加，会从 2 周期变成 4 周期，然后变成 8 周期。
@@ -241,7 +241,7 @@ $ L = lim_(n → ∞)(1 / n sum ln |T^' (x_i)|) = ln μ $
 
 #figure(
   image("images/ch11/logistic-lyapunov.png", width: 60%),
-  caption: "lyapunov exponent",
+  caption: "Lyapunov 指数",
 )
 
 #example[
@@ -280,8 +280,8 @@ $ G(x) = e^(-α x^2) + β $
 $ x_(n+1) = G(x_n) $
 
 #figure(
-  image("images/ch11/gaussian-map.png", width: 60%),
-  caption: "gaussian map",
+  image("images/ch11/gaussian-map.svg", width: 60%),
+  caption: "Gauss 映射",
 )
 由于该迭代有两个参数，预期动态比逻辑映射更复杂。在逻辑映射中出现的所有特征在 Gauss 映射中也都存在。但，后者的某些特征在逻辑映射中完全没有表现出来。这些额外的现象中的一些可被描述为周期气泡（period bubblings）、周期去倍增（period undoublings）和双稳态。这些特征可出现在分岔图中。
 
@@ -341,13 +341,15 @@ $ bold(J) = mat(delim: "[", - 2 α x, 1; β, 0) $
 定点$bold(A)$的特征值为$λ_1 ≈ - 0.28, λ_2 ≈ 1.78$，故，$bold(A)$为鞍点。定点$B$的特征值为$λ_1 = -1, λ_2 = 0.5$。因此这个临界点是双曲的。
 
 #figure(
-  image("images/ch11/henon-map.png", width: 60%),
-  caption: "hénon map",
+  image("images/ch11/henon-map.svg", width: 60%),
+  caption: "Hénon 映射",
 )
 
-#strong[例]：求 $α = 1.2$和$β = 0.4$时，Hénon 映射的 Lyapunov 指数。
+#example[
+  求 $α = 1.2$和$β = 0.4$时，Hénon 映射的 Lyapunov 指数。
 
-在这些情况下，初始条件的选择是很重要的，因为有些轨道是无界的，会移动到无穷大。必须从这个映射的吸引盆（basin of attraction）内的点开始。但，对于 Hénon 映射来说，在$α$的参数值范围内，不同的混沌吸引子可同时存在，这个系统在某些参数值上也会出现滞后现象（hysteresis）。
+  在这些情况下，初始条件的选择是很重要的，因为有些轨道是无界的，会移动到无穷大。必须从这个映射的吸引盆（basin of attraction）内的点开始。但，对于 Hénon 映射来说，在$α$的参数值范围内，不同的混沌吸引子可同时存在，这个系统在某些参数值上也会出现滞后现象（hysteresis）。
+]
 
 #chapterbib("10-离散型混沌.typ")
 
