@@ -1,5 +1,11 @@
 [deps]
-Catalyst = "479239e8-5488-4da2-87a7-35f2df7eef83"
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+DifferentialEquations = "0c46a032-eb83-5123-abaf-570d42b7fbaa"
+Dynamics = "8794b347-c5fc-493a-89ba-0a064f987dbe"
+Groebner = "0b43b601-686d-58a3-8a1c-6623616c7cd4"
 Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
 ModelingToolkit = "961ee093-0014-501f-94e3-6117800e7a78"
 Symbolics = "0c5d862f-8b57-4792-8d23-62f2024744c7"
+
+[sources]
+Dynamics = {path = "julia/Dynamics"}

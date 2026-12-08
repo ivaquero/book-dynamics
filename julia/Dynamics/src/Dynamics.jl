@@ -1,0 +1,32 @@
+"""
+Dynamics —— 《动力系统入门》配套 Julia 包。
+
+与 `python/dynamics/` 逐模块对应；章节脚本（`julia/chNN_*.jl`）只依赖本包。
+签名约定（全书统一）：
+
+- 右端函数一律 out-of-place：`f(u, p, t)`，`p::NamedTuple` 携参数；
+- 教学性积分器（euler 系列）手写保留，不代理给微分方程库；
+- 绘图原语基于 CairoMakie，`book_theme!()` 复刻 matplotlib 侧的成书样式。
+
+模块状态：systems / integrators 已就位（ch01 试点子集），
+其余为占位，随章节迁移逐步填充。
+"""
+module Dynamics
+
+using LinearAlgebra
+using CairoMakie
+
+include("systems.jl")
+include("integrators.jl")
+include("plotting.jl")
+include("style.jl")
+include("maps.jl")
+include("bifurcations.jl")
+include("fractals.jl")
+include("symbolic.jl")
+
+export clarinet, collins, euler_fixed, solve_traj
+export derivatives, gen_mesh, vector_field!, pillar, pillars!
+export book_theme!, figure_path
+
+end
