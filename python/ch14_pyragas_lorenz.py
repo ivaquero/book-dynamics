@@ -5,10 +5,10 @@
 接入控制后位置不变，只改变其稳定性；但增益过大反而会把轨道推出稳定域。
 """
 
-from pathlib import Path
-
 import matplotlib.pyplot as plt
 import numpy as np
+
+from .dynamics.plot_style import save, use_book_style
 
 SIGMA, RHO, BETA = 10.0, 28.0, 8.0 / 3.0
 TARGET = np.array([np.sqrt(BETA * (RHO - 1))] * 2 + [RHO - 1])
@@ -16,8 +16,9 @@ DT = 0.005
 TAU = 0.5
 T_SWITCH = 40.0
 T_TOTAL = 80.0
+T_TABLE = 200.0
+GAINS = (1.0, 2.0, 4.0, 8.0, 12.0, 20.0)
 X0 = np.array([1.0, 1.0, 1.0])
-OUT = Path(__file__).resolve().parent.parent / "images" / "ch14" / "pyragas-lorenz.svg"
 
 
 def lorenz(s):
@@ -50,11 +51,21 @@ def integrate(t_total, dt, tau, gain, t_switch, x0):
     return np.arange(n_steps) * dt, traj
 
 
+def gain_table():
+    """章内算例表格：固定 $\\tau$，扫描增益，给出终端时刻到 $C_+$ 的距离。"""
+    print(f"tau = {TAU}, 目标 C_+ = {TARGET.round(3)}")
+    for gain in GAINS:
+        _, traj = integrate(T_TABLE, DT, TAU, gain, T_SWITCH, X0)
+        err = np.linalg.norm(traj - TARGET, axis=1)[-1]
+        print(f"K = {gain:5.1f}  |x(T) - x*| = {err:.2e}")
+
+
 def main():
+    use_book_style()
     t, traj_small = integrate(T_TOTAL, DT, TAU, 2.0, T_SWITCH, X0)
     _, traj_large = integrate(T_TOTAL, DT, TAU, 12.0, T_SWITCH, X0)
 
-    _, (ax_t, ax_e) = plt.subplots(2, 1, figsize=(7, 4.4), sharex=True)
+    fig, (ax_t, ax_e) = plt.subplots(2, 1, figsize=(7, 4.4), sharex=True)
 
     ax_t.plot(t, traj_small[:, 0], "k-", lw=0.8)
     ax_t.axhline(TARGET[0], color="tab:red", ls="--", lw=1, label="$x^*_{C_+}$")
@@ -82,9 +93,9 @@ def main():
     ax_e.set(xlabel="$t$", ylabel="$\\| \\mathbf{x} - \\mathbf{x}^* \\|$")
     ax_e.legend(loc="lower left", frameon=False)
 
-    plt.tight_layout()
-    plt.savefig(OUT, bbox_inches="tight")
-    plt.show()
+    fig.tight_layout()
+    save(fig, "pyragas-lorenz", 14)
+    gain_table()
 
 
 if __name__ == "__main__":

@@ -1,12 +1,16 @@
-function euler_forward(t, n_steps, y₀)
-    f = zeros(size(t))
-    y = zeros(size(t))
-    y[1] = y₀
-    y[2] = f[end-1]
+"""
+    euler_forward(f, t, y₀)
 
-    for ii ∈ 1:n_steps
-        f[ii] = 3 + exp(-t[ii]) - 2 * y[ii]
-        y[ii+1] = y[ii] + f[ii] * h
+前向 Euler 法：y' = f(t, y)，t 为等距网格。一阶精度，O(h)。
+"""
+function euler_forward(f, t, y₀)
+    h = t[2] - t[1]
+    y = zeros(length(t))
+    y[1] = y₀
+
+    for ii ∈ 1:length(t)-1
+        y[ii+1] = y[ii] + h * f(t[ii], y[ii])
     end
+
     return y
 end

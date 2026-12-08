@@ -7,7 +7,7 @@
 
 === 基本公式
 
-已知函数$y = f(x)$在$n+1$个不同的点$x_0, x_1,… , x_2$上的函数值分别为$y_0, y_1, …, y_n$。则$n$次 Lagrange 插值多项式为
+已知函数$y = f(x)$在$n+1$个不同的点$x_0, x_1, … , x_n$上的函数值分别为$y_0, y_1, …, y_n$。则$n$次 Lagrange 插值多项式为
 
 $
   P_n (x) = y_0 underbrace(ℓ_0 (x), ℓ_0 (x_0) = 1) + y_1 underbrace(ℓ_1 (x), ℓ_1 (x_1) = 1) + ⋯ + y_n underbrace(ℓ_n (x), ℓ_n (x_n) = 1)
@@ -50,7 +50,7 @@ $
   P_n (x) = frac(sum_(j=0)^n frac(w_j, x-x_j) y_j, sum_(j=0)^n frac(w_j, x-x_j))
 $
 
-此公式被称为质心公式（barycentic formula）。其中，$w_j$不再随$x$变化，只算一次即可。即
+此公式被称为重心插值公式（barycentric interpolation formula）。其中，$w_j$不再随$x$变化，只算一次即可。即
 
 $
   w_j = frac(1, product_(k=0,k≠j)^n (x_j - x_k))
@@ -61,16 +61,16 @@ $
 假设$f(x)$有$n+1$阶连续导数，可令 Lagrange 插值多项式的误差为
 
 $
-  f(x) - P_n (x) = frac(f^(n + 1) (xi), (n + 1)!) l(x)a
+  f(x) - P_n (x) = frac(f^(n + 1) (xi), (n + 1)!) l(x)
 $
 
-选取 Chebyshev 结点结点使如下公式的值尽可能小
+要使误差在上式中尽可能小，就应选取结点让下式在整个区间上的最大值尽可能小
 
 $
   |l(x)| = |(x - x_0) ⋯ (x - x_n)|
 $
 
-=== Hermite 积分公式
+=== Hermite 插值公式
 
 将权重写为如下形式
 
@@ -79,7 +79,7 @@ $ w_j = frac(1, l'(x_j)) $
 利用留数定理可得
 
 $
-  l_i (x) & = frac(l(x), l'(x_i)(x - x_j)) \
+  l_i (x) & = frac(l(x), l'(x_i)(x - x_i)) \
           & = l(x) "Res"(frac(1, l(t)(x - t)); t = x_i) \
           & = frac(1, 2pi i) ∫_(Γ_j) frac(1, l(t)(x - t)) dd(t)
 $
@@ -87,7 +87,7 @@ $
 其中，$Γ_j$为只包围结点$x_j$的正向闭合曲线。进而有
 
 $
-  p(x) = frac(1, 2pi i) ∫_(Γ'_j) underbrace(frac(l(x), l(t)(x - t)), #ctext("结点的积分")) underbrace(frac(f(t), (1)), #ctext("结点的函数值")) dd(t)
+  p(x) = frac(1, 2pi i) ∫_(Γ'_j) underbrace(frac(l(x), l(t)(x - t)), #ctext("结点的积分")) underbrace(f(t), #ctext("结点的函数值")) dd(t)
 $
 
 其中，$Γ'$为只包围了结点$x_0, x_1, ⋯ , x_n$的正向闭合曲线。又
