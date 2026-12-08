@@ -1,9 +1,9 @@
-"""导出 ch01–ch04 数值基线，供 julia/Dynamics 契约测试比对。
+"""导出 ch01–ch04、ch06、ch07 数值基线，供 julia/Dynamics 契约测试比对。
 
 运行（仓库根目录）：
     .venv/Scripts/python.exe tests/export_baselines.py
 
-产出 julia/Dynamics/test/baselines/ch01.jl–ch04.jl（Julia 字面量 NamedTuple）。
+产出 julia/Dynamics/test/baselines/ch01.jl–ch04.jl、ch06.jl、ch07.jl（Julia 字面量 NamedTuple）。
 双轨迁移期间每迁一章，在此追加对应章节的基线条目。
 """
 
@@ -37,10 +37,16 @@ from python.dynamics.systems import (
     Holling_Tanner,
     clarinet,
     collins,
+    duffing,
     duffing_simple,
+    hamiltonian_4d,
     hamiltonian_fun,
+    homoclinic,
+    lienard,
     logistic_eq,
     lotka_volterra,
+    poincare_derivatives,
+    poincare_dx_dt,
 )
 
 OUT = ROOT / "julia" / "Dynamics" / "test" / "baselines"
@@ -177,11 +183,67 @@ def ch04():
             dense_output=True, rtol=1e-12, atol=1e-14,
         )
         rhs[name] = sol.sol(20.0)
+
+    # ch04 新复现脚本：受迫 Duffing、4D 哈密顿、庞加莱系统
+    rhs["forced_duffing_rhs"] = duffing(0.0, [1.0, 0.0], 1, -1, 1.25, 0.5, 0.3)
+    rhs["forced_duffing_rhs_t1"] = duffing(1.0, [0.5, -0.2], 1, -1, 1.25, 0.5, 0.3)
+    rhs["hamiltonian4d_rhs"] = hamiltonian_4d(
+        0.0, [0.5, 1.5, 0.5, 0.0], np.sqrt(2), 1
+    )
+    rhs["poincare_derivatives_rhs"] = poincare_derivatives(0.0, [1.0, 0.0])
+    rhs["poincare_dx_dt_rhs"] = poincare_dx_dt([0.5, 0.5], 0.0)
+
+    def ref(func, u0, tspan, args=()):
+        sol = solve_ivp(
+            func, tspan, u0, args=args, dense_output=True, rtol=1e-12, atol=1e-14
+        )
+        return sol.sol(tspan[1])
+
+    rhs["forced_duffing_end10"] = ref(
+        duffing, [1.0, 0.0], (0.0, 10.0), (1, -1, 1.25, 0.5, 0.3)
+    )
+    rhs["hamiltonian4d_end10"] = ref(
+        hamiltonian_4d, [0.5, 1.5, 0.5, 0.0], (0.0, 10.0), (np.sqrt(2), 1)
+    )
+    rhs["poincare_end10"] = ref(poincare_derivatives, [1.0, 0.0], (0.0, 10.0))
     return rhs
 
 
+def ch06():
+    """ch06 基线：同宿分岔右端与高精度参考解终点。"""
+    from scipy.integrate import solve_ivp
+
+    sol = solve_ivp(
+        homoclinic, (0.0, 5.0), [1.0, 0.0], args=(0.0,),
+        dense_output=True, rtol=1e-12, atol=1e-14,
+    )
+    return {
+        "homoclinic_rhs": homoclinic(0.0, [1.0, 0.0], 0.0),
+        "homoclinic_rhs_c01": homoclinic(0.0, [0.5, 0.2], 0.1),
+        "homoclinic_end5": sol.sol(5.0),
+    }
+
+
+def ch07():
+    """ch07 基线：Liénard 右端与高精度参考解终点。"""
+    from scipy.integrate import solve_ivp
+
+    sol = solve_ivp(
+        lienard, (0.0, 5.0), [1.0, 0.0], args=(1.0,),
+        dense_output=True, rtol=1e-12, atol=1e-14,
+    )
+    return {
+        "lienard_rhs": lienard(0.0, [1.0, 0.0], 1.0),
+        "lienard_rhs_mu2": lienard(0.0, [0.5, -0.2], 2.0),
+        "lienard_end5": sol.sol(5.0),
+    }
+
+
 def main():
-    sections = {"ch01": ch01(), "ch02": ch02(), "ch03": ch03(), "ch04": ch04()}
+    sections = {
+        "ch01": ch01(), "ch02": ch02(), "ch03": ch03(), "ch04": ch04(),
+        "ch06": ch06(), "ch07": ch07(),
+    }
     for name, data in sections.items():
         lines = [
             "# 自动生成，勿手改：python tests/export_baselines.py",

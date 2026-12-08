@@ -131,7 +131,56 @@ if isfile(ch04_file)
 
         traj, = solve_traj(snic, [1.0, 0.0], (mu=-0.5,), (0.0, 20.0), 8000)
         @test contract_eq(traj[:, end], CH04.snic_end; rtol=1e-4)
+
+        # 同批新增：受迫 Duffing / 4D 哈密顿 / 庞加莱系统
+        @test contract_eq(duffing([1.0, 0.0], 0.0), CH04.forced_duffing_rhs; rtol=1e-12)
+        @test contract_eq(duffing([0.5, -0.2], 1.0), CH04.forced_duffing_rhs_t1; rtol=1e-12)
+        @test contract_eq(hamiltonian_4d([0.5, 1.5, 0.5, 0.0], 0.0),
+                          CH04.hamiltonian4d_rhs; rtol=1e-12)
+        @test contract_eq(poincare_derivatives([1.0, 0.0], 0.0),
+                          CH04.poincare_derivatives_rhs; rtol=1e-12)
+        @test contract_eq(poincare_dx_dt([0.5, 0.5], 0.0),
+                          CH04.poincare_dx_dt_rhs; rtol=1e-12)
+
+        p_duffing = (alpha=1.0, beta=-1.0, omega=1.25, gamma=0.5, k=0.3)
+        traj, = solve_traj(duffing, [1.0, 0.0], p_duffing, (0.0, 10.0), 4000)
+        @test contract_eq(traj[:, end], CH04.forced_duffing_end10; rtol=1e-4)
+
+        traj, = solve_traj(hamiltonian_4d, [0.5, 1.5, 0.5, 0.0],
+                           (w1=sqrt(2.0), w2=1.0), (0.0, 10.0), 4000)
+        @test contract_eq(traj[:, end], CH04.hamiltonian4d_end10; rtol=1e-4)
+
+        traj, = solve_traj(poincare_derivatives, [1.0, 0.0], NamedTuple(), (0.0, 10.0), 4000)
+        @test contract_eq(traj[:, end], CH04.poincare_end10; rtol=1e-4)
     end
 else
     @warn "缺少基线 julia/Dynamics/test/baselines/ch04.jl —— 先运行：python tests/export_baselines.py"
+end
+
+ch06_file = joinpath(@__DIR__, "baselines", "ch06.jl")
+if isfile(ch06_file)
+    include(ch06_file)  # 定义 const CH06 :: NamedTuple
+    @testset "contracts/ch06" begin
+        @test contract_eq(homoclinic([1.0, 0.0], 0.0), CH06.homoclinic_rhs; rtol=1e-12)
+        @test contract_eq(homoclinic([0.5, 0.2], (C=0.1,), 0.0),
+                          CH06.homoclinic_rhs_c01; rtol=1e-12)
+        traj, = solve_traj(homoclinic, [1.0, 0.0], (C=0.0,), (0.0, 5.0), 4000)
+        @test contract_eq(traj[:, end], CH06.homoclinic_end5; rtol=1e-4)
+    end
+else
+    @warn "缺少基线 julia/Dynamics/test/baselines/ch06.jl —— 先运行：python tests/export_baselines.py"
+end
+
+ch07_file = joinpath(@__DIR__, "baselines", "ch07.jl")
+if isfile(ch07_file)
+    include(ch07_file)  # 定义 const CH07 :: NamedTuple
+    @testset "contracts/ch07" begin
+        @test contract_eq(lienard([1.0, 0.0], 0.0), CH07.lienard_rhs; rtol=1e-12)
+        @test contract_eq(lienard([0.5, -0.2], (mu=2.0,), 0.0),
+                          CH07.lienard_rhs_mu2; rtol=1e-12)
+        traj, = solve_traj(lienard, [1.0, 0.0], (mu=1.0,), (0.0, 5.0), 4000)
+        @test contract_eq(traj[:, end], CH07.lienard_end5; rtol=1e-4)
+    end
+else
+    @warn "缺少基线 julia/Dynamics/test/baselines/ch07.jl —— 先运行：python tests/export_baselines.py"
 end

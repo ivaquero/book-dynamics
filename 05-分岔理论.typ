@@ -216,7 +216,7 @@ $ D f_2(u) bold(J) u - bold(J) f_2(u) = h_2(u) $
 
 在工程文献中，超临界分岔有时被称为软分岔（或安全分岔）：随着参数（在这种情况下为$μ$）远离分岔点，极限环的振幅逐渐建立起来。相反，亚临界分岔是硬分岔（或危险分岔）。一个稳定的状态，如在原点，可能会随着参数的变化而变得不稳定，非零解可能会趋向于无穷大，尽管在应用中它们更有可能趋向于另一个有限幅度的吸引子。
 
-当参数$μ$变化时，也有可能突然出现有限振幅的极限环。这些极限环被称为大幅极限环（large-amplitude limit cycle，LALC）。这类行为的例子包括轴流式压缩机的浪涌振荡（surge oscillation）和飞行动力学中的翼石振荡（wing rock oscillation）。一般来说，在物理应用中不会观察到不稳定的极限循环，故只有稳定的大振幅极限循环才是值得关注的。这些极限环可能以两种方式之一出现，要么是从一个稳定的临界点跳到一个稳定的 LALC，要么是从一个稳定的极限环跳到另一个更大振幅的极限环。
+当参数$μ$变化时，也有可能突然出现有限振幅的极限环。这些极限环被称为大幅极限环（large-amplitude limit cycle，LALC）。这类行为的例子包括轴流式压缩机的浪涌振荡（surge oscillation）和飞行动力学中的翼石振荡（wing rock oscillation）。一般来说，在物理应用中不会观察到不稳定的极限环，故只有稳定的大振幅极限环才是值得关注的。这些极限环可能以两种方式之一出现，要么是从一个稳定的临界点跳到一个稳定的 LALC，要么是从一个稳定的极限环跳到另一个更大振幅的极限环。
 
 对系统
 
@@ -276,7 +276,7 @@ LALC 分岔的参数。
 对系统
 
 $
-  dot(x) & = x(1 - x^2 - y^2) - y(1 + γ + x)\
+  dot(x) & = x(1 - x^2 - y^2) - y(1 + γ + x) \
   dot(y) & = y(1 - x^2 - y^2) + x(1 + γ + x)
 $
 
@@ -291,7 +291,7 @@ $r = 1$在$dot(θ) ≠ 0$时是不变环。临界点除$O = (0, 0)$外，还要�
 
 $ bold(J) = mat(1 - 3 r^2, 0; cos θ, - r sin θ) $
 
-- 当$-2 < γ < 0$时：$cos θ = -(1 + γ)$在$[0, 2 pi)$上有两解，不变环$r = 1$上恰有一个鞍点与一个稳定结点，环被它们分成一进一出两段流——在$(1, θ)$处$det bold(J) = 2 sin θ$：$sin θ > 0$的$A$有$det > 0$且 tr$ = -2 - sin θ < 0$，是稳定结点；$sin θ < 0$的$B$则$det < 0$，是鞍点。
+- 当$-2 < γ < 0$时：$cos θ = -(1 + γ)$在$[0, 2 pi)$上有两解，不变环$r = 1$上恰有一个鞍点与一个稳定结点，环被它们分成一进一出两段流——在$(1, θ)$处$det bold(J) = 2 sin θ$：$sin θ > 0$的$A$有$det > 0$且 tr$= -2 - sin θ < 0$，是稳定结点；$sin θ < 0$的$B$则$det < 0$，是鞍点。
 - 当$γ = -2$或$γ = 0$时：鞍点与结点在$cos θ = ∓ 1$处重合、相撞而消失。此时$O$不稳定（$0 < r < 1$时$dot(r) > 0$），整个$r = 1$成为一条稳定极限环——这就是 SNIC 事件本身。
 - 当$γ > 0$或$γ < -2$时：$r = 1$上无临界点，$O$是不稳定临界点，外围有一条半径为$1$的稳定极限环，$dot(θ)$不变号，旋转单向不断。
 
@@ -324,13 +324,13 @@ $ bold(J) = mat(1 - 3 r^2, 0; cos θ, - r sin θ) $
 本章各类型分岔图与双稳态图示由以下脚本生成：
 
 #companion(
-  "julia/ch04_bif_saddle.jl",
-  "julia/ch04_bif_saddle_budworm.jl",
-  "julia/ch04_bif_saddle_budworm_3d.jl",
-  "julia/ch04_bif_saddle_lac.jl",
-  "julia/ch04_bif_snic.jl",
-  "julia/ch04_bif_trans_allee.jl",
-  "julia/ch04_bif_pitchwork_logistic.jl",
-  "julia/ch04_bif_pitchwork_opinion.jl",
-  "julia/ch04_bif_hopf.jl",
+  "julia/ch05_bif_saddle.jl",
+  "julia/ch05_bif_saddle_budworm.jl",
+  "julia/ch05_bif_saddle_budworm_3d.jl",
+  "julia/ch05_bif_saddle_lac.jl",
+  "julia/ch05_bif_snic.jl",
+  "julia/ch05_bif_trans_allee.jl",
+  "julia/ch05_bif_pitchwork_logistic.jl",
+  "julia/ch05_bif_pitchwork_opinion.jl",
+  "julia/ch05_bif_hopf.jl",
 )
