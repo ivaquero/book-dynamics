@@ -1,9 +1,9 @@
-"""导出 ch01–ch04、ch06–ch11 数值基线，供 julia/Dynamics 契约测试比对。
+"""导出 ch01–ch04、ch06–ch14 数值基线，供 julia/Dynamics 契约测试比对。
 
 运行（仓库根目录）：
     .venv/Scripts/python.exe tests/export_baselines.py
 
-产出 julia/Dynamics/test/baselines/ch01.jl–ch04.jl、ch06.jl–ch11.jl（Julia 字面量 NamedTuple）。
+产出 julia/Dynamics/test/baselines/ch01.jl–ch04.jl、ch06.jl–ch14.jl（Julia 字面量 NamedTuple）。
 双轨迁移期间每迁一章，在此追加对应章节的基线条目。
 """
 
@@ -30,21 +30,27 @@ from python.dynamics.bifurcations import (
     track_in_3D,
 )
 from python.dynamics.fractals import complex_set, julia_set
-from python.dynamics.integrators import euler_fixed
+from python.dynamics.integrators import euler_delay, euler_fixed
 from python.dynamics.maps import cobweb_points, iterate_map_2d
-from python.dynamics.plotting import derivatives
+from python.dynamics.plotting import derivatives, fhn_nullclines
 from python.dynamics.systems import (
     HPG,
     HPG2,
     SEIR,
     SIR,
     Holling_Tanner,
+    FHN,
+    FHN_coupled,
     bz_reaction,
     clarinet,
+    fhn_lim_derivatives,
     food_chain,
     henon,
     lorenz,
     logistic_map,
+    mckey_glass,
+    pulsed_FHN_coupled_factory,
+    pulsed_FHN_factory,
     rossler,
     collins,
     duffing,
@@ -68,6 +74,8 @@ def jl(x):
         return repr(float(x))
     if isinstance(x, (int, np.integer)):
         return repr(int(x))
+    if isinstance(x, (complex, np.complexfloating)):
+        return f"complex({jl(x.real)}, {jl(x.imag)})"
     return "[" + ", ".join(jl(v) for v in x) + "]"
 
 
@@ -344,6 +352,142 @@ def ch11():
     }
 
 
+def ch12():
+    """ch12 基线：Lambert W 主支、DDE 时间步法与 Mackey–Glass 延迟 Euler。"""
+    from scipy.special import lambertw
+
+    def dde_steps(tau, t_end=30.0, dt=0.002):
+        n = round(t_end / dt)
+        n_tau = round(tau / dt)
+        x = np.ones(n + 1)
+        for i in range(1, n + 1):
+            x[i] = x[i - 1] - dt * x[max(i - n_tau, 0)]
+        return x[-1]
+
+    x = euler_delay(
+        lambda X, X_tau: mckey_glass(X, X_tau, 9), 2, 0.01, 1000, 0.2, history_value=0.5
+    )
+    return {
+        "lambertw_roots": [lambertw(-t) for t in (0.05, 0.5, 1.0, 2.0, 4.0)],
+        "dde_step_ends": [dde_steps(1.0), dde_steps(2.0)],
+        "mckey_rhs": [mckey_glass(1.0, 0.5, 9)],
+        "mckey_euler_last": [x[-1]],
+    }
+
+
+def ch13():
+    """ch13 基线：FHN 右端、脉冲/耦合 Euler 终点、极限环参考解、零倾斜线。"""
+    from scipy.integrate import solve_ivp
+
+    ts = np.arange(0, 4, 0.01)
+    traj, _ = euler_fixed(pulsed_FHN_factory(1, 1.2, 0.03), [0, 0], 0.01, len(ts))
+    coupled, _ = euler_fixed(
+        pulsed_FHN_coupled_factory(1, 1.2, 0.025), [0, 0, 0, 0], 0.01, len(ts)
+    )
+    sol = solve_ivp(
+        fhn_lim_derivatives, (0, 100), [0.5, 0.09], dense_output=True,
+        rtol=1e-10, atol=1e-12,
+    )
+    W, w = fhn_nullclines(
+        np.array([-0.5, 0.0, 0.5, 1.0]), theta=0.1, gamma_slope=2.0
+    )
+    return {
+        "fhn_rhs": FHN(0, [0.2, 0.1], I_ext=0.03),
+        "fhn_euler_last": traj[-1],
+        "fhn_coupled_rhs": FHN_coupled([0.1, 0, 0.2, 0], 0.025),
+        "fhn_coupled_euler_last": coupled[-1],
+        "fhn_lim_rhs": fhn_lim_derivatives(0, [0.5, 0.09]),
+        "fhn_lim_end": sol.sol(100.0),
+        "fhn_nullclines": [W.tolist(), w.tolist()],
+    }
+
+
+def ch14():
+    """ch14 基线：OGY 捕获、Pyragas-Lorenz 短时终点、Mackey-Glass 反馈终点。"""
+    # OGY：与 Julia 脚本使用同一初始条件（python 脚本由 rng(42) 抽取）
+    x0, r = 0.6095824194223853, 3.8
+    x_fixed = 1 - 1 / r
+    lambda_u = r * (1 - 2 * x_fixed)
+    b_lin = x_fixed * (1 - x_fixed)
+    n_free, n_ctrl, dr_max = 150, 500, 0.05
+    n_total = n_free + n_ctrl
+    xs = np.empty(n_total)
+    drs = np.zeros(n_total)
+    xs[0] = x0
+    captured = None
+    for n in range(1, n_total):
+        if n > n_free:
+            ideal = -lambda_u * (xs[n - 1] - x_fixed) / b_lin
+            if abs(ideal) <= dr_max:
+                drs[n] = ideal
+                captured = n if captured is None else captured
+        xs[n] = (r + drs[n]) * xs[n - 1] * (1 - xs[n - 1])
+
+    # Pyragas-Lorenz（缩短到 T=50 以保持测试轻量，积分格式与章内脚本相同）
+    sigma, rho, beta = 10.0, 28.0, 8 / 3
+    target = np.array([np.sqrt(beta * (rho - 1))] * 2 + [rho - 1])
+
+    def lorenz(s):
+        return np.array([sigma * (s[1] - s[0]), s[0] * (rho - s[2]) - s[1],
+                         s[0] * s[1] - beta * s[2]])
+
+    def rk4(s, u, dt):
+        k1 = lorenz(s) + u
+        k2 = lorenz(s + 0.5 * dt * k1) + u
+        k3 = lorenz(s + 0.5 * dt * k2) + u
+        k4 = lorenz(s + dt * k3) + u
+        return s + dt / 6.0 * (k1 + 2 * k2 + 2 * k3 + k4)
+
+    def lorenz_integrate(t_total, dt, tau, gain, t_switch, start):
+        n_steps = int(round(t_total / dt))
+        n_tau = int(round(tau / dt))
+        traj = np.empty((n_steps, 3))
+        traj[0] = start
+        for i in range(1, n_steps):
+            u = np.zeros(3)
+            if i * dt >= t_switch:
+                u = gain * (traj[max(i - n_tau, 0)] - traj[i - 1])
+            traj[i] = rk4(traj[i - 1], u, dt)
+        return traj
+
+    # 从 t=0 起接入控制：避开接入前混沌段对舍入误差的放大，便于严格契约比对
+    lor = lorenz_integrate(20.0, 0.005, 0.5, 2.0, 0.0, np.array([1.0, 1.0, 1.0]))
+
+    # Mackey-Glass：T=50、dt=5e-4，索引语义与章内脚本一致
+    n, L, vmax, tau, tau_fb, dt = 9, 6.0, 16.0, 2.0, 2.14, 5e-4
+    coeffs = [vmax] + [0.0] * (n - 1) + [-L, -L]
+    roots = np.roots(coeffs)
+    x_star = float(next(z.real for z in roots if abs(z.imag) < 1e-12 and z.real > 0))
+
+    def mg_integrate(gain, tau_feedback, t_end=50.0, start=1.0):
+        lag = round(tau / dt)
+        feedback_lag = round(tau_feedback / dt) if tau_feedback else 0
+        steps = int(t_end / dt)
+        history = start + 0.2 * np.sin(np.linspace(0.0, 8 * np.pi, lag + 1))
+        buffer = np.zeros(steps + lag + 2)
+        buffer[: lag + 1] = history
+        x = start
+        for i in range(1, steps + 1):
+            delayed = buffer[i - 1 - lag]
+            hill = delayed**n / (1.0 + delayed**n)
+            dx = L - vmax * hill * x
+            if tau_feedback:
+                dx += gain * (buffer[i - 1 - feedback_lag] - x)
+            x = x + dt * dx
+            buffer[lag + i] = x
+        return x
+
+    return {
+        "ogy_x_last": [xs[-1]],
+        "ogy_dr_sum": [float(np.sum(np.abs(drs)))],
+        "ogy_captured": [captured],
+        "pyragas_lorenz_end": lor[-1],
+        "pyragas_lorenz_target": target,
+        "mg_equilibrium": [x_star],
+        "mg_feedback_end": [mg_integrate(8.0, tau_fb)],
+    }
+
+
 def main():
     sections = {
         "ch01": ch01(),
@@ -356,6 +500,9 @@ def main():
         "ch09": ch09(),
         "ch10": ch10(),
         "ch11": ch11(),
+        "ch12": ch12(),
+        "ch13": ch13(),
+        "ch14": ch14(),
     }
     for name, data in sections.items():
         lines = [

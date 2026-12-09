@@ -108,3 +108,31 @@ function track_in_3D(rs, ks)
     end
     return stable, unstable
 end
+
+"""主支 Lambert W 函数 `W₀(z)`（牛顿迭代）。
+
+`z ≥ -1/e` 的实轴上取实根；越过分支点后给负实轴一个正虚部扰动，
+用 `W ≈ log z − log log z` 作初值，收敛到 SciPy `lambertw(z, 0)` 的同一支。
+"""
+function lambertw0(z::Real)
+    if z >= -1 / MathConstants.e
+        z == -1 / MathConstants.e && return -1.0 + 0.0im
+        w = -1 + sqrt(complex(2 * (1 + MathConstants.e * z)))
+    else
+        w = _lambertw_async(complex(z, 1e-12))
+    end
+    for _ in 1:100
+        f = w * exp(w) - z
+        fp = exp(w) * (1 + w)
+        wn = w - f / fp
+        isapprox(wn, w; rtol=0, atol=1e-13) && return wn
+        w = wn
+    end
+    return w
+end
+
+function _lambertw_async(z::Complex)
+    L1 = log(z)
+    L2 = log(L1)
+    return L1 - L2 + L2 / L1
+end

@@ -2,6 +2,7 @@
 # 基线文件由 `python tests/export_baselines.py` 生成，为 Julia 字面量 NamedTuple。
 
 contract_eq(a::Real, b::Real; rtol=1e-8, atol=1e-12) = isapprox(a, b; rtol, atol)
+contract_eq(a::Complex, b::Complex; rtol=1e-8, atol=1e-12) = isapprox(a, b; rtol, atol)
 
 _flatten(x::Real) = Float64[x]
 _flatten(x::AbstractArray) = vcat(_flatten.(vec(x))...)

@@ -33,6 +33,8 @@ export derivatives, gen_mesh, vector_field!, pillar, pillars!, arrows_param!, ar
 export logistic, budworm, hopf, snic, opinion, lac, allee, stability
 export number_track, track_in_3D, cubic_real_roots
 export lorenz, rossler, HPG, HPG2, food_chain, bz_reaction, logistic_map, henon
+export mckey_glass, FHN, FHN_coupled, pulsed_FHN, pulsed_FHN_coupled, fhn_lim_derivatives
+export fhn_nullclines, euler_delay, lambertw0
 export cobweb_points, iterate_map_2d, prepare_cobweb_data, compute_henon_lyapunov_exponents
 export complex_set, julia_set
 export book_theme!, figure_path

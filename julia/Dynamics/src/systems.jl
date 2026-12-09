@@ -170,3 +170,53 @@ logistic_map(x, r) = r .* x .* (1 .- x)
 henon(u, p::NamedTuple) = (1 .- p.a .* (u[1] * u[1]) .+ u[2], p.b .* u[1])
 henon(u, a::Real, b::Real) = henon(u, (a=a, b=b))
 henon(u) = henon(u, (a=1.2, b=0.4))
+
+"""Mackey–Glass 延迟方程右端 `dX/dt = L - Vmax·Xτⁿ/(1+Xτⁿ)·X`，
+`p = (n=, L=, Vmax=)`；注意参数顺序是 `(X, Xτ, p, t)`。"""
+function mckey_glass(X, Xτ, p, t=0.0)
+    z = Xτ .^ p.n
+    return p.L .- p.Vmax .* z ./ (1 .+ z) .* X
+end
+mckey_glass(X, Xτ, n::Real) = mckey_glass(X, Xτ, (n=n, L=6.0, Vmax=16.0))
+
+"""FitzHugh–Nagumo 神经元，`p = (I_ext=, a=, gamma=, epsilon=)`，状态 `(V, w)`。"""
+function FHN(u, p, t=0.0)
+    V, w = u
+    du = (.-w .+ V .* (1 .- V) .* (V .- p.a) .+ p.I_ext) ./ p.epsilon
+    return [du, V .- p.gamma .* w]
+end
+
+"""按 `[start, stop]` 施加外部电流的单神经元 FHN；返回 `f(u, p, t)` 供积分器使用。"""
+function pulsed_FHN(start, stop, I; a=0.1, gamma=1.0, epsilon=0.01)
+    return function (u, p, t)
+        Iext = start <= t <= stop ? I : 0.0
+        return FHN(u, (I_ext=Iext, a=a, gamma=gamma, epsilon=epsilon), t)
+    end
+end
+
+"""电阻耦合的双 FHN 神经元，`p = (I_ext=, R=, a=, gamma=, epsilon=)`，
+状态 `(V1, w1, V2, w2)`；第二神经元不受外电流驱动。"""
+function FHN_coupled(u, I_ext; R=45.0, a=0.1, gamma=0.5, epsilon=0.008)
+    V1, w1, V2, w2 = u
+    i21 = (V2 - V1) / R
+    i12 = (V1 - V2) / R
+    return [(-w1 + V1 * (1 - V1) * (V1 - a) + i21 + I_ext) / epsilon,
+            V1 - gamma * w1,
+            (-w2 + V2 * (1 - V2) * (V2 - a) + i12) / epsilon,
+            V2 - gamma * w2]
+end
+
+"""按 `[start, stop]` 施加外部电流的双神经元 FHN；返回 `f(u, p, t)` 供积分器使用。"""
+function pulsed_FHN_coupled(start, stop, I; R=45.0, a=0.1, gamma=0.5, epsilon=0.008)
+    return function (u, p, t)
+        Iext = start <= t <= stop ? I : 0.0
+        return FHN_coupled(u, Iext; R, a, gamma, epsilon)
+    end
+end
+
+"""FHN 极限环模型，`p = (theta=, omega=, gamma=, epsilon=)`。"""
+function fhn_lim_derivatives(u, p, t=0.0)
+    x, y = u
+    return [.-x .* (x .- p.theta) .* (x .- 1) .- y .+ p.omega,
+            p.epsilon .* (x .- p.gamma .* y)]
+end

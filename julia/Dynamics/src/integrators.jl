@@ -25,7 +25,26 @@ function euler_fixed(f, u0, p, h, n_steps; t0=0.0)
     return traj, times
 end
 
-# TODO(ch09+): euler, euler_delay, runge_kutta4
+"""
+    euler_delay(f, x0, p, h, n_steps, tau; history_value=0.5) -> x
+
+定步长显式 Euler 求解标量延迟方程。`f(x, x_tau, p, t)` 为右端；`t <= tau` 时
+取常数历史值，与 python `euler_delay` 的索引语义一致（不使用插值）。
+"""
+function euler_delay(f, x0, p, h, n_steps, tau; history_value=0.5)
+    x = Vector{Float64}(undef, n_steps)
+    v = Float64(x0)
+    lag = round(Int, tau / h)
+    for i in 1:n_steps
+        x[i] = v
+        t = (i - 1) * h
+        x_tau = t <= tau ? history_value : (i - lag < 1 ? history_value : x[i - lag])
+        v = v + h * f(v, x_tau, p, t)
+    end
+    return x
+end
+
+# TODO: euler, runge_kutta4
 
 """
     solve_traj(f, u0, p, tspan, n_points=5000) -> (traj, ts)

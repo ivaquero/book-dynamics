@@ -267,3 +267,146 @@ if isfile(ch11_file)
 else
     @warn "缺少基线 julia/Dynamics/test/baselines/ch11.jl —— 先运行：python tests/export_baselines.py"
 end
+
+ch12_file = joinpath(@__DIR__, "baselines", "ch12.jl")
+if isfile(ch12_file)
+    include(ch12_file)  # 定义 const CH12 :: NamedTuple
+    @testset "contracts/ch12" begin
+        for (t, w) in zip((0.05, 0.5, 1.0, 2.0, 4.0), CH12.lambertw_roots)
+            @test contract_eq(lambertw0(-t), w; rtol=1e-10)
+        end
+        function dde_steps(tau, t_end=30.0, dt=0.002)
+            n = round(Int, t_end / dt)
+            n_tau = round(Int, tau / dt)
+            x = ones(n + 1)
+            for i in 2:(n + 1)
+                x[i] = x[i - 1] - dt * x[max(i - n_tau, 1)]
+            end
+            return x[end]
+        end
+        @test contract_eq([dde_steps(1.0), dde_steps(2.0)], CH12.dde_step_ends; rtol=1e-8)
+        @test contract_eq([mckey_glass(1.0, 0.5, 9)], CH12.mckey_rhs; rtol=1e-12)
+        x = euler_delay(mckey_glass, 2.0, (n=9, L=6.0, Vmax=16.0), 0.01, 1000, 0.2;
+                        history_value=0.5)
+        @test contract_eq([x[end]], CH12.mckey_euler_last; rtol=1e-8)
+    end
+else
+    @warn "缺少基线 julia/Dynamics/test/baselines/ch12.jl —— 先运行：python tests/export_baselines.py"
+end
+
+ch13_file = joinpath(@__DIR__, "baselines", "ch13.jl")
+if isfile(ch13_file)
+    include(ch13_file)  # 定义 const CH13 :: NamedTuple
+    @testset "contracts/ch13" begin
+        @test contract_eq(FHN([0.2, 0.1], (I_ext=0.03, a=0.1, gamma=1.0, epsilon=0.01), 0.0),
+                          CH13.fhn_rhs; rtol=1e-12)
+        traj, = euler_fixed(pulsed_FHN(1.0, 1.2, 0.03), [0.0, 0.0], NamedTuple(), 0.01, 400)
+        @test contract_eq(traj[:, end], CH13.fhn_euler_last; rtol=1e-8)
+        @test contract_eq(FHN_coupled([0.1, 0.0, 0.2, 0.0], 0.025),
+                          CH13.fhn_coupled_rhs; rtol=1e-12)
+        traj, = euler_fixed(pulsed_FHN_coupled(1.0, 1.2, 0.025), zeros(4),
+                            NamedTuple(), 0.01, 400)
+        @test contract_eq(traj[:, end], CH13.fhn_coupled_euler_last; rtol=1e-8)
+        @test contract_eq(fhn_lim_derivatives([0.5, 0.09],
+                          (theta=0.14, omega=0.112, gamma=2.54, epsilon=0.01), 0.0),
+                          CH13.fhn_lim_rhs; rtol=1e-12)
+        traj, = solve_traj(fhn_lim_derivatives, [0.5, 0.09],
+                           (theta=0.14, omega=0.112, gamma=2.54, epsilon=0.01),
+                           (0.0, 100.0), 50000)
+        @test contract_eq(traj[:, end], CH13.fhn_lim_end; rtol=1e-4)
+        @test contract_eq(collect(fhn_nullclines([-0.5, 0.0, 0.5, 1.0];
+                                                 theta=0.1, gamma_slope=2.0)),
+                          CH13.fhn_nullclines; rtol=1e-12)
+    end
+else
+    @warn "缺少基线 julia/Dynamics/test/baselines/ch13.jl —— 先运行：python tests/export_baselines.py"
+end
+
+ch14_file = joinpath(@__DIR__, "baselines", "ch14.jl")
+if isfile(ch14_file)
+    include(ch14_file)  # 定义 const CH14 :: NamedTuple
+    @testset "contracts/ch14" begin
+        function ogy_run(x0=0.6095824194223853)
+            r = 3.8
+            xf = 1 - 1 / r
+            lu = r * (1 - 2xf)
+            b = xf * (1 - xf)
+            xs, dr = zeros(650), zeros(650)
+            xs[1] = x0
+            captured = nothing
+            for n in 2:650
+                if n > 150
+                    ideal = -lu * (xs[n - 1] - xf) / b
+                    if abs(ideal) <= 0.05
+                        dr[n] = ideal
+                        captured === nothing && (captured = n)
+                    end
+                end
+                xs[n] = logistic_map(xs[n - 1], r + dr[n])
+            end
+            return xs[end], sum(abs.(dr)), captured - 1
+        end
+        x_end, dr_sum, captured = ogy_run()
+        @test contract_eq([x_end], CH14.ogy_x_last; rtol=1e-12)
+        @test contract_eq([dr_sum], CH14.ogy_dr_sum; rtol=1e-12)
+        @test contract_eq([captured], CH14.ogy_captured; rtol=0)
+
+        sigma, rho, beta = 10.0, 28.0, 8 / 3
+        p_lor = (sigma=sigma, beta=beta, rho=rho)
+        target = [sqrt(beta * (rho - 1)), sqrt(beta * (rho - 1)), rho - 1]
+        @test contract_eq(target, CH14.pyragas_lorenz_target; rtol=1e-12)
+        function lor_rk4(s, u, dt)
+            k1 = lorenz(s, p_lor, 0.0) .+ u
+            k2 = lorenz(s .+ 0.5dt .* k1, p_lor, 0.0) .+ u
+            k3 = lorenz(s .+ 0.5dt .* k2, p_lor, 0.0) .+ u
+            k4 = lorenz(s .+ dt .* k3, p_lor, 0.0) .+ u
+            return s .+ dt / 6 .* (k1 .+ 2k2 .+ 2k3 .+ k4)
+        end
+        # 从 t=0 接入控制，避开接入前混沌段对舍入误差的放大
+        function lor_end(t_total=20.0, dt=0.005)
+            n_steps = round(Int, t_total / dt)
+            n_tau = round(Int, 0.5 / dt)
+            traj = Matrix{Float64}(undef, 3, n_steps)
+            traj[:, 1] = ones(3)
+            for i in 2:n_steps
+                u = 2.0 .* (traj[:, max(i - n_tau, 1)] .- traj[:, i - 1])
+                traj[:, i] = lor_rk4(traj[:, i - 1], u, dt)
+            end
+            return traj[:, end]
+        end
+        @test contract_eq(lor_end(), CH14.pyragas_lorenz_end; rtol=1e-6)
+
+        function mg_equilibrium()
+            f(x) = 16x^10 - 6x - 6
+            lo, hi = 0.0, 2.0
+            for _ in 1:200
+                mid = (lo + hi) / 2
+                f(mid) > 0 ? (hi = mid) : (lo = mid)
+            end
+            return (lo + hi) / 2
+        end
+        @test contract_eq([mg_equilibrium()], CH14.mg_equilibrium; rtol=1e-10)
+        function mg_end(gain=8.0, tau_fb=2.14; t_end=50.0, dt=5e-4)
+            lag = round(Int, 2.0 / dt)
+            fl = round(Int, tau_fb / dt)
+            steps = floor(Int, t_end / dt)
+            buf = zeros(steps + lag + 2)
+            buf[1:(lag + 1)] .= 1.0 .+ 0.2 .* sin.(collect(range(0, 8π; length=lag + 1)))
+            x = 1.0
+            for i in 1:steps
+                d = i - 1 - lag
+                delayed = d >= 0 ? buf[d + 1] : 0.0
+                z = delayed^9
+                dx = 6.0 - 16.0 * z / (1 + z) * x
+                fd = i - 1 - fl
+                dx += gain * ((fd >= 0 ? buf[fd + 1] : 0.0) - x)
+                x += dt * dx
+                buf[lag + i + 1] = x
+            end
+            return x
+        end
+        @test contract_eq([mg_end()], CH14.mg_feedback_end; rtol=1e-6)
+    end
+else
+    @warn "缺少基线 julia/Dynamics/test/baselines/ch14.jl —— 先运行：python tests/export_baselines.py"
+end

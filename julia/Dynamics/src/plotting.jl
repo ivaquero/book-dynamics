@@ -7,6 +7,10 @@ function derivatives(u, p, t=0.0)
     return [p.a * x + p.b * y, p.c * x + p.d * y]
 end
 
+"""FHN 零倾斜线：`W = V(1−V)(V−θ)`、`w = γV`，与 python `fhn_nullclines` 一致。"""
+fhn_nullclines(V; theta=0.1, gamma_slope=2.0) =
+    (V .* (1 .- V) .* (V .- theta), gamma_slope .* V)
+
 """生成向量场网格。xy_range = (xmin, xmax, ymin, ymax)，返回 (X, Y) 矩阵，
 与 np.meshgrid(..., indexing="xy") 一致。"""
 function gen_mesh(xy_range, n_points)
