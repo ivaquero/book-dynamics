@@ -30,5 +30,4 @@
 #chapter("15-非线性系统.typ")
 #chapter("16-系统仿真.typ")
 #chapter("A-常微分方程.typ")
-#chapter("B-微积分技术.typ")
-#chapter("C-自指与可计算性.typ")
+#chapter("B-自指与可计算性.typ")
