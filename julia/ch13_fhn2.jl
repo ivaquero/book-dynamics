@@ -1,5 +1,5 @@
 # 第 13 章：恒定外加电流下的 FHN 神经元（0.01 与 0.2）
-# 运行（仓库根目录）：julia --project julia/ch13_eq_fhn2.jl
+# 运行（仓库根目录）：julia --project julia/ch13_fhn2.jl
 # 输出：images/fhn-constant.svg
 
 using CairoMakie

@@ -1,5 +1,5 @@
 # 第 13 章：FHN 极限环与两条零倾斜线
-# 运行（仓库根目录）：julia --project julia/ch13_eq_fhn_lim.jl
+# 运行（仓库根目录）：julia --project julia/ch13_fhn_lim.jl
 # 输出：images/fhn-phase.svg
 # RK4 用细步长积分后抽样，避免 ε=0.01 快尺度下的数值失稳。
 

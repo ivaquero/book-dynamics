@@ -1,5 +1,5 @@
 # 第 13 章：FHN 神经元对短脉冲电流的响应（0.01 与 0.03）
-# 运行（仓库根目录）：julia --project julia/ch13_eq_fhn.jl
+# 运行（仓库根目录）：julia --project julia/ch13_fhn.jl
 # 输出：images/fhn-pulse.svg
 
 using CairoMakie

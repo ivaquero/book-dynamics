@@ -1,5 +1,5 @@
 # 第 13 章：FHN 零倾斜线 V(1−V)(V−θ) 与 γV
-# 运行（仓库根目录）：julia --project julia/ch13_eq_fhn_nullclines.jl
+# 运行（仓库根目录）：julia --project julia/ch13_fhn_nullclines.jl
 # 输出：images/fhn-nullclines.svg
 
 using CairoMakie

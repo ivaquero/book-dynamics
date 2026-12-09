@@ -1,5 +1,5 @@
 # 受迫 Duffing 方程的相图与庞加莱截面
-# 运行（仓库根目录）：julia --project julia/ch04_eq_duffing.jl
+# 运行（仓库根目录）：julia --project julia/ch04_duffing.jl
 # 输出：images/eq-duffing.svg
 
 using CairoMakie
@@ -31,7 +31,7 @@ function poincare_samples(n_cycles; n_sub=200)
     return xs, ys
 end
 
-function create_eq_duffing_plot()
+function create_duffing_plot()
     # 相图：与 python 侧 plot_phase 一致，t∈[0,1000] 上取 10000 点
     traj, _ = solve_traj(duffing, Z0, P, T_SPAN, 10001)
 
@@ -49,7 +49,7 @@ end
 
 function main()
     book_theme!()
-    fig = create_eq_duffing_plot()
+    fig = create_duffing_plot()
     return fig, Dynamics.save(fig, "eq-duffing")
 end
 

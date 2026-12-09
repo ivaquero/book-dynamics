@@ -455,7 +455,7 @@ if isfile(baseline_file)
             for (px, py) in holling_tanner_fixed_points(N)
                 append!(pts, [px, py])
                 J = holling_tanner_jacobian(px, py, N)
-                append!(jac, vec(J'))  # SymPy Matrix 按行迭代
+                append!(jac, vec(J'))
                 append!(eig, eigvals(J))
             end
             key(t, suffix) = getfield(CH_SYMPY, Symbol("ht$(t)_$(suffix)"))

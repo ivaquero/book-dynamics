@@ -243,10 +243,10 @@ $
 FHN 振荡器的相图、零倾线、极限环与耦合神经元模拟由以下脚本生成；`julia/ch01_switch_collins.jl`给出本章末遗传开关的相图：
 
 #companion(
-  "julia/ch13_eq_fhn.jl",
-  "julia/ch13_eq_fhn2.jl",
-  "julia/ch13_eq_fhn_coupled.jl",
-  "julia/ch13_eq_fhn_lim.jl",
-  "julia/ch13_eq_fhn_nullclines.jl",
+  "julia/ch13_fhn.jl",
+  "julia/ch13_fhn2.jl",
+  "julia/ch13_fhn_coupled.jl",
+  "julia/ch13_fhn_lim.jl",
+  "julia/ch13_fhn_nullclines.jl",
   "julia/ch01_switch_collins.jl",
 )

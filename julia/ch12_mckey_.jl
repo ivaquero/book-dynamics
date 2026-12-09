@@ -1,7 +1,7 @@
 # 第 12 章：Mackey–Glass 在 (n, τ) 平面上的振荡/收敛分区
-# 运行（仓库根目录）：julia --project julia/ch12_eq_mckey_.jl
+# 运行（仓库根目录）：julia --project julia/ch12_mckey_.jl
 # 输出：images/mckey-stability.svg
-# 注意：计数循环逐字复刻 python 侧 ch12_eq_mckey_.py（包括 X_tau 的手工索引）。
+# 注意：计数循环逐字复刻 python 侧 ch12_mckey_.py（包括 X_tau 的手工索引）。
 
 using CairoMakie
 using Dynamics

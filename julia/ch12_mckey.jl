@@ -1,5 +1,5 @@
 # 第 12 章：Mackey–Glass 方程随 Hill 指数 n 的失稳（动画改静态快照）
-# 运行（仓库根目录）：julia --project julia/ch12_eq_mckey.jl
+# 运行（仓库根目录）：julia --project julia/ch12_mckey.jl
 # 输出：images/mckey-glass-n.svg
 
 using CairoMakie

@@ -1,5 +1,5 @@
 # 第 13 章：两个电阻耦合的 FHN 神经元，短脉冲只加在第一个上
-# 运行（仓库根目录）：julia --project julia/ch13_eq_fhn_coupled.jl
+# 运行（仓库根目录）：julia --project julia/ch13_fhn_coupled.jl
 # 输出：images/fhn-coupled.svg
 
 using CairoMakie

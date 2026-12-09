@@ -278,6 +278,6 @@ Poincaré 映射把连续时间的动力学折叠成离散迭代：闭轨对应�
   "julia/ch04_map_poincare.jl",
   "julia/ch04_map_poincare_pts.jl",
   "julia/ch04_hamiltonian2.jl",
-  "julia/ch04_eq_duffing.jl",
+  "julia/ch04_duffing.jl",
   "julia/ch04_bif_duffing.jl",
 )
