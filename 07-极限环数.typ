@@ -210,7 +210,7 @@ $
 其中，$F(x) = ∫_0^x f(s) d s = -x + x^3$，在 Liénard 平面内。Liénard 证明了系统有一个唯一的极限环。含小参数$ɛ$（即$μ = ɛ$很小）的系统用 Melnikov 积分处理，见第 6 章。
 
 #figure(
-  image("images/lienard-big-pm.png", width: 50%),
+  image("images/lienard.svg", width: 50%),
   caption: "Liénard 系统",
 )
 
