@@ -24,22 +24,9 @@ jobs:
       - name: Compile slide deck
         run: typst compile --root . slides/lagrange.typ slides/lagrange.pdf
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install dependencies
-        run: python -m pip install --upgrade pip numpy scipy matplotlib sympy pytest
-
-      - name: Run tests
-        run: python -m pytest -q
-
       - uses: julia-actions/setup-julia@v2
         with:
           version: "1.13"
-
-      - name: Regenerate contract baselines
-        run: python tests/export_baselines.py
 
       - name: Run Julia contract tests
         run: julia --project=julia/Dynamics -e 'using Pkg; Pkg.test()'

@@ -43,11 +43,10 @@
 
 == 配套代码
 
-书中的图与数值实验都由脚本生成，脚本按 `chNN_主题` 命名（如 `ch14_ogy_logistic.py` 是第 14 章的 OGY 算例），跨章共用的模型、积分器与绘图样式分别放在 `python/dynamics/` 与 `julia/Dynamics/` 包里。全书脚本正逐章从 Python 迁移到 Julia：第 1 章已改用 Julia，其余章节暂仍为 Python。从仓库根目录运行：
+书中的图与数值实验都由 Julia 脚本生成，脚本按 `chNN_主题` 命名（如 `ch14_ogy_logistic.jl` 是第 14 章的 OGY 算例），跨章共用的模型、积分器与绘图样式放在 `julia/Dynamics/` 包里。从仓库根目录运行：
 
 ```bash
-julia --project julia/ch01_critical.jl   # Julia（第 1 章起）
-python -m python.ch14_ogy_logistic       # Python
+julia --project julia/ch14_ogy_logistic.jl
 ```
 
 `chNN` 前缀指该脚本主要服务的章节，并非严格一一对应：少数历史脚本的前缀与真正引用它的章号有出入，个别脚本被前后两章共用（如 `ch01_switch_collins` 同时服务第 1 章的临界点分类与第 13 章的遗传开关）。因此以各章末的"配套代码"清单为准，那里列出的就是该章实际用到的脚本。

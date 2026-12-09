@@ -24,27 +24,25 @@ typst compile --root . slides/lagrange.typ slides/lagrange.pdf
 
 ## 配套代码
 
-`python/chXX_*.py` 是各章绘图与数值实验脚本，`python/dynamics/` 是跨章共享的模型、积分器与绘图工具。依赖已声明在 `pyproject.toml` 的 `[project.dependencies]`（numpy、scipy、matplotlib、sympy），由 conda / micromamba 环境承载。第 1 章脚本已迁移到 Julia（`julia/chXX_*.jl`，共享包为 `julia/Dynamics/`），其余章节正逐章迁移。
+`julia/chXX_*.jl` 是各章绘图与数值实验脚本，`julia/Dynamics/` 是跨章共享的模型、积分器与绘图工具。依赖声明在 `Project.toml`（BifurcationKit、CairoMakie、DifferentialEquations、Symbolics、DynamicPolynomials、Groebner 等）。
 
 从仓库根目录运行单个脚本：
 
 ```bash
-julia --project julia/ch01_critical.jl   # Julia（第 1 章起）
-python -m python.ch02_lotka_volterra     # Python
+julia --project julia/ch02_lotka_volterra.jl
 ```
 
-脚本默认按 `python/dynamics/plot_style.py` 的样式绘图，并把图写到 `images/`；在无显示环境或 CI 中设 `BOOK_HEADLESS=1` 可跳过弹窗、只导出文件。
+脚本默认按 `julia/Dynamics/src/style.jl` 的成书样式绘图，并把 SVG 写到 `images/`。
 
 书中插图多数由这些脚本生成。
 
 ## 测试
 
 ```bash
-python -m pytest -q
 julia --project=julia/Dynamics -e 'using Pkg; Pkg.test()'
 ```
 
-`tests/` 覆盖积分器阶、映射不动点、延迟积分与图片路径约定，是纯数值断言，不需要图形界面。`tests/export_baselines.py` 导出各章数值基线，`julia/Dynamics/test/` 据此做 Julia 侧契约测试（迁移期间双轨比对）。`.github/workflows/build.yml` 在推送时编译全书与讲义并跑测试。
+`julia/Dynamics/test/` 的契约测试比对右端函数、积分终态与符号计算结果，基线以 Julia 字面量固化在 `julia/Dynamics/test/baselines/`，不需要 Python 环境。`.github/workflows/build.yml` 在推送时编译全书与讲义并跑 Julia 测试。
 
 ## 目录结构
 
@@ -57,8 +55,8 @@ slides/lagrange.typ   独立讲义（不进正文）
 lib/lib.typ           版式、编号环境与章末参考文献
 lib/dynam.bib         参考文献
 lib/info.toml         书名、作者、页眉页脚
-python/               绘图与数值实验脚本（python/dynamics/ 为共享包）
-tests/                共享包的数值回归测试
+julia/                绘图与数值实验脚本（julia/Dynamics/ 为共享包）
+julia/Dynamics/test/  契约测试与数值基线
 images/               插图资源，扁平存放
 articles/             历史 PDF 产物
 ```

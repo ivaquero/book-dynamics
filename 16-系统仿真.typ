@@ -456,7 +456,7 @@ $ Ω = {(x, y)|g(x, y) ≥ 0} $
   这个对比说明了 Monte Carlo 的适用范围：它在一维光滑函数上毫无优势，但当维数升高、被积区域形状不规则或函数有奇点时，网格法要么无法布点，要么收敛阶崩塌，而$1 slash sqrt(N)$的收敛速度与维数无关。所以"选方法"从来不是选精度最高的，而是选在具体问题里还能用的那一个。
 ]
 
-把这条规律写成可核对的数：$σ / sqrt(N)$要在$N ≈ 3 times 10^(4)$时才降到梯形法$h = 0.1$的误差水平——也就是说，Monte Carlo 要多算三个数量级的函数值，才追平十个区间的梯形公式。脚本`python/ch16_monte_carlo.py`会打印这两个数，并给出误差随$N$的收敛曲线（斜率$-1 / 2$）与梯形法那条与$N$无关的水平线。
+把这条规律写成可核对的数：$σ / sqrt(N)$要在$N ≈ 3 times 10^(4)$时才降到梯形法$h = 0.1$的误差水平——也就是说，Monte Carlo 要多算三个数量级的函数值，才追平十个区间的梯形公式。脚本`julia/ch16_monte_carlo.jl`会打印这两个数，并给出误差随$N$的收敛曲线（斜率$-1 / 2$）与梯形法那条与$N$无关的水平线。
 
 = 数值差分
 <数值差分>
@@ -594,5 +594,5 @@ $
 本章算例的数值由以下脚本复现，它同时给出 Monte Carlo 误差随样本量的收敛曲线；《常微分方程数值解法》一节的四个 Julia 实现（`julia/euler_forward.jl`、`julia/euler_improved.jl`、`julia/euler_backward.jl`、`julia/rk.jl`）已随正文嵌入：
 
 #companion(
-  "python/ch16_monte_carlo.py",
+  "julia/ch16_monte_carlo.jl",
 )

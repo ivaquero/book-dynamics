@@ -31,5 +31,5 @@
 = 代码
 <奎因代码>
 
-#let quine = read("python/quine.py")
-#raw(quine, lang: "python", block: true)
+#let quine = read("julia/quine.jl")
+#raw(quine, lang: "julia", block: true)
