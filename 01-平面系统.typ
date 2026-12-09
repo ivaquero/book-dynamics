@@ -336,4 +336,5 @@ $ bold(x)(t) = C_1 exp(t)(1, - 1)^⊤ + C_2 exp(3 t)(1, 1)^⊤ $
   "julia/ch01_orthogonalization.jl",
   "julia/ch01_switch_collins.jl",
   "julia/ch01_td_plane.jl",
+  "julia/sympy/eq_lotka_fixed.jl",
 )

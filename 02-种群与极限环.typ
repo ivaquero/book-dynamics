@@ -408,4 +408,6 @@ $ I_bold(X) (J) = frac(Δ Θ, 2pi) $
   "julia/ch02_holling_tanner.jl",
   "julia/ch02_mod_sir.jl",
   "julia/ch02_mod_seir.jl",
+  "julia/sympy/eq_logistic.jl",
+  "julia/sympy/eq_holling_tanner_jac.jl",
 )

@@ -385,4 +385,5 @@ $ bold(J) = mat(delim: "[", - 2 α x, 1; β, 0) $
   "julia/ch10_ind_lyapunov.jl",
   "julia/ch10_map_henon.jl",
   "julia/ch10_map_henon_lyapunov.jl",
+  "julia/sympy/map_tent.jl",
 )

@@ -1,4 +1,4 @@
-"""导出 ch01–ch04、ch06–ch14 数值基线，供 julia/Dynamics 契约测试比对。
+"""导出 ch01–ch04、ch06–ch14 与符号计算数值基线，供 julia/Dynamics 契约测试比对。
 
 运行（仓库根目录）：
     .venv/Scripts/python.exe tests/export_baselines.py
@@ -488,6 +488,101 @@ def ch14():
     }
 
 
+def ch_sympy():
+    """符号计算基线（对应 python/sympy/*.py）。"""
+    from sympy import Derivative, Function, Poly, Rational, Symbol, series, symbols
+
+    from python.dynamics.symbolic import (
+        compute_fixed_points_and_jacobian,
+        compute_reduced,
+        groebner_basis,
+        s_polynomial_sym,
+        solve_analytic,
+        solve_power_series,
+        tent_map,
+    )
+
+    x, y, z = symbols("x y z")
+
+    # Gröbner 基（字典序，含 x 的生成元整数化）
+    G = groebner_basis(
+        [x + y**2 - x**3, 4 * x**3 - 12 * x * y**2 + x**4 + 2 * x**2 * y**2 + y**4],
+        (x, y),
+        order="lex",
+    )
+    g1, g2 = G.exprs[0], G.exprs[1]  # SymPy 已给出本原整系数生成元
+    groebner_g1 = [
+        float(g1.coeff(x)),
+        float(g1.coeff(y**10)),
+        float(g1.coeff(y**8)),
+        float(g1.coeff(y**6)),
+        float(g1.coeff(y**4)),
+        float(g1.coeff(y**2)),
+    ]
+    groebner_g2 = [float(g2.coeff(y**k)) for k in (12, 10, 8, 6, 4)]
+
+    # 多除式约化的余式
+    f = x**4 + y**4 + z**4
+    ra = compute_reduced(f, [x**2 + y, z**2 * y - 1, y - z**2])[1]
+    rb = compute_reduced(f, [y - z**2, z**2 * y - 1, x**2 + y])[1]
+    reduced_ra = [float(ra.coeff(z**4)), float(ra.subs({x: 0, y: 0, z: 0}))]
+    reduced_rb = [float(rb.coeff(z**8)), float(rb.coeff(z**4))]
+
+    # S-多项式
+    s = s_polynomial_sym(x - 13 * y**2 - 12 * z**3, x**2 - x * y + 92 * z)
+    spoly = [
+        float(s.coeff(x * y**2)),
+        float(s.coeff(x * y)),
+        float(s.coeff(x * z**3)),
+        float(s.coeff(z)),
+    ]
+
+    # 帐篷映射（原脚本语义：x 不更新）
+    tent, xv = [], Rational(1, 5)
+    for _ in range(10):
+        yv = tent_map(xv, 2)
+        tent += [float(xv), float(yv)]
+
+    # 幂级数与解析解的系数
+    t = Symbol("t")
+    func = Function("x")
+    ode = Derivative(func(t), t) + t * func(t) - t**3
+    partial = Poly(solve_power_series(ode, func(t), n=8, ics={func(0): 1}).rhs.removeO(), t)
+    exact = solve_analytic(ode, n=8, ics={func(0): 1})
+    exact_poly = Poly(series(exact.rhs, t, 0, 8).removeO(), t)
+    series_coeffs = [float(partial.coeff_monomial(t**k)) for k in range(8)]
+    analytic_coeffs = [float(exact_poly.coeff_monomial(t**k)) for k in range(8)]
+
+    # Holling–Tanner 不动点、雅可比与特征值
+    N = symbols("N")
+    phi, omega = 0.2, 6 / 7
+    dx = x * (1 - x / 7) - omega * x * y / (1 + x)
+    dy = phi * y * (1 - N * y / x)
+    ht = {}
+    for tag, val in (("05", 0.5), ("1", 1.0)):
+        rows = compute_fixed_points_and_jacobian([dx.subs(N, val), dy.subs(N, val)], (x, y))
+        pts, jac, eig = [], [], []
+        for row in rows:
+            pts += [float(v) for v in row["point"]]
+            jac += [float(v) for v in row["jac"]]
+            eig += [complex(v) for v in row["eigenvals"]]
+        ht[f"ht{tag}_points"] = pts
+        ht[f"ht{tag}_jac"] = jac
+        ht[f"ht{tag}_eig"] = eig
+
+    return {
+        "groebner_g1": groebner_g1,
+        "groebner_g2": groebner_g2,
+        "reduced_ra": reduced_ra,
+        "reduced_rb": reduced_rb,
+        "spoly": spoly,
+        "tent_seq": tent,
+        "series_coeffs": series_coeffs,
+        "analytic_coeffs": analytic_coeffs,
+        **ht,
+    }
+
+
 def main():
     sections = {
         "ch01": ch01(),
@@ -503,6 +598,7 @@ def main():
         "ch12": ch12(),
         "ch13": ch13(),
         "ch14": ch14(),
+        "ch_sympy": ch_sympy(),
     }
     for name, data in sections.items():
         lines = [

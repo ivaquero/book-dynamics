@@ -37,6 +37,11 @@ export mckey_glass, FHN, FHN_coupled, pulsed_FHN, pulsed_FHN_coupled, fhn_lim_de
 export fhn_nullclines, euler_delay, lambertw0
 export cobweb_points, iterate_map_2d, prepare_cobweb_data, compute_henon_lyapunov_exponents
 export complex_set, julia_set
+export first_order_difference, second_order_linear_closed_form, tent_map_rational
+export holling_tanner_fixed_points, holling_tanner_jacobian
+export power_series_coefficients, analytic_solution_coefficients
+export groebner_lex, polynomial_divrem, s_polynomial, integerize, poly_coeff, constant_coeff
+export sympy_poly_string, sympy_reduced_string
 export book_theme!, figure_path
 
 end

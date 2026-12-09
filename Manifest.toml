@@ -2,7 +2,7 @@
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "eb1be38148d34001a39ed0d40ac7d91c46df5b85"
+project_hash = "29d8387c709da2c8c42d8d387724e3c703b7b7a3"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -813,7 +813,7 @@ uuid = "7c1d4256-1411-5781-91ec-d7bc3513ac07"
 version = "0.6.8"
 
 [[deps.Dynamics]]
-deps = ["CairoMakie", "LinearAlgebra", "Test"]
+deps = ["CairoMakie", "DynamicPolynomials", "Groebner", "LinearAlgebra", "Symbolics", "Test"]
 path = "julia/Dynamics"
 uuid = "8794b347-c5fc-493a-89ba-0a064f987dbe"
 version = "0.1.0"

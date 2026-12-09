@@ -370,4 +370,6 @@ Leslie 模型的 50 年演化与稳定年龄分布（特征值/特征向量）�
 #companion(
   "julia/ch09_leslie.jl",
   "julia/ch09_leslie_eig.jl",
+  "julia/sympy/eq_diff_1st.jl",
+  "julia/sympy/eq_diff_2nd.jl",
 )

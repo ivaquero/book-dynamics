@@ -1,5 +1,6 @@
 using Test
 using Dynamics
+using DynamicPolynomials
 using LinearAlgebra
 
 include("contract.jl")
@@ -409,4 +410,62 @@ if isfile(ch14_file)
     end
 else
     @warn "缺少基线 julia/Dynamics/test/baselines/ch14.jl —— 先运行：python tests/export_baselines.py"
+end
+
+baseline_file = joinpath(@__DIR__, "baselines", "ch_sympy.jl")
+if isfile(baseline_file)
+    include(baseline_file)
+    @testset "contracts/ch_sympy" begin
+        @polyvar sx sy sz monomial_order=LexOrder
+
+        G = groebner_lex(
+            [sx + sy^2 - sx^3, 4sx^3 - 12sx * sy^2 + sx^4 + 2sx^2 * sy^2 + sy^4];
+            vars=[sx, sy],
+        )
+        g1, g2 = integerize(G[2]), integerize(G[1])
+        c1 = [poly_coeff(g1, sx), poly_coeff(g1, sy^10), poly_coeff(g1, sy^8),
+              poly_coeff(g1, sy^6), poly_coeff(g1, sy^4), poly_coeff(g1, sy^2)]
+        c2 = [poly_coeff(g2, sy^k) for k in (12, 10, 8, 6, 4)]
+        @test contract_eq(Float64.(c1), CH_SYMPY.groebner_g1)
+        @test contract_eq(Float64.(c2), CH_SYMPY.groebner_g2)
+
+        f = sx^4 + sy^4 + sz^4
+        ra = polynomial_divrem(f, [sx^2 + sy, sz^2 * sy - 1, sy - sz^2])[2]
+        rb = polynomial_divrem(f, [sy - sz^2, sz^2 * sy - 1, sx^2 + sy])[2]
+        @test contract_eq(Float64.([poly_coeff(ra, sz^4), constant_coeff(ra)]), CH_SYMPY.reduced_ra)
+        @test contract_eq(Float64.([poly_coeff(rb, sz^8), poly_coeff(rb, sz^4)]), CH_SYMPY.reduced_rb)
+
+        s = s_polynomial(sx - 13sy^2 - 12sz^3, sx^2 - sx * sy + 92sz)
+        sc = [poly_coeff(s, sx * sy^2), poly_coeff(s, sx * sy), poly_coeff(s, sx * sz^3), poly_coeff(s, sz)]
+        @test contract_eq(Float64.(sc), CH_SYMPY.spoly)
+
+        seq = Float64[]
+        xv = 1 // 5
+        for _ in 1:10
+            yv = tent_map_rational(xv, 2)
+            append!(seq, [Float64(xv), Float64(yv)])
+        end
+        @test contract_eq(seq, CH_SYMPY.tent_seq)
+
+        @test contract_eq(Float64.(power_series_coefficients(8)), CH_SYMPY.series_coeffs)
+        @test contract_eq(Float64.(analytic_solution_coefficients(8)), CH_SYMPY.analytic_coeffs)
+
+        for (tag, N) in (("05", 0.5), ("1", 1.0))
+            pts, jac, eig = Float64[], Float64[], ComplexF64[]
+            for (px, py) in holling_tanner_fixed_points(N)
+                append!(pts, [px, py])
+                J = holling_tanner_jacobian(px, py, N)
+                append!(jac, vec(J'))  # SymPy Matrix 按行迭代
+                append!(eig, eigvals(J))
+            end
+            key(t, suffix) = getfield(CH_SYMPY, Symbol("ht$(t)_$(suffix)"))
+            @test contract_eq(pts, key(tag, "points"); rtol=1e-10)
+            @test contract_eq(jac, key(tag, "jac"); rtol=1e-10)
+            byval(z) = (real(z), imag(z))
+            @test contract_eq(Tuple(sort(eig; by=byval)),
+                              Tuple(sort(key(tag, "eig"); by=byval)); rtol=1e-10)
+        end
+    end
+else
+    @warn "缺少基线 julia/Dynamics/test/baselines/ch_sympy.jl —— 先运行：python tests/export_baselines.py"
 end
