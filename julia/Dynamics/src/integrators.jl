@@ -1,4 +1,4 @@
-# 教学性数值积分器（对应 python/dynamics/integrators.py）。
+# 教学性数值积分器
 # 与书正文算法逐行对应，刻意不代理给 DifferentialEquations。
 
 """

@@ -1,5 +1,5 @@
-# Holling–Tanner 模型不动点、雅可比与特征值（对应 python/sympy/eq_holling_tanner_jac.py）。
-# Python 侧还输出特征向量；这里保留 point / jac / eigenvals，数值与 SymPy 一致。
+# Holling–Tanner 模型不动点、雅可比与特征值
+
 using Dynamics
 using LinearAlgebra
 using Printf

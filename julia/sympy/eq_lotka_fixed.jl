@@ -1,4 +1,4 @@
-# Lotka–Volterra 不动点与雅可比（对应 python/sympy/eq_lotka_fixed.py）。
+# Lotka–Volterra 不动点与雅可比
 using Symbolics
 
 @variables β γ c d

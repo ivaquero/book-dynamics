@@ -1,4 +1,4 @@
-# S-多项式（对应 python/sympy/s_polynomial.py）。
+# S-多项式
 using Dynamics
 using DynamicPolynomials
 

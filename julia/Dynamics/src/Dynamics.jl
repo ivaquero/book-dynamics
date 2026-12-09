@@ -42,6 +42,8 @@ export holling_tanner_fixed_points, holling_tanner_jacobian
 export power_series_coefficients, analytic_solution_coefficients
 export groebner_lex, polynomial_divrem, s_polynomial, integerize, poly_coeff, constant_coeff
 export sympy_poly_string, sympy_reduced_string
+export poly_eval, poly_shift, poly_integrate, piecewise_time_coefficients
+export piecewise_time_functions, julia_unstable_measure
 export book_theme!, figure_path
 
 end

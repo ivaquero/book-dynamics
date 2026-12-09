@@ -1,4 +1,4 @@
-# 相图绘制原语（对应 python/dynamics/plotting.py，纯计算部分 + Makie 绘图）。
+# 相图绘制原语
 
 """线性系统导数 `du/dt = [[a b],[c d]] u`，`p = (a=, b=, c=, d=)`。
 u 可为标量点 (x, y)，也可为网格矩阵元组 (X, Y)（逐元素广播）。"""
@@ -21,7 +21,7 @@ function gen_mesh(xy_range, n_points)
     return X, Y
 end
 
-"""归一化向量场 + 按模长着色（对应 python vector_field 的 quiver+cmap=jet）。
+"""归一化向量场 + 按模长着色
 `color` 给单色（覆盖着色），否则按 |V| 走 jet 色图。"""
 function vector_field!(ax, X, Y, U, V; color=nothing, kw...)
     M = hypot.(U, V)
@@ -32,7 +32,7 @@ function vector_field!(ax, X, Y, U, V; color=nothing, kw...)
     return ax
 end
 
-"""等间隔采样轨迹点，返回 (xs, ys, idx)（对应 python/dynamics/bifurcations.py:pillar）。"""
+"""等间隔采样轨迹点，返回 (xs, ys, idx)"""
 function pillar(x, y, v)
     idx = [(i - 1) * v + 1 for i in 1:100]
     return x[idx], y[idx], Float64.(idx)
@@ -50,7 +50,7 @@ function pillars!(ax, x, y, v; color=:blue)
     return ax
 end
 
-"""参数轴上的流动箭头（对应 python/dynamics/bifurcations.py:arrows_param）。"""
+"""参数轴上的流动箭头"""
 function arrows_param!(ax, param, X_list, func; color=:black, kw...)
     vlines!(ax, [param], minimum(X_list) - 1, maximum(X_list) + 1; color)
     for x in X_list
@@ -59,7 +59,7 @@ function arrows_param!(ax, param, X_list, func; color=:black, kw...)
     return ax
 end
 
-"""给定 r 处的流动箭头（对应 python/dynamics/plotting.py:arrows_with_r）。"""
+"""给定 r 处的流动箭头"""
 function arrows_with_r!(ax, r_val, X_list, func, func_args...; color=:black, kw...)
     vlines!(ax, [r_val], minimum(X_list) - 1, maximum(X_list) + 1; color)
     for x in X_list

@@ -1,4 +1,4 @@
-# 分岔分析工具（对应 python/dynamics/bifurcations.py）。
+# 分岔分析工具
 # python 侧的 pillar 属于绘图原语，移植时归入 plotting.jl。
 
 """带捕获的 Logistic 增长：`X(1-X) - hX/(a+X)`。"""
@@ -85,7 +85,7 @@ function count_logistic_roots(h, a)
     return n
 end
 
-"""H×A 网格上的实根个数矩阵（对应 python number_track）。"""
+"""H×A 网格上的实根个数矩阵"""
 number_track(H, A) = Float64[count_logistic_roots(h, a) for h in H, a in A]
 
 """Budworm 模型在 r×k 网格上的稳定/不稳定平衡点。

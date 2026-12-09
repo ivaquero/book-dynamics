@@ -1,4 +1,4 @@
-# 一阶线性差分 x(n+1) = 1.03 x(n), x(0) = 10000（对应 python/sympy/eq_diff_1st.py）。
+# 一阶线性差分 x(n+1) = 1.03 x(n), x(0) = 10000
 using Dynamics
 
 a, x0 = 103 // 100, 10000

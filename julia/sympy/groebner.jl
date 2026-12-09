@@ -1,4 +1,4 @@
-# Buchberger 算法：字典序 Gröbner 基（对应 python/sympy/groebner.py）。
+# Buchberger 算法：字典序 Gröbner 基
 using Dynamics
 using DynamicPolynomials
 

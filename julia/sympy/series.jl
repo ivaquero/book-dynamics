@@ -1,5 +1,4 @@
-# 幂级数解与解析解对比（对应 python/sympy/series.py）。
-# Python 侧调用 plt.show()；这里输出同样的符号表达式并保存 SVG。
+# 幂级数解与解析解对比
 using Dynamics
 using CairoMakie
 

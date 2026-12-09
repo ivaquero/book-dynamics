@@ -1,4 +1,4 @@
-# 成书绘图样式（对应 python/dynamics/plot_style.py）。
+# 成书绘图样式
 # 约定：图一律写到 images/<name>.<ext>，默认矢量格式。
 # CairoMakie 无窗口显示，脚本 main() 一律以 save 落盘代替 plt.show()。
 

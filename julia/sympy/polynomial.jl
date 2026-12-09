@@ -1,4 +1,4 @@
-# 多元多项式约化（对应 python/sympy/polynomial.py）。
+# 多元多项式约化
 using Dynamics
 using DynamicPolynomials
 

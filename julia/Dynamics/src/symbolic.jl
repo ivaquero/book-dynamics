@@ -1,4 +1,4 @@
-# 符号计算工具（对应 python/dynamics/symbolic.py）。
+# 符号计算工具
 # Symbolics.jl 负责表达式与符号代入；DynamicPolynomials.jl + Groebner.jl 负责理想运算。
 using Symbolics: Num, @variables, expand, substitute
 using DynamicPolynomials
@@ -202,3 +202,56 @@ function sympy_reduced_string(qs, r)
     qstr = "[" * join([sympy_poly_string(q) for q in qs], ", ") * "]"
     return "($qstr, $(sympy_poly_string(r)))"
 end
+
+# ---------------------------------------------------------------------------
+# 递归时滞分段函数与 Julia 集不稳定度
+# ---------------------------------------------------------------------------
+
+const POLY_RAT = Rational{Int}
+
+"""以系数向量 `c`（`c[i]` 为 `t^(i-1)` 的系数）求多项式在 `t` 处的值。"""
+poly_eval(c::Vector{POLY_RAT}, t::Number) = sum(c[i] * t^(i - 1) for i in eachindex(c))
+
+"""返回 `p(t + s)` 的系数（二项式展开）。"""
+function poly_shift(c::Vector{POLY_RAT}, s::Integer)
+    out = zeros(POLY_RAT, length(c))
+    for i in eachindex(c)
+        k = i - 1
+        for j in 0:k
+            out[j + 1] += c[i] * binomial(k, j) * POLY_RAT(s)^(k - j)
+        end
+    end
+    return out
+end
+
+"""多项式不定积分（常数项取 0）的系数。"""
+poly_integrate(c::Vector{POLY_RAT}) =
+    pushfirst!(POLY_RAT[c[i] / i for i in eachindex(c)], POLY_RAT(0))
+
+"""递归时滞方程 `x_j(t) = x_{j-1}(j-1) - ∫_{j-1}^t x_{j-1}(ξ-1) dξ` 的各段系数。
+
+`coeffs[j+1]` 即 `x_j(t)` 的系数，`j = 0, …, tmax`。用有理数递推，
+避免符号积分依赖；结果与 SymPy 的逐段积分完全一致。
+"""
+function piecewise_time_coefficients(tmax::Integer=10)
+    polys = Vector{Vector{POLY_RAT}}([[POLY_RAT(1)]])
+    for j in 1:tmax
+        prev = polys[end]
+        at_lower = poly_eval(prev, j - 1)
+        integ = poly_integrate(poly_shift(prev, -1))
+        integ_lower = poly_eval(integ, j - 1)
+        cur = POLY_RAT[-v for v in integ]
+        cur[1] += at_lower + integ_lower
+        push!(polys, cur)
+    end
+    return polys
+end
+
+"""返回可调用的分段函数列表（对应 Python `build_piecewise_time_lambdas`）。"""
+function piecewise_time_functions(tmax::Integer=10)
+    coeffs = piecewise_time_coefficients(tmax)
+    return [t -> Float64(poly_eval(coeffs[j + 1], t)) for j in 0:tmax]
+end
+
+"""Julia 集示例中的稳定度 `2·|0.5 + √(0.25 − (a + b·i))|`。"""
+julia_unstable_measure(a::Real, b::Real) = 2 * abs(0.5 + sqrt(complex(0.25 - (a + b * im))))

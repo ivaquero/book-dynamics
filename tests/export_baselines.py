@@ -489,7 +489,7 @@ def ch14():
 
 
 def ch_sympy():
-    """符号计算基线（对应 python/sympy/*.py）。"""
+    """符号计算基线"""
     from sympy import Derivative, Function, Poly, Rational, Symbol, series, symbols
 
     from python.dynamics.symbolic import (

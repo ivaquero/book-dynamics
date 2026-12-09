@@ -1,5 +1,5 @@
-# Logistic 方程 dN/dt = rN - mN² 的通解（对应 python/sympy/eq_logistic.py）。
-# 用 Symbolics 构造解式并核对结构，按 sympy.dsolve 的排版输出。
+# Logistic 方程 dN/dt = rN - mN² 的通解
+# 用 Symbolics 构造解式并核对结构
 using Symbolics
 
 @variables r m t C1

@@ -1,4 +1,4 @@
-# 二阶线性差分 x(n+2) = x(n+1) + 6 x(n), x(0)=1, x(1)=2（对应 python/sympy/eq_diff_2nd.py）。
+# 二阶线性差分 x(n+2) = x(n+1) + 6 x(n), x(0)=1, x(1)=2
 using Dynamics
 
 r1, r2, A, B = second_order_linear_closed_form(1, 6, 1, 2)
