@@ -31,3 +31,4 @@
 #chapter("16-系统仿真.typ")
 #chapter("A-常微分方程.typ")
 #chapter("B-自指与可计算性.typ")
+#chapter("C-符号表.typ")
