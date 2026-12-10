@@ -22,7 +22,7 @@ $
 其中，$0 ≤ μ ≤ 2$。帐篷映射由两条直线构造而成，这使得分析比真正的非线性系统更简单。
 
 #figure(
-  image("images/tent.png", width: 40%),
+  image("images/tent.svg", width: 40%),
   caption: "帐篷映射",
 )
 
@@ -112,7 +112,7 @@ $ x_(n+1) = f_μ (x_n) $
 其中，$f_μ(x) = μ x(1 - x)$。参数$μ$位于区间$[0, 4]$。
 
 #figure(
-  image("images/logistic.png", width: 40%),
+  image("images/logistic.svg", width: 40%),
   caption: "Logistic 映射",
 )
 
@@ -237,7 +237,7 @@ $ L = 1 / n (sum ln |f_μ^' (x_i)|) $
 $ L = lim_(n → ∞)(1 / n sum ln |f_t^' (x_i)|) = ln μ $
 
 #figure(
-  image("images/logistic-lyapunov.png", width: 60%),
+  image("images/logistic-lyapunov.svg", width: 60%),
   caption: "Lyapunov 指数",
 )
 
@@ -299,7 +299,7 @@ $ x_(n+1) = G(x_n) $
 
 $ cases(delim: "{", x_(n+1) = 1 - α x_n^2 + y_n, y_(n+1) = β x_n) $
 
-其中，$α > 0$且$|β| < 1$。Hénon@henonNumericalStudyQuadratic1969 在 1976 年首次讨论了该映射，并将其作为 Lorenz 系统的 Poincaré 映射的简单模型.Hénon 映射显示出周期性、混合性和对初始条件的敏感性。该系统还可显示出滞后性，在分岔图中可观察到双稳态。
+其中，$α > 0$且$|β| < 1$。Hénon@henonTwoDimensionalMappingStrange1976 在 1976 年提出该映射，作为 Lorenz 系统 Poincaré 映射的简单模型（更早的保面积二次映射数值研究见@henonNumericalStudyQuadratic1969）。Hénon 映射显示出周期性、混合性和对初始条件的敏感性。该系统还可显示出滞后性，在分岔图中可观察到双稳态。
 
 假设离散非线性系统
 

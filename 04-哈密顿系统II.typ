@@ -28,7 +28,7 @@ $ r_(n+1) = P(r_n) $
 其中，$r_n$映射到$r_(n+1)$，所有点都位于$Σ$上。求映射$P$的表达式相当于求解微分方程。
 
 #figure(
-  image("images/poincare-sec.png", width: 40%),
+  image("images/poincare-sec.svg", width: 40%),
   caption: "Poincaré 截面",
 )
 

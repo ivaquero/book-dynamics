@@ -166,11 +166,12 @@ $ dot.double(x) + f(x) dot(x) + g(x) = 0 $
 
 - 1928 年，Liénard 证明，当$g(x) = x$（$"deg"(g) = 1$）、$f$是连续偶函数（从而$F$为奇函数）、$F$在$x > 0$上有唯一零点$a$，且$x ≥ a$时$F$单调递增趋于无穷，则有唯一的极限环。
 - 1976 年，Cherkas @cherkasConditionsLienardEquation1976 给出了 Liénard 方程有中心的条件——注意这是中心判定，不是环数估计。
-- 1977 年，Lins，de Melo 和 Pugh @linsLienardEquation2006 证明了$hat(H)(2, 1) = 1$
+- 1977 年，Lins，de Melo 和 Pugh @linsLienardEquation1977 证明了$hat(H)(2, 1) = 1$
 - 1989 年，Coppel @coppelQuadraticSystemsMost1989 证明了$hat(H)(1, 2) = 1$。
-- 1996 年，Dumortier 等 @dumortierMoreLimitCycles2007 证明了$hat(H)(1, 3) = 1$。
+- 1996 年，Dumortier 和李承治 @dumortierUniquenessLimitCycles1996 证明了$hat(H)(3, 1) = 1$。
 - 1997 年，Dumortier 和李承治 @dumortierQuadraticLienardEquations1997 证明了$hat(H)(2, 2) = 1$。
-- 2005 年，Jiang，韩茂安等 @jiangLimitCyclesTwo2007 证明了当$f$和$g$是奇数多项式时，$hat(H)(5, 3) = 2$。
+- 2007 年，Jiang，韩茂安等 @jiangLimitCyclesTwo2007 证明了当$f$和$g$是奇数多项式时，$hat(H)(5, 3) = 2$。
+- 同样是 2007 年，Dumortier、Panazzolo 和 Roussarie @dumortierMoreLimitCycles2007 构造出一个六次多项式$f$，使对应的 Liénard 方程出现 4 个极限环：类型$(2n, 1)$的环数可以超过$n$，Lins、de Melo 和 Pugh 的"$2n$ 次至多$n$ 环"猜想就此告破。
 - 2017 年，Sun 和黄文韬 @sunBoundingNumberLimit2017 利用多项式代数中的 Chebyshev 准则和正则链理论的工具，把类型$(4, 3)$的全局极限环数上界压到$\hat(H)(4, 3) ≤ 6$。
 
 == 全局性质

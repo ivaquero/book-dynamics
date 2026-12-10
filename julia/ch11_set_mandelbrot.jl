@@ -1,6 +1,6 @@
-# Mandelbrot 集：严格按照 images/mandelbrot-set.png 复现
+# Mandelbrot 集：生成书稿引用的 images/mandelbrot-set.svg
 # 运行（仓库根目录）：julia --project julia/ch11_set_mandelbrot.jl
-# 输出：images/mandelbrot-set.png（覆盖同名参考图，使书稿直接引用生成结果）
+# 输出：images/mandelbrot-set.svg（覆盖同名参考图，使书稿直接引用生成结果）
 #
 # 参考图的关键约定：
 #   显示域 [-2.5, 1.0] × [-1.5, 1.5]；1000×1000 网格、50 次迭代；
@@ -93,7 +93,7 @@ function main()
     end
 
     # 参考图为 1090×545，固定 1:1 像素比例，避免高 DPI 放大
-    path = Dynamics.figure_path("mandelbrot-set"; fmt="png")
+    path = Dynamics.figure_path("mandelbrot-set"; fmt="svg")
     CairoMakie.save(path, fig; px_per_unit=1)
     return fig, path
 end
