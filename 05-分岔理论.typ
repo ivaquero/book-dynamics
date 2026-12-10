@@ -318,9 +318,6 @@ $ bold(J) = mat(1 - 3 r^2, 0; cos θ, - r sin θ) $
 
 #companion(
   "julia/ch05_bif_saddle.jl",
-  "julia/ch05_bif_saddle_budworm.jl",
-  "julia/ch05_bif_saddle_budworm_3d.jl",
-  "julia/ch05_bif_saddle_lac.jl",
   "julia/ch05_bif_snic.jl",
   "julia/ch05_bif_trans_allee.jl",
   "julia/ch05_bif_pitchfork_logistic.jl",
