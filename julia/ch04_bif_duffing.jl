@@ -1,9 +1,6 @@
 # 受迫 Duffing 振子的幅频响应：γ 先升后扫，记录稳态振幅 r
 # 运行（仓库根目录）：julia --project julia/ch04_bif_duffing.jl
 # 输出：images/bif-duffing.svg
-#
-# python 侧对每个 γ 求 solve_ivp 后取 t=(4π/ω)/2 处的状态；此处用 200 步
-# 细步长 RK4 积分到同一时刻，保持双稳态跳跃的迟滞形状。
 
 using CairoMakie
 using Dynamics
@@ -37,20 +34,20 @@ function create_duffing_bif_plot()
     rs_down = Float64[]
 
     # γ: 0 → γ_max
-    for n in 0:(N_STEPS - 1)
+    for n in 0:(N_STEPS-1)
         z, r = sample_radius(STEP * n, z)
         push!(rs_up, r)
     end
     # γ: γ_max → 0
-    for n in 0:(N_STEPS - 1)
+    for n in 0:(N_STEPS-1)
         z, r = sample_radius(GAMMA_MAX - STEP * n, z)
         push!(rs_down, r)
     end
 
     fig = Figure(size=(820, 460))
     ax = Axis(fig[1, 1]; xlabel="γ", ylabel="r")
-    scatter!(ax, 0:(N_STEPS - 1), rs_up; markersize=2, color=:red, label="ramp up")
-    scatter!(ax, 0:(N_STEPS - 1), rs_down; markersize=2, color=:blue, label="ramp down")
+    scatter!(ax, 0:(N_STEPS-1), rs_up; markersize=2, color=:red, label="ramp up")
+    scatter!(ax, 0:(N_STEPS-1), rs_down; markersize=2, color=:blue, label="ramp down")
     ax.xticks = (collect(0:1000:4000), ["0.0", "0.1", "0.2", "0.3", "0.4"])
     axislegend(ax; position=:rt)
 

@@ -3,7 +3,7 @@
 """蛛网图的迭代序列，长度 `steps`（含初始点）。"""
 function cobweb_points(x_init, r, steps)
     X = Float64[x_init]
-    for _ in 1:(steps - 1)
+    for _ in 1:(steps-1)
         push!(X, logistic_map(X[end], r))
     end
     return X
@@ -24,17 +24,17 @@ end
 
 """蛛网图数据：`(T_series, X_series, T_curve, X_curve)`，对应 python prepare_cobweb_data。"""
 function prepare_cobweb_data(r=4.0, x_init=0.01, steps=50, t_resolution=0.001)
-    T_series = collect(0:(steps - 1))
+    T_series = collect(0:(steps-1))
     X_series = cobweb_points(x_init, r, steps)
     # np.arange(0, 1, 0.001) 恰好 1000 点，不含右端点
-    T_curve = [t_resolution * i for i in 0:(round(Int, 1 / t_resolution) - 1)]
+    T_curve = [t_resolution * i for i in 0:(round(Int, 1/t_resolution)-1)]
     X_curve = [logistic_map(t, r) for t in T_curve]
     return T_series, X_series, T_curve, X_curve
 end
 
-"""Hénon 映射的 Lyapunov 指数（QR 分解法），与 python 侧逐次归一化顺序一致。"""
+"""Hénon 映射的 Lyapunov 指数（QR 分解法）"""
 function compute_henon_lyapunov_exponents(a=1.2, b=0.4, iterations=490,
-                                          initial_x=0.0, initial_y=0.0)
+    initial_x=0.0, initial_y=0.0)
     x, y = Float64(initial_x), Float64(initial_y)
     u1, u2 = (1.0, 0.0), (0.0, 1.0)
     sum1, sum2 = 0.0, 0.0

@@ -1,5 +1,4 @@
 # 分岔分析工具
-# python 侧的 pillar 属于绘图原语，移植时归入 plotting.jl。
 
 """带捕获的 Logistic 增长：`X(1-X) - hX/(a+X)`。"""
 logistic(X, h, a) = X .* (1 .- X) .- h .* X ./ (a .+ X)
@@ -19,7 +18,7 @@ function snic(u, p, t)
     x, y = u
     r2 = x .^ 2 .+ y .^ 2
     return [x .* (1 .- r2) .- y .* (1 .+ p.mu .+ x),
-            y .* (1 .- r2) .+ x .* (1 .+ p.mu .+ x)]
+        y .* (1 .- r2) .+ x .* (1 .+ p.mu .+ x)]
 end
 snic(u, t) = snic(u, DEFAULT_PARAMS.snic, t)
 
@@ -32,7 +31,7 @@ lac(X, a, r) = (a .+ X .^ 2) ./ (1 .+ X .^ 2) .- r .* X
 """Allee 效应：`0.1 X (1-X/1000)(X/a-1)`。"""
 allee(X, a) = 0.1 .* X .* (1 .- X ./ 1000) .* (X ./ a .- 1)
 
-"""按 python 侧规则测试平衡点稳定性：施加扰动后作 100 步 Euler。"""
+"""测试平衡点稳定性：施加扰动后作 100 步 Euler。"""
 function stability(x_init, f, args...; perturbation=0.01, time_interval=0.01, iterations=100)
     x = x_init + perturbation
     for _ in 1:iterations
@@ -42,7 +41,7 @@ function stability(x_init, f, args...; perturbation=0.01, time_interval=0.01, it
 end
 
 _unique_near(vals; tol=1e-9) = [v for (i, v) in enumerate(vals)
-                                if all(abs(v - w) > tol for w in vals[1:(i - 1)])]
+                                      if all(abs(v - w) > tol for w in vals[1:(i-1)])]
 
 """三次（或退化的一次/二次）多项式的不同实根，按升序返回。"""
 function cubic_real_roots(a3, a2, a1, a0; tol=1e-9)
@@ -96,8 +95,8 @@ function track_in_3D(rs, ks)
     for r in rs, k in ks
         # r(1-X/k) - X/(1+X²) = 0，乘 k(1+X²) 后为三次方程
         roots = cubic_real_roots(-r, r * k, -(r + k), r * k)
-        # sympy solve 在三个实根（casus irreducibilis）与无解时返回空列表，
-        # python 侧以 [0.0] 兜底；这里复现同一行为以保持图形一致。
+        # sympy solve 在三个实根（casus irreducibilis）与无解时返回空列
+
         length(roots) != 1 && (roots = [0.0])
         for x in roots
             dest = stability(x, budworm, k, r) ? stable : unstable

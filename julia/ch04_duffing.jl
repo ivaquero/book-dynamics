@@ -32,7 +32,6 @@ function poincare_samples(n_cycles; n_sub=200)
 end
 
 function create_duffing_plot()
-    # 相图：与 python 侧 plot_phase 一致，t∈[0,1000] 上取 10000 点
     traj, _ = solve_traj(duffing, Z0, P, T_SPAN, 10001)
 
     fig = Figure(size=(820, 390))

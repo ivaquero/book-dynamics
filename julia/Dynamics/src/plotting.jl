@@ -9,7 +9,7 @@ end
 
 """FHN 零倾斜线：`W = V(1−V)(V−θ)`、`w = γV`，与 python `fhn_nullclines` 一致。"""
 fhn_nullclines(V; theta=DEFAULT_PARAMS.fhn_nullclines.theta,
-               gamma_slope=DEFAULT_PARAMS.fhn_nullclines.gamma_slope) =
+    gamma_slope=DEFAULT_PARAMS.fhn_nullclines.gamma_slope) =
     (V .* (1 .- V) .* (V .- theta), gamma_slope .* V)
 
 """生成向量场网格。xy_range = (xmin, xmax, ymin, ymax)，返回 (X, Y) 矩阵，
@@ -29,7 +29,7 @@ function vector_field!(ax, X, Y, U, V; color=nothing, kw...)
     M = ifelse.(M .== 0, one.(M), M)
     c = color === nothing ? vec(M) : color
     arrows2d!(ax, vec(X), vec(Y), vec(U ./ M), vec(V ./ M);
-              normalize=true, color=c, colormap=:jet, kw...)
+        normalize=true, color=c, colormap=:jet, kw...)
     return ax
 end
 
@@ -39,14 +39,14 @@ function pillar(x, y, v)
     return x[idx], y[idx], Float64.(idx)
 end
 
-"""轨迹 + 随时间变粗的采样箭头（python 侧 quiver(lw=time) 的 Makie 替身）。"""
+"""轨迹 + 随时间变粗的采样箭头"""
 function pillars!(ax, x, y, v; color=:blue)
     xs, ys, t = pillar(x, y, v)
     lines!(ax, x, y; color)
     n = length(xs)
-    for i in 1:(n - 1)
-        arrows2d!(ax, [xs[i]], [ys[i]], [xs[i + 1] - xs[i]], [ys[i + 1] - ys[i]];
-                  normalize=false, color, shaftwidth=0.2 + 2.3 * t[i] / t[n])
+    for i in 1:(n-1)
+        arrows2d!(ax, [xs[i]], [ys[i]], [xs[i+1] - xs[i]], [ys[i+1] - ys[i]];
+            normalize=false, color, shaftwidth=0.2 + 2.3 * t[i] / t[n])
     end
     return ax
 end
@@ -65,7 +65,7 @@ function arrows_with_r!(ax, r_val, X_list, func, func_args...; color=:black, kw.
     vlines!(ax, [r_val], minimum(X_list) - 1, maximum(X_list) + 1; color)
     for x in X_list
         arrows2d!(ax, [r_val], [x], [0.0], [func(x, func_args..., r_val)];
-                  normalize=false, color, kw...)
+            normalize=false, color, kw...)
     end
     return ax
 end
@@ -78,7 +78,7 @@ function base_panel!(ax, coefs; field_color="#4c72b0")
     p = (a=coefs[1], b=coefs[2], c=coefs[3], d=coefs[4])
     u, v = derivatives((X, Y), p)
     vector_field!(ax, X, Y, u, v; color=field_color,
-                  shaftwidth=0.4, tipwidth=0.8, tiplength=2.0)
+        shaftwidth=0.4, tipwidth=0.8, tiplength=2.0)
     hlines!(ax, [0.0]; color=:black, linewidth=0.6)
     vlines!(ax, [0.0]; color=:black, linewidth=0.6)
     text!(ax, 3.45, 0.05; text="x", align=(:right, :bottom), fontsize=11)
@@ -93,6 +93,6 @@ end
 """多面板图的面板标签（a / b / c），置于 `fig[1, i]`。"""
 function panel_label!(fig, i, s)
     Label(fig[1, i]; text=s, fontsize=17, font=:bold, tellwidth=false,
-            halign=:left, valign=:bottom)
+        halign=:left, valign=:bottom)
     return fig
 end

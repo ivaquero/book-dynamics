@@ -1,4 +1,4 @@
-# 庞加莱截面的逐周期半径：打印 9 个采样值（无图，对应 python 侧纯打印脚本）
+# 庞加莱截面的逐周期半径：打印 9 个采样值
 # 运行（仓库根目录）：julia --project julia/ch04_map_poincare_pts.jl
 # 无输出图片；stdout 打印 i = x_i。
 

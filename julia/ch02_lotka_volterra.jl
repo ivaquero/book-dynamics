@@ -24,13 +24,11 @@ function create_lotka_volterra_plot()
 
     vector_field!(ax1, X, Y, U, V)
 
-    # python 侧 autumn_r(linspace(1, 5, 5))：cmap 输入被裁剪到 [0, 1]，
-    # 因此 5 条轨迹在 matplotlib 中同为红色（autumn_r(1) = red）。
     for v in range(1, 5; length=5)
         z = (v * x_eq, v * y_eq)
         traj, _ = solve_trajectory(z)
         lines!(ax1, traj[1, :], traj[2, :]; color="#ff0000",
-               label="X0=($(round(Int, z[1])), $(round(Int, z[2])))")
+            label="X0=($(round(Int, z[1])), $(round(Int, z[2])))")
     end
     xlims!(ax1, XY_RANGE[1], XY_RANGE[2])
     ylims!(ax1, XY_RANGE[3], XY_RANGE[4])

@@ -1,33 +1,32 @@
 # 动力系统右端函数
 # 约定：f(u, p, t)，out-of-place，p::NamedTuple。
 
-# 全书默认参数集中定义：各系统与 python 侧一致的默认值单点维护。
 # 每个字段与对应函数 docstring 的 `p = (...)` 一一对应；便捷重载 f(u,t)
 # 统一从此取值，避免默认值散落在 20+ 处重载中各自漂移。
 const DEFAULT_PARAMS = (
-    clarinet            = (a=1,),
-    lotka_volterra      = (a=0.5, b=0.01, c=0.2, d=0.005),
-    Holling_Tanner      = (K=7.0, α=6 / 7, c=0.2),
-    logistic_eq         = (r=0.05, K=100.0),
-    SIR                 = (beta=0.7, gamma=0.2, population=10000.0),
-    SEIR                = (population=1e6, alpha=0.2, beta=0.266, gamma=1 / 14),
-    duffing_simple      = (eps=0.01,),
-    duffing             = (alpha=1.0, beta=-1.0, omega=1.25, gamma=0.5, k=0.3),
-    hamiltonian_4d      = (w1=sqrt(2.0), w2=1.0),
-    homoclinic          = (C=0.0,),
-    lienard             = (mu=1.0,),
-    lorenz              = (sigma=10.0, beta=2.667, rho=28.0),
-    rossler             = (a=0.2, b=0.2, c=6.3),
-    food_chain          = (a1=5.0, a2=0.1, b1=3.0, b2=2.0, d1=0.4, d2=0.01),
-    bz_reaction         = (q=3.1746e-5, f=1.0, eps=0.0099, delta=2.4802e-5),
-    henon               = (a=1.2, b=0.4),
-    mckey_glass         = (L=6.0, Vmax=16.0),
-    FHN                 = (I_ext=0.0, a=0.1, gamma=1.0, epsilon=0.01),
-    FHN_coupled         = (R=45.0, a=0.1, gamma=0.5, epsilon=0.008),
-    fhn_lim_derivatives = (theta=0.14, omega=0.112, gamma=2.54, epsilon=0.01),
-    fhn_nullclines      = (theta=0.1, gamma_slope=2.0),
-    hopf                = (mu=1.0,),
-    snic                = (mu=1.0,),
+    clarinet=(a=1,),
+    lotka_volterra=(a=0.5, b=0.01, c=0.2, d=0.005),
+    Holling_Tanner=(K=7.0, α=6 / 7, c=0.2),
+    logistic_eq=(r=0.05, K=100.0),
+    SIR=(beta=0.7, gamma=0.2, population=10000.0),
+    SEIR=(population=1e6, alpha=0.2, beta=0.266, gamma=1 / 14),
+    duffing_simple=(eps=0.01,),
+    duffing=(alpha=1.0, beta=-1.0, omega=1.25, gamma=0.5, k=0.3),
+    hamiltonian_4d=(w1=sqrt(2.0), w2=1.0),
+    homoclinic=(C=0.0,),
+    lienard=(mu=1.0,),
+    lorenz=(sigma=10.0, beta=2.667, rho=28.0),
+    rossler=(a=0.2, b=0.2, c=6.3),
+    food_chain=(a1=5.0, a2=0.1, b1=3.0, b2=2.0, d1=0.4, d2=0.01),
+    bz_reaction=(q=3.1746e-5, f=1.0, eps=0.0099, delta=2.4802e-5),
+    henon=(a=1.2, b=0.4),
+    mckey_glass=(L=6.0, Vmax=16.0),
+    FHN=(I_ext=0.0, a=0.1, gamma=1.0, epsilon=0.01),
+    FHN_coupled=(R=45.0, a=0.1, gamma=0.5, epsilon=0.008),
+    fhn_lim_derivatives=(theta=0.14, omega=0.112, gamma=2.54, epsilon=0.01),
+    fhn_nullclines=(theta=0.1, gamma_slope=2.0),
+    hopf=(mu=1.0,),
+    snic=(mu=1.0,),
 )
 
 """单簧管哨片系统`p = (a=1,)`。
@@ -46,7 +45,7 @@ end
 collins(u, t) = collins(u, NamedTuple(), t)
 
 """Lotka-Volterra 捕食-被捕食系统，`p = (a=, b=, c=, d=)`。
-默认系数 `(a=0.5, b=0.01, c=0.2, d=0.005)` 与 python 侧一致。
+默认系数 `(a=0.5, b=0.01, c=0.2, d=0.005)`。
 `u` 可为标量点，也可为网格矩阵元组（逐元素广播）。"""
 function lotka_volterra(u, p, t)
     x, y = u
@@ -55,16 +54,16 @@ end
 lotka_volterra(u, t) = lotka_volterra(u, DEFAULT_PARAMS.lotka_volterra, t)
 
 """Holling-Tanner 捕食-被捕食系统，`p = (K=, α=, c=)`。
-默认 `(K=7, α=6/7, c=0.2)`，对应 python 侧同名函数的默认参数。"""
+默认 `(K=7, α=6/7, c=0.2)`。"""
 function Holling_Tanner(u, p, t)
     x, y = u
     return [x .* (1 .- x ./ p.K) .- p.α .* x .* y ./ (1 .+ x),
-            p.c .* y .* (1 .- 0.5 .* y ./ x)]
+        p.c .* y .* (1 .- 0.5 .* y ./ x)]
 end
 Holling_Tanner(u, t) = Holling_Tanner(u, DEFAULT_PARAMS.Holling_Tanner, t)
 
 """单变量 Logistic 增长方程，`p = (r=, K=)`，默认 `(r=0.05, K=100)`。
-python 侧返回标量供 solve_ivp 使用；此处返回长度 1 向量以适配 solve_traj。"""
+此处返回长度 1 向量以适配 solve_traj。"""
 logistic_eq(u, p, t) = [p.r .* u[1] .* (1 .- u[1] ./ p.K)]
 logistic_eq(u, t) = logistic_eq(u, DEFAULT_PARAMS.logistic_eq, t)
 
@@ -83,7 +82,7 @@ function SEIR(u, p, t)
     S, E, II, _ = u
     infection = p.rho .* p.beta .* S .* II ./ p.population
     return [-infection, infection .- p.alpha .* E,
-            p.alpha .* E .- p.gamma .* II, p.gamma .* II]
+        p.alpha .* E .- p.gamma .* II, p.gamma .* II]
 end
 SEIR(u, rho::Real, t) = SEIR(u, (rho=rho, DEFAULT_PARAMS.SEIR...), t)
 
@@ -123,7 +122,7 @@ function poincare_derivatives(u, p, t)
 end
 poincare_derivatives(u, t) = poincare_derivatives(u, NamedTuple(), t)
 
-"""同一庞加莱系统的另一命名（python 侧 `poincare_dx_dt`），用于点数扫描脚本。"""
+"""同一庞加莱系统的另一命名，用于点数扫描脚本。"""
 poincare_dx_dt(u, p, t) = poincare_derivatives(u, p, t)
 poincare_dx_dt(u, t) = poincare_derivatives(u, t)
 
@@ -142,7 +141,7 @@ end
 lienard(u, t) = lienard(u, DEFAULT_PARAMS.lienard, t)
 
 """Lorenz 系统，状态 `(x, y, z)`，`p = (sigma=, beta=, rho=)`。
-默认 `(10, 2.667, 28)`，与 python 侧 ch08 脚本一致。"""
+默认 `(10, 2.667, 28)`"""
 function lorenz(u, p, t)
     x, y, z = u
     return [-p.sigma .* (x .- y), p.rho .* x .- y .- x .* z, -p.beta .* z .+ x .* y]
@@ -178,7 +177,8 @@ function food_chain(u, p, t)
     X, Y, Z = u
     dX = X .* (1 .- X) .- p.a1 .* X ./ (1 .+ p.b1 .* X) .* Y
     dY = (p.a1 .* X ./ (1 .+ p.b1 .* X) .* Y .- p.d1 .* Y
-          .- p.a2 .* Y ./ (1 .+ p.b2 .* Y) .* Z)
+        .-
+        p.a2 .* Y ./ (1 .+ p.b2 .* Y) .* Z)
     dZ = p.a2 .* Y ./ (1 .+ p.b2 .* Y) .* Z .- p.d2 .* Z
     return [dX, dY, dZ]
 end
@@ -188,8 +188,8 @@ food_chain(u, t) = food_chain(u, DEFAULT_PARAMS.food_chain, t)
 function bz_reaction(u, p, t)
     x, y, z = u
     return [(p.q .* y .- x .* y .+ x .* (1 .- x)) ./ p.eps,
-            (-p.q .* y .- x .* y .+ p.f .* z) ./ p.delta,
-            x .- z]
+        (-p.q .* y .- x .* y .+ p.f .* z) ./ p.delta,
+        x .- z]
 end
 bz_reaction(u, t) = bz_reaction(u, DEFAULT_PARAMS.bz_reaction, t)
 
@@ -228,24 +228,24 @@ end
 """电阻耦合的双 FHN 神经元，`p = (I_ext=, R=, a=, gamma=, epsilon=)`，
 状态 `(V1, w1, V2, w2)`；第二神经元不受外电流驱动。"""
 function FHN_coupled(u, I_ext; R=DEFAULT_PARAMS.FHN_coupled.R, a=DEFAULT_PARAMS.FHN_coupled.a,
-                     gamma=DEFAULT_PARAMS.FHN_coupled.gamma, epsilon=DEFAULT_PARAMS.FHN_coupled.epsilon)
+    gamma=DEFAULT_PARAMS.FHN_coupled.gamma, epsilon=DEFAULT_PARAMS.FHN_coupled.epsilon)
     V1, w1, V2, w2 = u
     i21 = (V2 - V1) / R
     i12 = (V1 - V2) / R
     return [(-w1 + V1 * (1 - V1) * (V1 - a) + i21 + I_ext) / epsilon,
-            V1 - gamma * w1,
-            (-w2 + V2 * (1 - V2) * (V2 - a) + i12) / epsilon,
-            V2 - gamma * w2]
+        V1 - gamma * w1,
+        (-w2 + V2 * (1 - V2) * (V2 - a) + i12) / epsilon,
+        V2 - gamma * w2]
 end
 FHN_coupled(u, p::NamedTuple, t=0.0) =
     FHN_coupled(u, p.I_ext; R=get(p, :R, DEFAULT_PARAMS.FHN_coupled.R),
-                a=get(p, :a, DEFAULT_PARAMS.FHN_coupled.a),
-                gamma=get(p, :gamma, DEFAULT_PARAMS.FHN_coupled.gamma),
-                epsilon=get(p, :epsilon, DEFAULT_PARAMS.FHN_coupled.epsilon))
+        a=get(p, :a, DEFAULT_PARAMS.FHN_coupled.a),
+        gamma=get(p, :gamma, DEFAULT_PARAMS.FHN_coupled.gamma),
+        epsilon=get(p, :epsilon, DEFAULT_PARAMS.FHN_coupled.epsilon))
 
 """按 `[start, stop]` 施加外部电流的双神经元 FHN；返回 `f(u, p, t)` 供积分器使用。"""
 function pulsed_FHN_coupled(start, stop, I; R=DEFAULT_PARAMS.FHN_coupled.R, a=DEFAULT_PARAMS.FHN_coupled.a,
-                            gamma=DEFAULT_PARAMS.FHN_coupled.gamma, epsilon=DEFAULT_PARAMS.FHN_coupled.epsilon)
+    gamma=DEFAULT_PARAMS.FHN_coupled.gamma, epsilon=DEFAULT_PARAMS.FHN_coupled.epsilon)
     par = (I_ext=0.0, R, a, gamma, epsilon)
     return function (u, p, t)
         Iext = start <= t <= stop ? I : 0.0
@@ -257,6 +257,6 @@ end
 function fhn_lim_derivatives(u, p::NamedTuple, t::Real=0.0)
     x, y = u
     return [-x .* (x .- p.theta) .* (x .- 1) .- y .+ p.omega,
-            p.epsilon .* (x .- p.gamma .* y)]
+        p.epsilon .* (x .- p.gamma .* y)]
 end
 fhn_lim_derivatives(u, t::Real) = fhn_lim_derivatives(u, DEFAULT_PARAMS.fhn_lim_derivatives, t)

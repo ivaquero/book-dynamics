@@ -18,14 +18,14 @@ function create_td_plane_plot()
     parabola = TT .^ 2 ./ 4
     upper = DD .> 0
 
-    r1 = upper .& (TT .< 0) .& (DD .> parabola)  # 稳定结点
-    r2 = upper .& (TT .< 0) .& (DD .< parabola)  # 稳定焦点
-    r3 = upper .& (TT .> 0) .& (DD .> parabola)  # 不稳定结点
-    r4 = upper .& (TT .> 0) .& (DD .< parabola)  # 不稳定焦点
+    r1 = upper .& (TT .< 0) .& (DD .> parabola)  # 稳定焦点（D > T²/4，共轭复根）
+    r2 = upper .& (TT .< 0) .& (DD .< parabola)  # 稳定结点（D < T²/4，两负实根）
+    r3 = upper .& (TT .> 0) .& (DD .> parabola)  # 不稳定焦点
+    r4 = upper .& (TT .> 0) .& (DD .< parabola)  # 不稳定结点
     code = ifelse.(r1, 1, ifelse.(r2, 2, ifelse.(r3, 3, ifelse.(r4, 4, 0))))  # 0 鞍点
 
-    band_colors = [COLORS.saddle, COLORS.stable_node, COLORS.stable_focus,
-                   COLORS.unstable_node, COLORS.unstable_focus]
+    band_colors = [COLORS.saddle, COLORS.stable_focus, COLORS.stable_node,
+                   COLORS.unstable_focus, COLORS.unstable_node]
 
     fig = Figure(size=(540, 460))
     ax = Axis(fig[1, 1])
@@ -38,10 +38,10 @@ function create_td_plane_plot()
     vlines!(ax, [0.0]; color="#222222", linewidth=0.9, linestyle=:dash)
 
     # 区域标签：位置手工调过，避开曲线与坐标轴
-    text!(ax, -2.45, 3.30; text="stable node", align=(:center, :center), fontsize=8.5, color="#14304a")
-    text!(ax, -2.05, 0.30; text="stable focus", align=(:center, :center), fontsize=8.5, color="#14304a")
-    text!(ax, 2.45, 3.30; text="unstable node", align=(:center, :center), fontsize=8.5, color="#5c2416")
-    text!(ax, 2.05, 0.30; text="unstable focus", align=(:center, :center), fontsize=8.5, color="#5c2416")
+    text!(ax, -2.45, 3.30; text="stable focus", align=(:center, :center), fontsize=8.5, color="#14304a")
+    text!(ax, -2.05, 0.30; text="stable node", align=(:center, :center), fontsize=8.5, color="#14304a")
+    text!(ax, 2.45, 3.30; text="unstable focus", align=(:center, :center), fontsize=8.5, color="#5c2416")
+    text!(ax, 2.05, 0.30; text="unstable node", align=(:center, :center), fontsize=8.5, color="#5c2416")
     text!(ax, 0.0, -1.7; text="saddle", align=(:center, :center), fontsize=8.5, color="#4a3c10")
 
     # 中心：纵轴上 D>0 的一段，用圆点标出并加引线说明

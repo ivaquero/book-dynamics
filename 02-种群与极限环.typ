@@ -32,14 +32,14 @@ $ X(t) = X(0) e^(r t) $
 #[
   #set text(size: 10pt)
   #tip[
-    #strong([罗马俱乐部（Club of Rome）])：一个于 1968 年在意大利罗马的 Accademia dei Lincei 成立的组织，由来自世界各地的现任和前任国家元首、联合国官僚、高级政治家和政府官员、外交官、科学家、经济学家和商业领袖组成。1972 年，罗马俱乐部发布了第一份报告《增长的限制》（The Limits to Growth，LTG）@pearlRateGrowthPopulation1920，引起了公众的广泛关注。自 2008 年 7 月 1 日起，本组织的总部设在瑞士的 Winterthur。
+    #strong([罗马俱乐部（Club of Rome）])：一个于 1968 年在意大利罗马的 Accademia dei Lincei 成立的组织，由来自世界各地的现任和前任国家元首、联合国官僚、高级政治家和政府官员、外交官、科学家、经济学家和商业领袖组成。1972 年，罗马俱乐部发布了第一份报告《增长的限制》（The Limits to Growth，LTG）@meadowsLimitsGrowth2018，引起了公众的广泛关注。自 2008 年 7 月 1 日起，本组织的总部设在瑞士的 Winterthur。
   ]
 ]
 
 == 逻辑方程
 <逻辑方程>
 
-逻辑方程（Logistic equation）最初由比利时数学家 Pierre-François Verhulst（1804\~1849）于 1838 年提出：种群的繁殖率受现有种群数量与可用资源的双重约束，种群越大，种内竞争越强。继 1920 年约翰⋅霍普金斯大学的 Raymond Pearl（1879\~1940）和 Lowell Reed（1888\~1966）重新发现并应用该方程后，它有时也被称为 Verhulst–Pearl 方程@meadowsLimitsGrowth2018。对单一种群，设其自然增长率为$r$，种内斗争系数为$m$，则有
+逻辑方程（Logistic equation）最初由比利时数学家 Pierre-François Verhulst（1804\~1849）于 1838 年提出：种群的繁殖率受现有种群数量与可用资源的双重约束，种群越大，种内竞争越强。继 1920 年约翰⋅霍普金斯大学的 Raymond Pearl（1879\~1940）和 Lowell Reed（1888\~1966）重新发现并应用该方程后，它有时也被称为 Verhulst–Pearl 方程@pearlRateGrowthPopulation1920。对单一种群，设其自然增长率为$r$，种内斗争系数为$m$，则有
 
 $ dv(X, t) = r X - m X^2 $ <logistic>
 

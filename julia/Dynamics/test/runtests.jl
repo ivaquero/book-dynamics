@@ -365,7 +365,7 @@ end
         @test contract_eq(lor_end(), CH14.pyragas_lorenz_end; rtol=1e-6)
 
         function mg_equilibrium()
-            f(x) = 16x^10 - 6x - 6
+            f(x) = 16x^10 - 6x^9 - 6
             lo, hi = 0.0, 2.0
             for _ in 1:200
                 mid = (lo + hi) / 2
@@ -374,24 +374,24 @@ end
             return (lo + hi) / 2
         end
         @test contract_eq([mg_equilibrium()], CH14.mg_equilibrium; rtol=1e-10)
+        # 镜像 julia/ch14_pyragas_mackey_glass.jl：延迟严格取 τ=2，历史窗口前补 fl 拍
+        # （旧镜像逐字复刻 python 索引，有效延迟实为 2τ，已随脚本一并修正）
         function mg_end(gain=8.0, tau_fb=2.14; t_end=50.0, dt=5e-4)
             lag = round(Int, 2.0 / dt)
             fl = round(Int, tau_fb / dt)
+            pre = lag + fl
             steps = floor(Int, t_end / dt)
-            buf = zeros(steps + lag + 2)
-            buf[1:(lag + 1)] .= 1.0 .+ 0.2 .* sin.(collect(range(0, 8π; length=lag + 1)))
-            x = 1.0
-            for i in 1:steps
-                d = i - 1 - lag
-                delayed = d >= 0 ? buf[d + 1] : 0.0
-                z = delayed^9
-                dx = 6.0 - 16.0 * z / (1 + z) * x
-                fd = i - 1 - fl
-                dx += gain * ((fd >= 0 ? buf[fd + 1] : 0.0) - x)
-                x += dt * dx
-                buf[lag + i + 1] = x
+            xv = Vector{Float64}(undef, pre + steps + 1)
+            for k in 0:pre
+                xv[k + 1] = 1.0 + 0.2 * sin(8π * ((k - pre) * dt + 2.0) / 2.0)
             end
-            return x
+            for i in 1:steps
+                cur = pre + i
+                z = xv[cur - lag]^9
+                dx = 6.0 - 16.0 * z / (1 + z) * xv[cur] + gain * (xv[cur - fl] - xv[cur])
+                xv[cur + 1] = xv[cur] + dt * dx
+            end
+            return xv[pre + steps + 1]
         end
         @test contract_eq([mg_end()], CH14.mg_feedback_end; rtol=1e-6)
     end

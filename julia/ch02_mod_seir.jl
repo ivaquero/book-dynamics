@@ -14,12 +14,11 @@ function create_seir_plot()
 
     fig = Figure(size=(540, 420))
     ax = Axis(fig[1, 1]; xlabel="Time (days)", ylabel="Number",
-              title="Number of Infection by Function of Time")
+        title="Number of Infection by Function of Time")
 
     for (rho, color) in zip(RHOS, CURVE_COLORS)
         p = (rho=rho, population=1e6, alpha=0.2, beta=0.266, gamma=1 / 14)
         traj, ts = solve_traj(SEIR, u0, p, tspan, 5000)
-        # 与 python 侧一致：画状态向量第 2 个分量 E（潜伏者），标题沿用原文
         lines!(ax, ts, traj[2, :]; label="ϱ = $rho", color)
     end
     axislegend(ax; position=:rt)
