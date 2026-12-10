@@ -1,5 +1,6 @@
 using Test
 using Dynamics
+using CairoMakie
 using DynamicPolynomials
 using LinearAlgebra
 
@@ -11,6 +12,14 @@ include("contract.jl")
     # collins 的对称不动点 A=B 满足 A = 5/(1+A^4)，取 A≈1.2206 附近应为零
     rhs = collins([1.0, 1.0], 0.0)
     @test rhs ≈ [2.5 - 1.0, 2.5 - 1.0]
+
+    # 集中参数对象：便捷重载 f(u,t) 与显式传入 DEFAULT_PARAMS 完全等价
+    @test clarinet([2.0, 1.0], 0.0) == clarinet([2.0, 1.0], DEFAULT_PARAMS.clarinet, 0.0)
+    @test lotka_volterra([1.0, 2.0], 0.0) == lotka_volterra([1.0, 2.0], DEFAULT_PARAMS.lotka_volterra, 0.0)
+    @test lorenz([0.0, 1.0, 1.05], 0.0) == lorenz([0.0, 1.0, 1.05], DEFAULT_PARAMS.lorenz, 0.0)
+    @test SEIR([0.9, 0.0, 0.1, 0.0], 0.6, 0.0) ==
+          SEIR([0.9, 0.0, 0.1, 0.0], (rho=0.6, DEFAULT_PARAMS.SEIR...), 0.0)
+    @test DEFAULT_PARAMS.hopf == (mu=1.0,) && DEFAULT_PARAMS.snic == (mu=1.0,)
 end
 
 @testset "integrators" begin
@@ -20,6 +29,18 @@ end
     @test traj[1, end] ≈ 0.9^4
     @test times ≈ [0.0, 0.1, 0.2, 0.3, 0.4]  # t += h 累加语义，与 python 一致
     @test traj[:, end] ≈ [0.9^4]
+
+    # 单步函数与解算器参数化：默认 RK4/Float64 不变，可切换 stepper 与数值类型
+    f_decay = (u, p, t) -> -p.a .* u
+    @test rk4_step(f_decay, [1.0], (a=0.5,), 0.0, 0.01) ≈ [exp(-0.005)]
+    @test euler_step(f_decay, [1.0], (a=0.5,), 0.0, 0.01) ≈ [0.995]
+    tr, ts = solve_traj(f_decay, [1.0], (a=0.5,), (0.0, 1.0), 100)
+    @test eltype(tr) == Float64 && eltype(ts) == Float64
+    @test tr[1, end] ≈ exp(-0.5) atol=1e-10
+    trb, tsb = solve_traj(f_decay, [1.0], (a=0.5,), (0.0, 1.0), 100; T=BigFloat)
+    @test eltype(trb) == BigFloat && eltype(tsb) == BigFloat
+    tre, = solve_traj(f_decay, [1.0], (a=0.5,), (0.0, 1.0), 100; stepper=euler_step)
+    @test abs(tre[1, end] - exp(-0.5)) > 1e-4  # Euler 一阶精度，误差显著大于 RK4
 end
 
 @require_baseline ch01 begin

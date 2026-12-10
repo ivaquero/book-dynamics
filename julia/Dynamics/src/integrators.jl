@@ -46,26 +46,35 @@ end
 
 # TODO: euler, runge_kutta4
 
-"""
-    solve_traj(f, u0, p, tspan, n_points=5000) -> (traj, ts)
+"""经典 RK4 单步：`u → u(t + h)`，`f` 形如 `f(u, p, t)`。"""
+function rk4_step(f, u, p, t, h)
+    k1 = f(u, p, t)
+    k2 = f(u .+ (h / 2) .* k1, p, t + h / 2)
+    k3 = f(u .+ (h / 2) .* k2, p, t + h / 2)
+    k4 = f(u .+ h .* k3, p, t + h)
+    return u .+ (h / 6) .* (k1 .+ 2k2 .+ 2k3 .+ k4)
+end
 
-定步长 RK4 生产求解器，对应 python 侧 `solve_ivp(..., dense_output=True)` 后
-在 `linspace` 上取值。`traj` 为 `dim × n_points`。本书各系统时间尺度温和，
-经典 RK4 足够；需要刚性/自适应场景（后续章）再引入微分方程库。
+"""显式 Euler 单步：与 `euler_fixed` 的递推式逐字一致。"""
+euler_step(f, u, p, t, h) = u .+ h .* f(u, p, t)
+
 """
-function solve_traj(f, u0, p, tspan, n_points=5000)
-    u = [Float64(x) for x in vec(u0)]
-    ts = collect(range(tspan[1], tspan[2]; length=n_points))
-    traj = Matrix{Float64}(undef, length(u), n_points)
+    solve_traj(f, u0, p, tspan, n_points=5000; stepper=rk4_step, T=Float64) -> (traj, ts)
+
+定步长生产求解器，对应 python 侧 `solve_ivp(..., dense_output=True)` 后在
+`linspace` 上取值。`traj` 为 `dim × n_points`。默认 RK4 + `Float64`，与
+python 基线一致；`stepper` 可选 `euler_step` 等自定义单步函数，`T` 控制
+状态与时间向量的数值类型（如 `BigFloat`）。刚性/自适应场景需另引入微分方程库。
+"""
+function solve_traj(f, u0, p, tspan, n_points=5000; stepper=rk4_step, T=Float64)
+    u = [T(x) for x in vec(u0)]
+    ts = collect(range(T(tspan[1]), T(tspan[2]); length=n_points))
+    traj = Matrix{T}(undef, length(u), n_points)
     for i in 1:n_points
         traj[:, i] = u
         if i < n_points
             t, h = ts[i], ts[i + 1] - ts[i]
-            k1 = f(u, p, t)
-            k2 = f(u .+ (h / 2) .* k1, p, t + h / 2)
-            k3 = f(u .+ (h / 2) .* k2, p, t + h / 2)
-            k4 = f(u .+ h .* k3, p, t + h)
-            u = u .+ (h / 6) .* (k1 .+ 2k2 .+ 2k3 .+ k4)
+            u = stepper(f, u, p, t, h)
         end
     end
     return traj, ts

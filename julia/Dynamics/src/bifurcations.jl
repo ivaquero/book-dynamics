@@ -12,7 +12,7 @@ function hopf(u, p, t)
     x, y = u
     return [y .+ p.mu .* x .- x .* y .^ 2, p.mu .* y .- x .- y .^ 3]
 end
-hopf(u, t) = hopf(u, (mu=1.0,), t)
+hopf(u, t) = hopf(u, DEFAULT_PARAMS.hopf, t)
 
 """SNIC 规范形，`p = (mu=,)`；状态顺序 `(x, y)`。"""
 function snic(u, p, t)
@@ -21,7 +21,7 @@ function snic(u, p, t)
     return [x .* (1 .- r2) .- y .* (1 .+ p.mu .+ x),
             y .* (1 .- r2) .+ x .* (1 .+ p.mu .+ x)]
 end
-snic(u, t) = snic(u, (mu=1.0,), t)
+snic(u, t) = snic(u, DEFAULT_PARAMS.snic, t)
 
 """舆论动力学：`(1-X)e^{aX} - (1+X)e^{-aX}`。"""
 opinion(X, a) = (1 .- X) .* exp.(a .* X) .- (1 .+ X) .* exp.(-a .* X)

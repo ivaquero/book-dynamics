@@ -15,6 +15,8 @@ module Dynamics
 using LinearAlgebra
 using CairoMakie
 
+export DEFAULT_PARAMS
+
 include("systems.jl")
 include("integrators.jl")
 include("plotting.jl")
@@ -24,7 +26,7 @@ include("bifurcations.jl")
 include("fractals.jl")
 include("symbolic.jl")
 
-export clarinet, collins, euler_fixed, solve_traj
+export clarinet, collins, euler_fixed, solve_traj, rk4_step, euler_step
 export lotka_volterra, Holling_Tanner, logistic_eq, SIR, SEIR
 export duffing_simple, hamiltonian_fun, duffing, hamiltonian_4d
 export poincare_derivatives, poincare_dx_dt, homoclinic, lienard
