@@ -1,4 +1,4 @@
-# 自动生成，勿手改：python tests/export_baselines.py
+# 数值基线（Julia 字面量），随 Git 版本库固化，缺失时用 git checkout 恢复
 const CH14 = (
     ogy_x_last = [0.7368421052631577],
     ogy_dr_sum = [0.043408730269492504],

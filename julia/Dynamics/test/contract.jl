@@ -1,5 +1,5 @@
-# 契约测试助手：将 Julia 计算结果与 python 基线（test/baselines/*.jl）比对。
-# 基线文件由 `python tests/export_baselines.py` 生成，为 Julia 字面量 NamedTuple。
+# 契约测试助手：将 Julia 计算结果与固化基线（test/baselines/*.jl）比对。
+# 基线为 Julia 字面量 NamedTuple，随版本库固化；缺失时用 git checkout 恢复。
 
 contract_eq(a::Real, b::Real; rtol=1e-8, atol=1e-12) = isapprox(a, b; rtol, atol)
 contract_eq(a::Complex, b::Complex; rtol=1e-8, atol=1e-12) = isapprox(a, b; rtol, atol)
@@ -31,7 +31,7 @@ contract_eq(a::AbstractDict, b::AbstractDict; kw...) =
 """
 macro require_baseline(name, body)
     path = joinpath(@__DIR__, "baselines", string(name) * ".jl")
-    isfile(path) || error("缺少基线 $path —— 先运行：python tests/export_baselines.py")
+    isfile(path) || error("缺少基线 $path —— 基线由 Git 版本管理，请用 `git checkout -- $path` 恢复")
     include(path)
     return esc(body)
 end

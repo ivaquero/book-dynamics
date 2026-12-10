@@ -1,4 +1,4 @@
-# 自动生成，勿手改：python tests/export_baselines.py
+# 数值基线（Julia 字面量），随 Git 版本库固化，缺失时用 git checkout 恢复
 const CH07 = (
     lienard_rhs = [0.0, -1.0],
     lienard_rhs_mu2 = [0.35, -0.25],

@@ -1,4 +1,4 @@
-# 自动生成，勿手改：python tests/export_baselines.py
+# 数值基线（Julia 字面量），随 Git 版本库固化，缺失时用 git checkout 恢复
 const CH_SYMPY = (
     groebner_g1 = [5970075.0, 160356.0, 14472880.0, -162599547.0, 163845838.0, 5970075.0],
     groebner_g2 = [1.0, 90.0, -1037.0, 1278.0, -195.0],

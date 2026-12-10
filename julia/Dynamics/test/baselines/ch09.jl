@@ -1,4 +1,4 @@
-# 自动生成，勿手改：python tests/export_baselines.py
+# 数值基线（Julia 字面量），随 Git 版本库固化，缺失时用 git checkout 恢复
 const CH09 = (
     leslie_x50 = [15696.0, 4604.0, 2249.0],
     leslie_eigvals = [-0.8506893789364225, -0.17235564131935946, 1.0230450202557821],
