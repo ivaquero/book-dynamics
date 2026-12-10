@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "分岔理论", info: info)
+#show: chapter-style.with(title: "分岔理论", info: info, styles: book-styles)
 
 前四章在固定参数下讨论相图；本章把参数当作变量，问两件小事：相图在哪些参数值上发生不可逆的改变，以及这样的改变一共有几种。分岔值的定义就藏在稳定性判据的等号里——临界点处 Jacobian 特征值实部为零的那些参数值。Peixoto 定理先从正面保证这样问是有意义的：在二维区域上，"结构稳定"（相图在小扰动下保持不变）是通有情形，出问题的只是有限个参数值与有限种局部事件。
 

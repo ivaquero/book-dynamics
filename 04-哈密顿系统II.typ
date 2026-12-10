@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "哈密顿系统 II", info: info)
+#show: chapter-style.with(title: "哈密顿系统 II", info: info, styles: book-styles)
 
 上一章用守恒量把相图切成一族等能线；本章追问：这些线在扰动下会怎样。方法是把连续流换成离散映射——取一条横截线，记录轨线每次穿过它的点，Poincaré 映射就把二维流降到一维迭代：闭轨变成不动点，环面上的准周期运动变成圆周旋转。乘数在这里格外重要，哈密顿情形下两者互为倒数，只能落在单位圆上或关于单位圆对称，于是稳定性只有椭圆型与双曲型两种，不存在渐近稳定。
 

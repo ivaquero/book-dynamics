@@ -1,9 +1,7 @@
 #import "lib/lib.typ": *
 
-#let styles = toml("lib/qooklet-styles.toml")
-
-#cover(info, styles: styles)
-#contents(depth: 2, info: info, styles: styles)
+#cover(info, styles: book-styles)
+#contents(depth: 2, info: info, styles: book-styles)
 
 #include "00-前言.typ"
 

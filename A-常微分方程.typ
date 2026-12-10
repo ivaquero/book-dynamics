@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: appendix-style.with(title: "常微分方程", info: info)
+#show: appendix-style.with(title: "常微分方程", info: info, styles: book-styles)
 
 = 一般形式
 <一般形式>

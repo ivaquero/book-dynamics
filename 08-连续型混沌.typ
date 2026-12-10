@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "连续型混沌", info: info)
+#show: chapter-style.with(title: "连续型混沌", info: info, styles: book-styles)
 
 前面各章的判据都是"数得清"的：临界点有限个，闭轨可逐条判定。本章的对象第一次超出这种描述——三维耗散系统里，一条有界轨线既不收敛到临界点，也不趋近任何闭轨。Poincaré–Bendixson 定理在这里失效，因为它对极限集的结构约束依赖平面的二维拓扑：平面有界轨线的极限集只由临界点与连接它们的分界线组成，不含临界点就只能是闭轨；三维中轨线可以互相绕结，同样的论证不再成立。混沌只有在三维及以上的连续系统里才可能出现。
 

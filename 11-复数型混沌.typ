@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "复数型混沌", info: info)
+#show: chapter-style.with(title: "复数型混沌", info: info, styles: book-styles)
 
 上一章的一维映射在这里升到复平面，规则只改一个字：$F(z) = z^2 + c$，$z$与$c$都取复数。变化却很大——迭代不再落在一条区间上，也不可能单调折叠回去，而是把平面分成"逃逸"与"不逃逸"两个集合，两者的边界处处不可求导。
 

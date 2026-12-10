@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "二元振荡器", info: info)
+#show: chapter-style.with(title: "二元振荡器", info: info, styles: book-styles)
 
 第 2 章的 Holling–Tanner 方程最先示范了二维系统如何产生极限环，第 3 章的 van der Pol 方程是这类振荡的标准模型，第 5 章再把"极限环从哪里来"上升为一般判据；本章挑两个具体的二维系统，把判据一路算到数字。选二维不是简化：二维相平面里，临界点的类型由迹与行列式完全决定，闭轨的存在可以用零倾线和 Poincaré–Bendixson 定理逐区排查，"振荡从哪里来"这件事第一次变得可以看得见、算得出。
 
@@ -34,7 +34,7 @@ $ u = γ v $
 
 #figure(
   image("images/fhn-nullclines.svg", width: 62%),
-  caption: [FHN 的两条零倾线（示意参数 $θ = 0.1$、直线斜率 $γ = 2$）：三次曲线为 $\dot V = 0$，直线为 $\dot W = 0$，三个交点即三个临界点],
+  caption: [FHN 的两条零倾线（示意参数 $θ = 0.1$、直线斜率 $γ = 2$）：三次曲线为 $dot(V) = 0$，直线为 $dot(W) = 0$，三个交点即三个临界点],
 )
 
 #figure(

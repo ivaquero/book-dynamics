@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "局部分岔", info: info)
+#show: chapter-style.with(title: "局部分岔", info: info, styles: book-styles)
 
 上一章的 Hopf 分岔只回答环在临界参数处出现还是消失。本章处理更细的问题：临界点在分岔值上究竟是中心还是焦点？把振幅方程逐级展开，若前$k-1$个焦值都为零、第$k$个才不为零，临界点就是$k$阶细焦点，分岔后最多能生出$k$个极限环，且这个上界可以通过适当扰动达到。弱焦点的阶数给出环数的上界与可达下界，这正是 Hilbert 第十六问题（下一章）在局部的入口。
 

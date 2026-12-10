@@ -8,6 +8,8 @@
 #let info = toml("info.toml").global
 #let slide = toml("info.toml").slide
 
+#let book-styles = toml("qooklet-styles.toml")
+
 #let bib-entries = {
   let d = (:)
   for chunk in str(read("dynam.bib", encoding: none)).split(regex("(?m)^@")) {

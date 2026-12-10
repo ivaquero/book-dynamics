@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "哈密顿系统 I", info: info)
+#show: chapter-style.with(title: "哈密顿系统 I", info: info, styles: book-styles)
 
 前两章的平面系统大多在丢失体积：散度为负，轨线被压进临界点或极限环。本章换成另一类系统——相空间体积守恒的哈密顿（Hamiltonian）系统。这类系统不会出现吸引性极限环，能量是它的守恒量，相图由等能线直接画出，因此"解不出来"的困难反而比耗散（dissipation）情形温和：只要找到守恒量，轨线形状就已定了一半。
 

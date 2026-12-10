@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "种群与极限环", info: info)
+#show: chapter-style.with(title: "种群与极限环", info: info, styles: book-styles)
 
 上一章的分类只关心临界点本身。本章把问题放大——是否存在一条既不收敛也不发散的闭轨？种群模型是最好的靶子：单变量的 Malthus 与逻辑方程只能单调趋向平衡；双变量的 Lotka–Volterra 第一次出现周期，但那些闭轨是"中心"的等值线，换一点初值就换一条轨线，算不上真正的自持振荡。要到 Holling–Tanner 方程，闭轨才成为吸引子，即极限环。
 

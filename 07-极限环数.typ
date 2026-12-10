@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "极限环数", info: info)
+#show: chapter-style.with(title: "极限环数", info: info, styles: book-styles)
 
 本章讨论平面多项式向量场中极限环的个数与相对配置，指向 Hilbert 第 16 问题的第二部分，是全书理论纵深最深的一章。第 6 章末曾许诺把细焦点给出的环数下界与全局上界放在一起对照，本章兑现它：上界问题——次数为$n$的多项式系统至多能有几个极限环。
 

@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "平面系统", info: info)
+#show: chapter-style.with(title: "平面系统", info: info, styles: book-styles)
 
 本章的任务是把$dot(bold(x)) = bold(A) bold(x)$这一行字变成一张图。系数矩阵只有四个数，解的形态却分出五类，而分界的依据不是"解长什么样"，而是两个标量——迹与行列式。本章先把特征值与相图形状逐一对应，再引入规范形：同一类临界点总能用线性变换化成同一个最简写法，于是分类问题退化为查表。后续各章都在复用这套语言。
 

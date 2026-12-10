@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "线性离散", info: info)
+#show: chapter-style.with(title: "线性离散", info: info, styles: book-styles)
 
 从本章起时间变成整数。差别比看上去更大：连续系统的轨线由微分方程唯一确定，差分方程只是把状态逐次推进一步，稳定性判据也随之从"特征值实部为负"换成"特征根模长小于一"——左半平面被单位圆取代，第 1 章的迹–行列式分区在这里换一组边界曲线重画一遍；第 2 章用欧拉格式解$dot(x) = r x$时步长造出的$a = ɛ r + 1$，正是这条判据的第一个实例。
 

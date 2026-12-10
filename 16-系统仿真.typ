@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "系统仿真", info: info)
+#show: chapter-style.with(title: "系统仿真", info: info, styles: book-styles)
 
 本章讨论从连续模型走到可计算结果的完整链路：先给出描述物理空间的两种视角，再依次交代符号积分与多重积分、插值与截断误差、数值微分、数值积分，以及有限差分与常微分方程的数值解法。
 

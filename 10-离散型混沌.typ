@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "离散型混沌", info: info)
+#show: chapter-style.with(title: "离散型混沌", info: info, styles: book-styles)
 
 一维映射就足以产生混沌，这是本章与第 8 章的根本差别：连续系统至少需要三维，离散系统只需一个变量加一个非线性项。帐篷映射最好算——分段线性、斜率模长恒定，周期点与不变密度都能显式写出；Logistic 映射最好看——光滑单峰，参数$μ$从一至四依次给出稳定定态、倍周期级联、周期窗口与混沌，而它只是第 2 章逻辑方程的离散版本。
 

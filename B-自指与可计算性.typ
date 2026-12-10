@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: appendix-style.with(title: "自指与可计算性", info: info)
+#show: appendix-style.with(title: "自指与可计算性", info: info, styles: book-styles)
 
 = 自我复制
 <自我复制>

@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "延迟效应", info: info)
+#show: chapter-style.with(title: "延迟效应", info: info, styles: book-styles)
 
 前十一章的方程都假设"此刻的速率只由此刻的状态决定"。生物系统很少满足这一点：蛋白积累到阈值才启动转录，种群数量按上一季的资源决定本季出生，激素分泌与效应之间隔着运输时间。延迟让"当前"变宽，本章讨论变宽之后发生什么。
 

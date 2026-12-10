@@ -1,5 +1,5 @@
 #import "lib/lib.typ": *
-#show: chapter-style.with(title: "非线性系统", info: info)
+#show: chapter-style.with(title: "非线性系统", info: info, styles: book-styles)
 
 第 1 章讨论线性系统时，轨线能写出显式解，稳定性完全由特征值决定。真实的模型大多不是线性的，但多数情况下，临界点附近的局部行为与某个线性系统一致。本章要回答三件事：这个"一致"在什么条件下成立（Hartman–Grobman 定理），条件不成立时线性化会把人引向何处（临界情形与结构敏感性），以及线性化彻底失效时如何把问题降到低维流形上处理（中心流形）。
 
