@@ -1,26 +1,9 @@
 # 舆论模型：a=1.3 时的三个平衡点
-# 运行（仓库根目录）：julia --project julia/ch04_bif_opinion.jl
+# 运行（仓库根目录）：julia --project julia/ch05_bif_opinion.jl
 # 输出：images/bif-opinion.svg
 
 using CairoMakie
 using Dynamics
-
-function bisect(f, lo, hi, args...; tol=1e-12, maxiter=100)
-    flo = f(lo, args...)
-    for _ in 1:maxiter
-        mid = (lo + hi) / 2
-        fm = f(mid, args...)
-        if abs(fm) < tol || (hi - lo) / 2 < tol
-            return mid
-        end
-        if sign(fm) == sign(flo)
-            lo, flo = mid, fm
-        else
-            hi = mid
-        end
-    end
-    return (lo + hi) / 2
-end
 
 function create_opinion_plot()
     a = 1.3

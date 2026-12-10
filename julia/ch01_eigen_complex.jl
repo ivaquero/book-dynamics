@@ -6,38 +6,13 @@
 using CairoMakie
 using Dynamics
 
-const FIELD_COLOR = "#4c72b0"
 const TRAJ_COLORS = ("#d62728", "#f28e2b", "#e6b800")
-
-function base_panel!(ax, coefs)
-    ax.xgridvisible = false
-    ax.ygridvisible = false
-    X, Y = gen_mesh((-3.5, 3.5, -3.5, 3.5), 15)
-    p = (a=coefs[1], b=coefs[2], c=coefs[3], d=coefs[4])
-    u, v = derivatives((X, Y), p)
-    vector_field!(ax, X, Y, u, v; color=FIELD_COLOR, shaftwidth=0.4, tipwidth=0.8, tiplength=2.0)
-    hlines!(ax, [0.0]; color=:black, linewidth=0.6)
-    vlines!(ax, [0.0]; color=:black, linewidth=0.6)
-    text!(ax, 3.45, 0.05; text="x", align=(:right, :bottom), fontsize=11)
-    text!(ax, 0.1, 3.45; text="y", align=(:left, :top), fontsize=11)
-    ax.xticks = -3:3
-    ax.yticks = -3:3
-    xlims!(ax, -3.5, 3.5)
-    ylims!(ax, -3.5, 3.5)
-    return ax
-end
 
 function traj!(ax, coefs, u0, tspan; color)
     p = (a=coefs[1], b=coefs[2], c=coefs[3], d=coefs[4])
     sol, _ = solve_traj(derivatives, collect(u0), p, tspan, 6000)
     lines!(ax, sol[1, :], sol[2, :]; color, linewidth=0.8)
     return ax
-end
-
-function panel_label!(fig, i, s)
-    Label(fig[1, i]; text=s, fontsize=17, font=:bold, tellwidth=false,
-            halign=:left, valign=:bottom)
-    return fig
 end
 
 function circle!(ax, k; color)

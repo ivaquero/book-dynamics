@@ -162,11 +162,12 @@ function bz_reaction(u, p, t)
             (.-p.q .* y .- x .* y .+ p.f .* z) ./ p.delta,
             x .- z]
 end
+bz_reaction(u, t) = bz_reaction(u, (q=3.1746e-5, f=1.0, eps=0.0099, delta=2.4802e-5), t)
 
 """Logistic 映射 `T(x) = r·x·(1−x)`（离散映射，非 ODE 右端）。"""
 logistic_map(x, r) = r .* x .* (1 .- x)
 
-"""Hénon 映射 `p = (a=1.2, b=0.4)`，返回下一状态 `(xn, yn)`。"""
+"""Hénon 映射 `p = (a=1.2, b=0.4)`，返回下一状态 `(xn, yn)` 元组（离散映射，非 ODE 右端）。"""
 henon(u, p::NamedTuple) = (1 .- p.a .* (u[1] * u[1]) .+ u[2], p.b .* u[1])
 henon(u, a::Real, b::Real) = henon(u, (a=a, b=b))
 henon(u) = henon(u, (a=1.2, b=0.4))
@@ -180,11 +181,12 @@ end
 mckey_glass(X, Xτ, n::Real) = mckey_glass(X, Xτ, (n=n, L=6.0, Vmax=16.0))
 
 """FitzHugh–Nagumo 神经元，`p = (I_ext=, a=, gamma=, epsilon=)`，状态 `(V, w)`。"""
-function FHN(u, p, t=0.0)
+function FHN(u, p::NamedTuple, t::Real=0.0)
     V, w = u
     du = (.-w .+ V .* (1 .- V) .* (V .- p.a) .+ p.I_ext) ./ p.epsilon
     return [du, V .- p.gamma .* w]
 end
+FHN(u, t::Real) = FHN(u, (I_ext=0.0, a=0.1, gamma=1.0, epsilon=0.01), t)
 
 """按 `[start, stop]` 施加外部电流的单神经元 FHN；返回 `f(u, p, t)` 供积分器使用。"""
 function pulsed_FHN(start, stop, I; a=0.1, gamma=1.0, epsilon=0.01)
@@ -205,6 +207,9 @@ function FHN_coupled(u, I_ext; R=45.0, a=0.1, gamma=0.5, epsilon=0.008)
             (-w2 + V2 * (1 - V2) * (V2 - a) + i12) / epsilon,
             V2 - gamma * w2]
 end
+FHN_coupled(u, p::NamedTuple, t=0.0) =
+    FHN_coupled(u, p.I_ext; R=get(p, :R, 45.0), a=get(p, :a, 0.1),
+                gamma=get(p, :gamma, 0.5), epsilon=get(p, :epsilon, 0.008))
 
 """按 `[start, stop]` 施加外部电流的双神经元 FHN；返回 `f(u, p, t)` 供积分器使用。"""
 function pulsed_FHN_coupled(start, stop, I; R=45.0, a=0.1, gamma=0.5, epsilon=0.008)
@@ -215,8 +220,10 @@ function pulsed_FHN_coupled(start, stop, I; R=45.0, a=0.1, gamma=0.5, epsilon=0.
 end
 
 """FHN 极限环模型，`p = (theta=, omega=, gamma=, epsilon=)`。"""
-function fhn_lim_derivatives(u, p, t=0.0)
+function fhn_lim_derivatives(u, p::NamedTuple, t::Real=0.0)
     x, y = u
     return [.-x .* (x .- p.theta) .* (x .- 1) .- y .+ p.omega,
             p.epsilon .* (x .- p.gamma .* y)]
 end
+fhn_lim_derivatives(u, t::Real) =
+    fhn_lim_derivatives(u, (theta=0.14, omega=0.112, gamma=2.54, epsilon=0.01), t)

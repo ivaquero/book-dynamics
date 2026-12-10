@@ -1,5 +1,5 @@
 # Allee 效应模型的稳定性分支与流箭头（跨临界分岔）
-# 运行（仓库根目录）：julia --project julia/ch04_bif_trans_allee.jl
+# 运行（仓库根目录）：julia --project julia/ch05_bif_trans_allee.jl
 # 输出：images/bif-transcritical-allee.svg
 
 using CairoMakie

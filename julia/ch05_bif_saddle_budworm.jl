@@ -1,5 +1,5 @@
 # Budworm 模型的根个数分布（红/橙双色）
-# 运行（仓库根目录）：julia --project julia/ch04_bif_saddle_budworm.jl
+# 运行（仓库根目录）：julia --project julia/ch05_bif_saddle_budworm.jl
 # 输出：images/bif-budworm.svg
 
 using CairoMakie

@@ -1,5 +1,5 @@
 # Budworm 模型稳定/不稳定平衡点的三维分布
-# 运行（仓库根目录）：julia --project julia/ch04_bif_saddle_budworm_3d.jl
+# 运行（仓库根目录）：julia --project julia/ch05_bif_saddle_budworm_3d.jl
 # 输出：images/bif-budworm-3d.svg
 
 using CairoMakie

@@ -1,6 +1,6 @@
 # 鞍结分岔：抛物线族 y = μ − x² 随 μ 平移
 # 原脚本为动画，此处取 5 个代表性 μ 的静态快照
-# 运行（仓库根目录）：julia --project julia/ch04_bif_saddle.jl
+# 运行（仓库根目录）：julia --project julia/ch05_bif_saddle.jl
 # 输出：images/bif-saddle.svg
 
 using CairoMakie

@@ -1,6 +1,8 @@
 # 第 16 章 Monte Carlo 积分算例
 # 估计 ∫₀¹ x² dx，对比梯形法，并扫描 N 验证误差按 O(1/√N) 收敛。
 # 随机数由 Julia 的 MersenneTwister(2024) 生成
+# 运行（仓库根目录）：julia --project julia/ch16_monte_carlo.jl
+# 输出：images/mc-convergence.svg
 
 using Printf
 using Random

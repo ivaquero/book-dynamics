@@ -1,5 +1,5 @@
 # Lac 操纵子模型的平衡曲线与流箭头（鞍结分岔）
-# 运行（仓库根目录）：julia --project julia/ch04_bif_saddle_lac.jl
+# 运行（仓库根目录）：julia --project julia/ch05_bif_saddle_lac.jl
 # 输出：images/bif-lac.svg
 
 using CairoMakie

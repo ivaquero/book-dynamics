@@ -136,3 +136,21 @@ function _lambertw_async(z::Complex)
     L2 = log(L1)
     return L1 - L2 + L2 / L1
 end
+
+"""区间二分法求根：`f(x, args...) = 0`，供分岔图定位平衡点。"""
+function bisect(f, lo, hi, args...; tol=1e-12, maxiter=100)
+    flo = f(lo, args...)
+    for _ in 1:maxiter
+        mid = (lo + hi) / 2
+        fm = f(mid, args...)
+        if abs(fm) < tol || (hi - lo) / 2 < tol
+            return mid
+        end
+        if sign(fm) == sign(flo)
+            lo, flo = mid, fm
+        else
+            hi = mid
+        end
+    end
+    return (lo + hi) / 2
+end

@@ -1,6 +1,5 @@
 # 符号计算工具
-# Symbolics.jl 负责表达式与符号代入；DynamicPolynomials.jl + Groebner.jl 负责理想运算。
-using Symbolics: Num, @variables, expand, substitute
+# 精确有理递推使用原生 Rational；理想运算使用 DynamicPolynomials.jl + Groebner.jl。
 using DynamicPolynomials
 using Groebner
 

@@ -1,28 +1,11 @@
 # 舆论模型的平衡点分支（音叉分岔）
-# 运行（仓库根目录）：julia --project julia/ch04_bif_pitchwork_opinion.jl
+# 运行（仓库根目录）：julia --project julia/ch05_bif_pitchfork_opinion.jl
 # 输出：images/bif-pitchfork-opinion.svg
 
 using CairoMakie
 using Dynamics
 
-function bisect(f, lo, hi, args...; tol=1e-12, maxiter=100)
-    flo = f(lo, args...)
-    for _ in 1:maxiter
-        mid = (lo + hi) / 2
-        fm = f(mid, args...)
-        if abs(fm) < tol || (hi - lo) / 2 < tol
-            return mid
-        end
-        if sign(fm) == sign(flo)
-            lo, flo = mid, fm
-        else
-            hi = mid
-        end
-    end
-    return (lo + hi) / 2
-end
-
-function pitchwork(a_vals, x_vals)
+function pitchfork(a_vals, x_vals)
     stable_x, stable_y, unstable_x, unstable_y = Float64[], Float64[], Float64[], Float64[]
     for a in a_vals
         values = opinion.(x_vals, a)
@@ -44,7 +27,7 @@ end
 function create_pitchfork_plot()
     a_vals = collect(range(-1.0, 2.0; length=301))
     x_vals = collect(range(-1.0, 1.0; length=201))
-    sx, sy, ux, uy = pitchwork(a_vals, x_vals)
+    sx, sy, ux, uy = pitchfork(a_vals, x_vals)
 
     fig = Figure(size=(540, 420))
     ax = Axis(fig[1, 1]; xlabel="a", ylabel="X")

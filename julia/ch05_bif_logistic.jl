@@ -1,5 +1,5 @@
 # 带捕获 Logistic 模型的实根个数分布（鞍结分岔）
-# 运行（仓库根目录）：julia --project julia/ch04_bif_logistic.jl
+# 运行（仓库根目录）：julia --project julia/ch05_bif_logistic.jl
 # 输出：images/bif-logistic.svg
 
 using CairoMakie

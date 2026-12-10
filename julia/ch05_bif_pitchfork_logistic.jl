@@ -1,28 +1,11 @@
 # 带捕获 Logistic 模型的平衡点随参数 a 的分支（跨临界分岔）
-# 运行（仓库根目录）：julia --project julia/ch04_bif_pitchwork_logistic.jl
+# 运行（仓库根目录）：julia --project julia/ch05_bif_pitchfork_logistic.jl
 # 输出：images/bif-pitchfork-logistic.svg
 
 using CairoMakie
 using Dynamics
 
 """二分法求根，替代 python scipy.optimize.brentq。"""
-function bisect(f, lo, hi, args...; tol=1e-12, maxiter=100)
-    flo = f(lo, args...)
-    for _ in 1:maxiter
-        mid = (lo + hi) / 2
-        fm = f(mid, args...)
-        if abs(fm) < tol || (hi - lo) / 2 < tol
-            return mid
-        end
-        if sign(fm) == sign(flo)
-            lo, flo = mid, fm
-        else
-            hi = mid
-        end
-    end
-    return (lo + hi) / 2
-end
-
 function bifurcation()
     a_vals = collect(range(1.0, 0.1; length=10))
     h_vals = collect(range(1.0, 0.01; length=100))
