@@ -214,7 +214,7 @@ $ X^'(t) = L - frac(V_("max") X^n (t - τ), 1 + X^n (t - τ)) X (t) + K (X (t - 
 = 配套代码
 <混沌控制代码>
 
-本章两幅图的生成脚本：
+本章各图的生成脚本：
 
 #companion(
   "julia/ch14_ogy_logistic.jl",
