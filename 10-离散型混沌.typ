@@ -277,8 +277,8 @@ $ G(x) = e^(-α x^2) + β $
 $ x_(n+1) = G(x_n) $
 
 #figure(
-  image("images/gaussian-map.png", width: 60%),
-  caption: "Gauss 映射",
+  image("images/gaussian-map.svg", width: 72%),
+  caption: "Gauss 映射 $G(x) = e^(-10 x^2) + β$ 对$β$的分岔图（每个$β$迭代 700 次、记录末 300 值）：倍周期级联、周期气泡与混沌带并存——左端起不动点，$β ≈ -0.83$ 首次倍增，随后进入又退出混沌带，$β > 0.44$ 附近出现干净的双值周期 2 窗口",
 )
 由于该迭代有两个参数，预期动态比逻辑映射更复杂。在逻辑映射中出现的所有特征在 Gauss 映射中也都存在。但后者的某些特征在逻辑映射中完全没有表现出来。这些额外的现象中的一些可被描述为周期气泡（period bubblings）、周期去倍增（period undoublings）和双稳态。这些特征可出现在分岔图中。
 
@@ -384,5 +384,6 @@ $ bold(J) = mat(delim: "[", - 2 α x, 1; β, 0) $
   "julia/ch10_ind_lyapunov.jl",
   "julia/ch10_map_henon.jl",
   "julia/ch10_map_henon_lyapunov.jl",
+  "julia/ch10_gauss_map.jl",
   "julia/sympy/map_tent.jl",
 )

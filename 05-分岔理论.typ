@@ -227,8 +227,8 @@ $
 Hopf 分岔：生出的环是不稳定环，位于$μ < 0$一侧——稳定的原点外围裹着一条排斥环，这正是上一节"$dot(r) = r(μ + r^2)$"规范形的全局版本。
 
 #figure(
-  image("images/bistability1.png", width: 50%),
-  caption: "双稳态（一）",
+  image("images/bistability1.svg", width: 52%),
+  caption: "双稳态（一）：$dot(r) = r(μ + r^2 - r^4)$ 的分岔图。实线为稳定支、虚线为不稳定支；μ 增大过 0 时原点失稳、状态上跳到稳定 LALC，μ 减小到 μ_S = -1/4 时外环与内环湮灭、状态跳回原点——上下两箭头围成磁滞回线",
 )
 
 == 多稳态与双稳态
@@ -252,8 +252,8 @@ $
 $
 
 #figure(
-  image("images/bistability2.png", width: 50%),
-  caption: "双稳态（二）",
+  image("images/bistability2.svg", width: 52%),
+  caption: "双稳态（二）：$dot(r) = r(μ - r^2 + r^4 - 0.28 r^6)$ 的分岔图。μ = 0 处超临界 Hopf，环的鞍结分岔在 μ_A ≈ 0.185 与 μ_B ≈ 0.305；两折点之间三根并存，中支不稳定，扫掠时状态在下支与上支间跳变",
 )
 
 通过先增大再减小参数$μ$，可得到一个双稳态区域，在这种情况下，在$μ = 0$处出现超临界 Hopf 分岔，在$μ_A$和$μ_B$处分别出现极限环的鞍结分岔。在机械系统中已经观察到不同稳定状态之间的跳跃。需要选择能避免这种
@@ -321,4 +321,6 @@ $ bold(J) = mat(1 - 3 r^2, 0; cos θ, - r sin θ) $
   "julia/ch05_bif_pitchfork_logistic.jl",
   "julia/ch05_bif_pitchfork_opinion.jl",
   "julia/ch05_bif_hopf.jl",
+  "julia/ch05_bistability1.jl",
+  "julia/ch05_bistability2.jl",
 )
