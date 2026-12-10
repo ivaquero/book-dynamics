@@ -1,7 +1,7 @@
 """
 Dynamics —— 《动力系统入门》配套 Julia 包。
 
-与 `python/dynamics/` 逐模块对应；章节脚本（`julia/chNN_*.jl`）只依赖本包。
+章节脚本（`julia/chNN_*.jl`）仅依赖本包；数值结果以固化的 Julia 字面量基线比对。
 签名约定（全书统一）：
 
 - 右端函数一律 out-of-place：`f(u, p, t)`，`p::NamedTuple` 携参数；
@@ -15,6 +15,8 @@ module Dynamics
 using LinearAlgebra
 using CairoMakie
 
+# 导出表按实现模块分节，与下方 include 顺序一一对应；新增符号请归入所属分节。
+# 章节脚本统一 `using Dynamics`，因此这里维持单一扁平导出面（不拆子命名空间）。
 export DEFAULT_PARAMS
 
 include("systems.jl")
@@ -26,19 +28,35 @@ include("bifurcations.jl")
 include("fractals.jl")
 include("symbolic.jl")
 
-export clarinet, collins, euler_fixed, solve_traj, rk4_step, euler_step
-export lotka_volterra, Holling_Tanner, logistic_eq, SIR, SEIR
+# ── systems：连续系统右端函数与默认参数 ──────────────────────────
+export clarinet, collins, lotka_volterra, Holling_Tanner, logistic_eq, SIR, SEIR
 export duffing_simple, hamiltonian_fun, duffing, hamiltonian_4d
 export poincare_derivatives, poincare_dx_dt, homoclinic, lienard
-export derivatives, gen_mesh, vector_field!, pillar, pillars!, arrows_param!, arrows_with_r!
-export base_panel!, panel_label!
-export logistic, budworm, hopf, snic, opinion, lac, allee, stability
-export bisect, number_track, track_in_3D, cubic_real_roots
-export lorenz, rossler, HPG, HPG2, food_chain, bz_reaction, logistic_map, henon
+export lorenz, rossler, HPG, HPG2, food_chain, bz_reaction
 export mckey_glass, FHN, FHN_coupled, pulsed_FHN, pulsed_FHN_coupled, fhn_lim_derivatives
-export fhn_nullclines, euler_delay, lambertw0
-export cobweb_points, iterate_map_2d, prepare_cobweb_data, compute_henon_lyapunov_exponents
+
+# ── integrators：教学积分器与单步函数 ────────────────────────────
+export euler_fixed, euler_delay, solve_traj, rk4_step, euler_step
+
+# ── plotting：网格、向量场与绘图原语 ─────────────────────────────
+export derivatives, gen_mesh, vector_field!, pillar, pillars!, arrows_param!, arrows_with_r!
+export base_panel!, panel_label!, fhn_nullclines
+
+# ── style：成书样式与图片路径 ────────────────────────────────────
+export book_theme!, figure_path
+
+# ── maps：离散映射、蛛网与 Lyapunov ──────────────────────────────
+export logistic_map, henon, cobweb_points, iterate_map_2d
+export prepare_cobweb_data, compute_henon_lyapunov_exponents
+
+# ── bifurcations：分岔图工具、根求解与 Lambert W ─────────────────
+export logistic, budworm, hopf, snic, opinion, lac, allee, stability
+export bisect, number_track, track_in_3D, cubic_real_roots, lambertw0
+
+# ── fractals：复平面迭代集 ───────────────────────────────────────
 export complex_set, julia_set
+
+# ── symbolic：符号/多项式工具与 Python 打印格式 ──────────────────
 export first_order_difference, second_order_linear_closed_form, tent_map_rational
 export holling_tanner_fixed_points, holling_tanner_jacobian
 export power_series_coefficients, analytic_solution_coefficients
@@ -46,6 +64,5 @@ export groebner_lex, polynomial_divrem, s_polynomial, integerize, poly_coeff, co
 export sympy_poly_string, sympy_reduced_string
 export poly_eval, poly_shift, poly_integrate, piecewise_time_coefficients
 export piecewise_time_functions, julia_unstable_measure
-export book_theme!, figure_path
 
 end

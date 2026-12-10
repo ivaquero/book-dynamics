@@ -6,6 +6,11 @@ using LinearAlgebra
 
 include("contract.jl")
 
+# 契约基线覆盖边界：baselines/*.jl 固化的是「包 API 的确定性数值」。
+# ch05 的分岔阈值依赖 BifurcationKit 迭代延拓、ch16 是脚本内随机数积分，
+# 二者无确定性的包 API 数值可固化；ch15 无对应章节脚本。它们的包 API
+# （分岔右端、根计数、离散映射、延迟方程）已在 ch04/ch12 基线中覆盖。
+
 @testset "systems" begin
     # clarinet 在原点处的散度线索：X 分量导数即 V
     @test clarinet([2.0, 1.0], (a=1,), 0.0) == [1.0, -2.0 - (1 * 1.0^3 - 1.0)]
@@ -41,6 +46,17 @@ end
     @test eltype(trb) == BigFloat && eltype(tsb) == BigFloat
     tre, = solve_traj(f_decay, [1.0], (a=0.5,), (0.0, 1.0), 100; stepper=euler_step)
     @test abs(tre[1, end] - exp(-0.5)) > 1e-4  # Euler 一阶精度，误差显著大于 RK4
+
+    # euler_fixed / euler_delay 的 T 参数化：默认 Float64 不变，BigFloat 生效
+    trb, tsb = euler_fixed((u, p, t) -> -u, [1.0], (), 0.1, 5; T=BigFloat)
+    @test eltype(trb) == BigFloat && eltype(tsb) == BigFloat
+    @test Float64(trb[1, end]) ≈ 0.9^4
+    delay_f(x, xτ, p, t) = -p.a * x + p.b * xτ
+    dp = (a=0.5, b=0.2)
+    xd = euler_delay(delay_f, 1.0, dp, 0.01, 100, 0.1)
+    xdb = euler_delay(delay_f, 1.0, dp, 0.01, 100, 0.1; T=BigFloat)
+    @test eltype(xd) == Float64 && eltype(xdb) == BigFloat
+    @test Float64.(xdb) ≈ xd atol=1e-12
 end
 
 @require_baseline ch01 begin
@@ -489,4 +505,13 @@ end
         @test isabspath(figure_path("__probe__"))
         @test book_theme!() === nothing
     end
+end
+
+# 覆盖率不变量：每个导出的函数符号都必须在测试源码中被直接调用一次。
+# 常量（DEFAULT_PARAMS）与模块自引用（Dynamics）非函数，不在此约束内。
+@testset "exported functions are directly exercised" begin
+    test_src = read(@__FILE__, String)
+    exported_funcs = [n for n in names(Dynamics) if getfield(Dynamics, n) isa Function]
+    uncalled = [string(n) for n in exported_funcs if !occursin(string(n) * "(", test_src)]
+    @test isempty(uncalled)
 end

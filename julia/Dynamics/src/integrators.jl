@@ -2,49 +2,50 @@
 # 与书正文算法逐行对应，刻意不代理给 DifferentialEquations。
 
 """
-    euler_fixed(f, u0, p, h, n_steps; t0=0.0) -> (traj, times)
+    euler_fixed(f, u0, p, h, n_steps; t0=0.0, T=Float64) -> (traj, times)
 
 定步长显式 Euler。`f::Function` 形如 `f(u, p, t)`。
 `traj` 为 `dim × n_steps` 矩阵，第 i 列为第 i 步开始时的状态（与
 python 侧 traj 的第 i 行转置对应）；`times` 逐步累加，与 python 侧
-`t += step_size` 的浮点行为一致。
+`t += step_size` 的浮点行为一致。`T` 控制状态与时间向量的数值类型。
 """
-function euler_fixed(f, u0, p, h, n_steps; t0=0.0)
-    u = [Float64(x) for x in vec(u0)]
+function euler_fixed(f, u0, p, h, n_steps; t0=0.0, T=Float64)
+    u = [T(x) for x in vec(u0)]
     dim = length(u)
-    traj = Matrix{Float64}(undef, dim, n_steps)
-    times = Vector{Float64}(undef, n_steps)
-    t = Float64(t0)
+    hT = T(h)
+    traj = Matrix{T}(undef, dim, n_steps)
+    times = Vector{T}(undef, n_steps)
+    t = T(t0)
     for i in 1:n_steps
         traj[:, i] = u
         times[i] = t
         du = f(u, p, t)
-        u = u + h .* du
-        t = t + h
+        u = u + hT .* du
+        t = t + hT
     end
     return traj, times
 end
 
 """
-    euler_delay(f, x0, p, h, n_steps, tau; history_value=0.5) -> x
+    euler_delay(f, x0, p, h, n_steps, tau; history_value=0.5, T=Float64) -> x
 
 定步长显式 Euler 求解标量延迟方程。`f(x, x_tau, p, t)` 为右端；`t <= tau` 时
-取常数历史值，与 python `euler_delay` 的索引语义一致（不使用插值）。
+取常数历史值，与 python `euler_delay` 的索引语义一致（不使用插值）。`T` 控制
+状态与时间向量的数值类型。
 """
-function euler_delay(f, x0, p, h, n_steps, tau; history_value=0.5)
-    x = Vector{Float64}(undef, n_steps)
-    v = Float64(x0)
+function euler_delay(f, x0, p, h, n_steps, tau; history_value=0.5, T=Float64)
+    x = Vector{T}(undef, n_steps)
+    v = T(x0)
+    hT, tauT, hvalT = T(h), T(tau), T(history_value)
     lag = round(Int, tau / h)
     for i in 1:n_steps
         x[i] = v
-        t = (i - 1) * h
-        x_tau = t <= tau ? history_value : (i - lag < 1 ? history_value : x[i - lag])
-        v = v + h * f(v, x_tau, p, t)
+        t = (i - 1) * hT
+        x_tau = t <= tauT ? hvalT : (i - lag < 1 ? hvalT : x[i - lag])
+        v = v + hT * f(v, x_tau, p, t)
     end
     return x
 end
-
-# TODO: euler, runge_kutta4
 
 """经典 RK4 单步：`u → u(t + h)`，`f` 形如 `f(u, p, t)`。"""
 function rk4_step(f, u, p, t, h)
