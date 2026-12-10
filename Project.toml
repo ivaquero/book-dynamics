@@ -11,3 +11,13 @@ Symbolics = "0c5d862f-8b57-4792-8d23-62f2024744c7"
 
 [sources]
 Dynamics = {path = "julia/Dynamics"}
+
+[compat]
+BifurcationKit = "0.8.9"
+CairoMakie = "0.15.17"
+DifferentialEquations = "8.1.1"
+DynamicPolynomials = "0.6.8"
+Groebner = "0.10.12"
+ModelingToolkit = "11.48.0"
+Symbolics = "7.52.0"
+julia = "1.10"

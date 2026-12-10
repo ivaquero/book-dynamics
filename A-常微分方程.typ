@@ -244,11 +244,3 @@ $ y(x) = ∫ y^'(x) dd(x) = ∫ [G(x) + C_1] dd(x) = ∫ G(x) dd(x) + C_1 x + C_
 $ dv(v, x) = g(x) "and" dv(y, x) = v(x) $
 
 本附录到此为止：Euler 三法、Runge–Kutta 族与隐式多步格式，连同各自的截断误差与稳定域讨论，均已并入第 16 章《系统仿真》，与仿真代码放在一起。
-
-= 配套代码
-
-幂级数解与解析解的对照由以下脚本复算：
-
-#companion(
-  "julia/sympy/series.jl",
-)

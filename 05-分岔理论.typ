@@ -323,7 +323,7 @@ $ bold(J) = mat(1 - 3 r^2, 0; cos θ, - r sin θ) $
   "julia/ch05_bif_saddle_lac.jl",
   "julia/ch05_bif_snic.jl",
   "julia/ch05_bif_trans_allee.jl",
-  "julia/ch05_bif_pitchwork_logistic.jl",
-  "julia/ch05_bif_pitchwork_opinion.jl",
+  "julia/ch05_bif_pitchfork_logistic.jl",
+  "julia/ch05_bif_pitchfork_opinion.jl",
   "julia/ch05_bif_hopf.jl",
 )
