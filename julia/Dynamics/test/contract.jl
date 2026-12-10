@@ -22,3 +22,16 @@ contract_eq(a::NamedTuple, b::NamedTuple; kw...) =
 contract_eq(a::AbstractDict, b::AbstractDict; kw...) =
     Set(keys(a)) == Set(keys(b)) &&
     all(contract_eq(a[k], b[k]; kw...) for k in keys(a))
+
+"""
+    @require_baseline name begin ... end
+
+加载 `baselines/<name>.jl` 后执行给定的契约测试块。
+基线缺失时直接抛错，避免 CI 静默跳过测试而产生假绿。
+"""
+macro require_baseline(name, body)
+    path = joinpath(@__DIR__, "baselines", string(name) * ".jl")
+    isfile(path) || error("缺少基线 $path —— 先运行：python tests/export_baselines.py")
+    include(path)
+    return esc(body)
+end

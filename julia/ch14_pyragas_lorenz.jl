@@ -80,7 +80,7 @@ function main()
     vlines!(ax_e, T_SWITCH; color=:black, linestyle=:dot, linewidth=1.0)
     axislegend(ax_e; position=:lb)
 
-    fig, path = Dynamics.save(fig, "pyragas-lorenz")
+    path = Dynamics.save(fig, "pyragas-lorenz")
     gain_table()
     return fig, path
 end

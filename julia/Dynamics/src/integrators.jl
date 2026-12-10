@@ -55,7 +55,7 @@ end
 """
 function solve_traj(f, u0, p, tspan, n_points=5000)
     u = [Float64(x) for x in vec(u0)]
-    ts = [range(tspan[1], tspan[2]; length=n_points)...]
+    ts = collect(range(tspan[1], tspan[2]; length=n_points))
     traj = Matrix{Float64}(undef, length(u), n_points)
     for i in 1:n_points
         traj[:, i] = u

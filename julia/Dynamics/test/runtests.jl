@@ -22,9 +22,7 @@ end
     @test traj[:, end] ≈ [0.9^4]
 end
 
-baseline_file = joinpath(@__DIR__, "baselines", "ch01.jl")
-if isfile(baseline_file)
-    include(baseline_file)  # 定义 const CH01 :: NamedTuple
+@require_baseline ch01 begin
     @testset "contracts/ch01" begin
         M = [9/7 -4/7; 8/7 -9/7]
         λs = sort(real.(eigvals(M)))
@@ -43,13 +41,9 @@ if isfile(baseline_file)
 
         @test contract_eq(sort(real.(eigvals([2.0 1.0; 1.0 2.0]))), CH01.ortho_eigvals; rtol=1e-9)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch01.jl —— 先运行：python tests/export_baselines.py"
 end
 
-ch02_file = joinpath(@__DIR__, "baselines", "ch02.jl")
-if isfile(ch02_file)
-    include(ch02_file)  # 定义 const CH02 :: NamedTuple
+@require_baseline ch02 begin
     @testset "contracts/ch02" begin
         @test contract_eq(lotka_volterra([1.0, 2.0], 0.0), CH02.lv_rhs; rtol=1e-12)
         @test contract_eq(lotka_volterra([1.0, 2.0], (a=1.0, b=0.7, c=0.35, d=1.0), 0.0),
@@ -77,13 +71,9 @@ if isfile(ch02_file)
                            (0.0, 100.0), 2000)
         @test contract_eq(traj[:, end], CH02.seir_end; rtol=1e-4)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch02.jl —— 先运行：python tests/export_baselines.py"
 end
 
-ch03_file = joinpath(@__DIR__, "baselines", "ch03.jl")
-if isfile(ch03_file)
-    include(ch03_file)  # 定义 const CH03 :: NamedTuple
+@require_baseline ch03 begin
     @testset "contracts/ch03" begin
         @test contract_eq(duffing_simple([1.0, 0.0], 0.0), CH03.duffing_rhs; rtol=1e-12)
         @test contract_eq(duffing_simple([2.0, 1.0], (eps=0.0,), 0.0),
@@ -98,13 +88,9 @@ if isfile(ch03_file)
         traj, = solve_traj(duffing_simple, [1.0, 0.0], (eps=0.01,), (0.0, 100.0), 8000)
         @test contract_eq(traj[:, end], CH03.duffing_end100; rtol=1e-4)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch03.jl —— 先运行：python tests/export_baselines.py"
 end
 
-ch04_file = joinpath(@__DIR__, "baselines", "ch04.jl")
-if isfile(ch04_file)
-    include(ch04_file)  # 定义 const CH04 :: NamedTuple
+@require_baseline ch04 begin
     @testset "contracts/ch04" begin
         @test contract_eq([logistic(0.5, 0.2, 0.3)], CH04.logistic_rhs; rtol=1e-12)
         @test contract_eq([budworm(2.0, 10.0, 0.3)], CH04.budworm_rhs; rtol=1e-12)
@@ -154,13 +140,9 @@ if isfile(ch04_file)
         traj, = solve_traj(poincare_derivatives, [1.0, 0.0], NamedTuple(), (0.0, 10.0), 4000)
         @test contract_eq(traj[:, end], CH04.poincare_end10; rtol=1e-4)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch04.jl —— 先运行：python tests/export_baselines.py"
 end
 
-ch06_file = joinpath(@__DIR__, "baselines", "ch06.jl")
-if isfile(ch06_file)
-    include(ch06_file)  # 定义 const CH06 :: NamedTuple
+@require_baseline ch06 begin
     @testset "contracts/ch06" begin
         @test contract_eq(homoclinic([1.0, 0.0], 0.0), CH06.homoclinic_rhs; rtol=1e-12)
         @test contract_eq(homoclinic([0.5, 0.2], (C=0.1,), 0.0),
@@ -168,13 +150,9 @@ if isfile(ch06_file)
         traj, = solve_traj(homoclinic, [1.0, 0.0], (C=0.0,), (0.0, 5.0), 4000)
         @test contract_eq(traj[:, end], CH06.homoclinic_end5; rtol=1e-4)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch06.jl —— 先运行：python tests/export_baselines.py"
 end
 
-ch07_file = joinpath(@__DIR__, "baselines", "ch07.jl")
-if isfile(ch07_file)
-    include(ch07_file)  # 定义 const CH07 :: NamedTuple
+@require_baseline ch07 begin
     @testset "contracts/ch07" begin
         @test contract_eq(lienard([1.0, 0.0], 0.0), CH07.lienard_rhs; rtol=1e-12)
         @test contract_eq(lienard([0.5, -0.2], (mu=2.0,), 0.0),
@@ -182,13 +160,9 @@ if isfile(ch07_file)
         traj, = solve_traj(lienard, [1.0, 0.0], (mu=1.0,), (0.0, 5.0), 4000)
         @test contract_eq(traj[:, end], CH07.lienard_end5; rtol=1e-4)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch07.jl —— 先运行：python tests/export_baselines.py"
 end
 
-ch08_file = joinpath(@__DIR__, "baselines", "ch08.jl")
-if isfile(ch08_file)
-    include(ch08_file)  # 定义 const CH08 :: NamedTuple
+@require_baseline ch08 begin
     @testset "contracts/ch08" begin
         @test contract_eq(lorenz([0.0, 1.0, 1.05], 0.0), CH08.lorenz_rhs; rtol=1e-12)
         @test contract_eq(rossler([1.0, 1.0, 1.0], 0.0), CH08.rossler_rhs; rtol=1e-12)
@@ -217,26 +191,18 @@ if isfile(ch08_file)
                            (0.0, 5.0), 4000)
         @test contract_eq(traj[:, end], CH08.food_chain_end5; rtol=1e-4)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch08.jl —— 先运行：python tests/export_baselines.py"
 end
 
-ch09_file = joinpath(@__DIR__, "baselines", "ch09.jl")
-if isfile(ch09_file)
-    include(ch09_file)  # 定义 const CH09 :: NamedTuple
+@require_baseline ch09 begin
     @testset "contracts/ch09" begin
         L = [0.0 3.0 1.0; 0.3 0.0 0.0; 0.0 0.5 0.0]
         X50 = round.(L^50 * [1000.0, 2000.0, 3000.0])
         @test contract_eq(X50, CH09.leslie_x50; rtol=1e-12)
         @test contract_eq(sort(real.(eigvals(L))), CH09.leslie_eigvals; rtol=1e-12)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch09.jl —— 先运行：python tests/export_baselines.py"
 end
 
-ch10_file = joinpath(@__DIR__, "baselines", "ch10.jl")
-if isfile(ch10_file)
-    include(ch10_file)  # 定义 const CH10 :: NamedTuple
+@require_baseline ch10 begin
     @testset "contracts/ch10" begin
         @test contract_eq([logistic_map(0.4, 4.0), logistic_map(0.99, 4.0)],
                           CH10.logistic_map_pts; rtol=1e-12)
@@ -250,13 +216,9 @@ if isfile(ch10_file)
         @test contract_eq(collect(compute_henon_lyapunov_exponents(1.2, 0.4, 20, 0.0, 0.0)),
                           CH10.lyap_short20; rtol=1e-12)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch10.jl —— 先运行：python tests/export_baselines.py"
 end
 
-ch11_file = joinpath(@__DIR__, "baselines", "ch11.jl")
-if isfile(ch11_file)
-    include(ch11_file)  # 定义 const CH11 :: NamedTuple
+@require_baseline ch11 begin
     @testset "contracts/ch11" begin
         J = julia_set(complex(0.9, 0.5))
         @test contract_eq([J[1, 1], J[101, 101], J[151, 51]],
@@ -265,13 +227,9 @@ if isfile(ch11_file)
         @test contract_eq([Q[101, 101], Q[101, 51], Q[151, 151], Q[51, 151]],
                           CH11.mandel_samples; rtol=1e-12)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch11.jl —— 先运行：python tests/export_baselines.py"
 end
 
-ch12_file = joinpath(@__DIR__, "baselines", "ch12.jl")
-if isfile(ch12_file)
-    include(ch12_file)  # 定义 const CH12 :: NamedTuple
+@require_baseline ch12 begin
     @testset "contracts/ch12" begin
         for (t, w) in zip((0.05, 0.5, 1.0, 2.0, 4.0), CH12.lambertw_roots)
             @test contract_eq(lambertw0(-t), w; rtol=1e-10)
@@ -291,13 +249,9 @@ if isfile(ch12_file)
                         history_value=0.5)
         @test contract_eq([x[end]], CH12.mckey_euler_last; rtol=1e-8)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch12.jl —— 先运行：python tests/export_baselines.py"
 end
 
-ch13_file = joinpath(@__DIR__, "baselines", "ch13.jl")
-if isfile(ch13_file)
-    include(ch13_file)  # 定义 const CH13 :: NamedTuple
+@require_baseline ch13 begin
     @testset "contracts/ch13" begin
         @test contract_eq(FHN([0.2, 0.1], (I_ext=0.03, a=0.1, gamma=1.0, epsilon=0.01), 0.0),
                           CH13.fhn_rhs; rtol=1e-12)
@@ -319,13 +273,9 @@ if isfile(ch13_file)
                                                  theta=0.1, gamma_slope=2.0)),
                           CH13.fhn_nullclines; rtol=1e-12)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch13.jl —— 先运行：python tests/export_baselines.py"
 end
 
-ch14_file = joinpath(@__DIR__, "baselines", "ch14.jl")
-if isfile(ch14_file)
-    include(ch14_file)  # 定义 const CH14 :: NamedTuple
+@require_baseline ch14 begin
     @testset "contracts/ch14" begin
         function ogy_run(x0=0.6095824194223853)
             r = 3.8
@@ -408,13 +358,9 @@ if isfile(ch14_file)
         end
         @test contract_eq([mg_end()], CH14.mg_feedback_end; rtol=1e-6)
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch14.jl —— 先运行：python tests/export_baselines.py"
 end
 
-baseline_file = joinpath(@__DIR__, "baselines", "ch_sympy.jl")
-if isfile(baseline_file)
-    include(baseline_file)
+@require_baseline ch_sympy begin
     @testset "contracts/ch_sympy" begin
         @polyvar sx sy sz monomial_order=LexOrder
 
@@ -466,6 +412,4 @@ if isfile(baseline_file)
                               Tuple(sort(key(tag, "eig"); by=byval)); rtol=1e-10)
         end
     end
-else
-    @warn "缺少基线 julia/Dynamics/test/baselines/ch_sympy.jl —— 先运行：python tests/export_baselines.py"
 end
