@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install CJK fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+
       - name: Install Typst
         run: |
           TAG=$(curl -s https://api.github.com/repos/typst/typst/releases/latest | jq -r .tag_name)
@@ -18,18 +21,21 @@ jobs:
             | tar -xJ
           echo "$GITHUB_WORKSPACE/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
 
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.13"
+
+      - name: Verify figure provenance
+        run: julia --project=julia/Dynamics julia/verify_figures.jl
+
+      - name: Run Julia contract tests
+        run: julia --project=julia/Dynamics -e 'using Pkg; Pkg.test()'
+
       - name: Compile book
         run: typst compile --root . dynamics.typ dynamics.pdf
 
       - name: Compile slide deck
         run: typst compile --root . slides/lagrange.typ slides/lagrange.pdf
-
-      - uses: julia-actions/setup-julia@v2
-        with:
-          version: "1.13"
-
-      - name: Run Julia contract tests
-        run: julia --project=julia/Dynamics -e 'using Pkg; Pkg.test()'
 
       - uses: actions/upload-artifact@v4
         if: always()

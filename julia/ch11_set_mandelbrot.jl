@@ -10,6 +10,7 @@
 using CairoMakie
 using Dynamics
 using Printf
+using Base64
 
 const X_RANGE = (-2.5, 1.0)
 const Y_RANGE = (-1.5, 1.5)
@@ -92,9 +93,23 @@ function main()
         lines!(ax, [xlo, xhi], [yv, yv]; color=GRID_COLOR, linewidth=1.5)
     end
 
-    # 参考图为 1090×545，固定 1:1 像素比例，避免高 DPI 放大
+    # 参考图为 1090×545。像素图若直接存 SVG，CairoMakie 会把每个像素画成矩形
+    # （数百 MB），故先渲染 PNG、以 base64 内嵌进一层 SVG 外壳——与原参考图的
+    # 光栅内嵌结构一致，typst 正常渲染。
+    png_path = joinpath(tempdir(), "dynam_mandelbrot_$(getpid()).png")
+    CairoMakie.save(png_path, fig; px_per_unit=1)
+    b64 = base64encode(read(png_path))
+    rm(png_path; force = true)
+    w, h = 1090, 545
+    svg = """<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="$w" height="$h" viewBox="0 0 $w $h">
+<image width="$w" height="$h" href="data:image/png;base64,$b64"/>
+</svg>
+"""
     path = Dynamics.figure_path("mandelbrot-set"; fmt="svg")
-    CairoMakie.save(path, fig; px_per_unit=1)
+    open(path, "w") do io
+        write(io, svg)
+    end
     return fig, path
 end
 

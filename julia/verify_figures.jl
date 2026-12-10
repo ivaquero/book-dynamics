@@ -1,0 +1,102 @@
+# 图文溯源预检：校验正文 image() 引用与 julia/*.jl 输出之间的双向映射。
+# 运行（仓库根目录）：julia --project=julia/Dynamics julia/verify_figures.jl
+# 退出码：存在 FAIL 级问题时为 1，否则 0（WARN 不影响）。
+
+const ROOT = normpath(joinpath(@__DIR__, ".."))
+const IMGDIR = "images"
+
+# ---------- 收集正文引用 ----------
+function typ_refs()
+    refs = Dict{String, Vector{String}}()
+    for f in sort(filter(e -> endswith(e, ".typ"), readdir(ROOT)))
+        txt = try
+            read(joinpath(ROOT, f), String)
+        catch
+            continue
+        end
+        for m in eachmatch(r"""image\(\s*"([^"]+?\.(?:svg|png|jpe?g))"""i, txt)
+            push!(get!(refs, m.captures[1], String[]), f)
+        end
+    end
+    return refs
+end
+
+# ---------- 收集脚本声明的输出 ----------
+function script_outputs()
+    outs = Dict{String, Vector{String}}()   # "images/x.svg" => ["julia/xxx.jl", ...]
+    fmt_re = r"""fmt\s*=\s*\x22(\w+)\x22"""
+    jldir = joinpath(ROOT, "julia")
+    for f in sort(filter(e -> endswith(e, ".jl") && e != "verify_figures.jl", readdir(jldir)))
+        txt = read(joinpath(jldir, f), String)
+        declare(name, fmt = "svg") =
+            push!(get!(outs, "$IMGDIR/$(strip(name)).$fmt", String[]), "julia/$f")
+        guess_fmt(tail) = tail === nothing ? "svg" :
+            (fm = match(fmt_re, string(tail)); fm === nothing ? "svg" : fm.captures[1])
+        # Dynamics.save(fig, "name"; ... fmt="x")（也接受 const NAME = "..." 变量）
+        vars = Dict{AbstractString, String}()
+        for v in eachmatch(r"""const\s+(\w+)\s*=\s*\x22([^"\x22]+)\x22""", txt)
+            vars[v.captures[1]] = v.captures[2]
+        end
+        figname(s) = haskey(vars, s) ? vars[s] : s
+        for m in eachmatch(r"""Dynamics\.save\([^,()]+,\s*(\x22([^"\x22]+)\x22|([A-Za-z_]\w*))((?:\s*;[^)]*)?)""", txt)
+            raw = m.captures[2] === nothing ? figname(string(m.captures[3])) : string(m.captures[2])
+            declare(raw, guess_fmt(m.captures[4]))
+        end
+        # Dynamics.figure_path("name"; fmt="x")
+        for m in eachmatch(r"""figure_path\(\s*"([^"]+)"((?:\s*;[^)]*)?)""", txt)
+            declare(m.captures[1], guess_fmt(m.captures[2]))
+        end
+        # 直接以字符串路径保存（如 CairoMakie.save("images/x.png", fig)）
+        for m in eachmatch(r"""(?:CairoMakie\.)?save\(\s*\x22((?:[^\x22\\]|\\.)+\.(?:svg|png))\x22"""i, txt)
+            p = replace(m.captures[1], "\\" => "/")
+            p = startswith(p, IMGDIR) ? p : joinpath(IMGDIR, basename(p))
+            push!(get!(outs, p, String[]), "julia/$f")
+        end
+    end
+    return outs
+end
+
+function main()
+    refs = typ_refs()
+    outs = script_outputs()
+    fails = String[]
+
+    # 1) 引用完整性（FAIL）
+    for (path, users) in sort(collect(refs))
+        fp = joinpath(ROOT, path)
+        if !isfile(fp)
+            push!(fails, "缺失：$path（被 " * join(users, ", ") * " 引用）")
+        elseif filesize(fp) == 0
+            push!(fails, "空文件：$path")
+        end
+    end
+
+    # 2) 有引用但无脚本产图（WARN，即"历史遗留图"）
+    unlinked = sort([p for (p, _) in refs if !haskey(outs, p)])
+    # 3) 有脚本产图但正文无引用（WARN，孤儿输出）
+    orphans = sort([p for (p, _) in outs if !haskey(refs, p) && isfile(joinpath(ROOT, p))])
+    # 4) 有脚本声明但产物不在盘上（WARN，未运行或已清理）
+    notmade = sort([p for (p, _) in outs if !isfile(joinpath(ROOT, p))])
+
+    println("== 图文溯源预检 ==")
+    println("正文引用图片：$(length(refs)) 幅；脚本声明输出：$(length(outs)) 个")
+    println("匹配（有引用且有源）：$(length(refs) - length(unlinked))")
+    if !isempty(unlinked)
+        println("\n[无脚本的在用图] $(length(unlinked)) 幅（历史遗留）：")
+        foreach(p -> println("  - $p"), unlinked)
+    end
+    if !isempty(orphans)
+        println("\n[有脚本但正文未引用] $(length(orphans)) 个：")
+        foreach(p -> println("  - $p  ← " * join(unique(outs[p]), ", ")), orphans)
+    end
+    if !isempty(notmade)
+        println("\n[脚本声明但盘上无文件] $(length(notmade)) 个：")
+        foreach(p -> println("  - $p  ← " * join(unique(outs[p]), ", ")), notmade)
+    end
+
+    foreach(f -> println("FAIL: ", f), fails)
+    println(isempty(fails) ? "\n结果：OK（引用完整性通过）" : "\n结果：FAIL（$(length(fails)) 项）")
+    return isempty(fails) ? 0 : 1
+end
+
+exit(main())
