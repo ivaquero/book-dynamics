@@ -112,8 +112,8 @@ $ x_(n+1) = f_μ (x_n) $
 其中，$f_μ(x) = μ x(1 - x)$。参数$μ$位于区间$[0, 4]$。
 
 #figure(
-  image("images/logistic.svg", width: 40%),
-  caption: "Logistic 映射",
+  image("images/logistic.svg", width: 46%),
+  caption: [Logistic 映射$f_μ(x) = μ x (1 - x)$的图像：开口向下的抛物线，顶点为$\mu / 4$，在$μ = 4$时落回$[0, 1]$],
 )
 
 与帐篷映射一样，对参数$μ$的不同值，可进行简单的数值迭代和蛛网作图。为了找到周期 1 点，需要求解下面的方程：
@@ -237,8 +237,8 @@ $ L = 1 / n (sum ln |f_μ^' (x_i)|) $
 $ L = lim_(n → ∞)(1 / n sum ln |f_t^' (x_i)|) = ln μ $
 
 #figure(
-  image("images/logistic-lyapunov.svg", width: 60%),
-  caption: "Lyapunov 指数",
+  image("images/logistic-lyapunov.svg", width: 78%),
+  caption: [Logistic 映射的吸引子（红点）与 Lyapunov 指数$λ$（蓝线，$μ ∈ [3, 4]$）：蓝线穿越$λ = 0$水平线处即倍周期分岔，周期窗内$λ < 0$],
 )
 
 #example[

@@ -281,12 +281,26 @@ Christopher 和 Lynch @christopherSmallAmplitudeLimitCycle1999 最近又提出�
 - $hat(H)(3, n) = 2 ⌊frac(3 n + 6, 8)⌋$，对 $2 ≤ n ≤ 50$
 - $hat(H)(m, 3) = 2 ⌊frac(3 m + 6, 8)⌋$，对 $2 ≤ m ≤ 50$
 
-#figure(
-  image("images/table-lynch.png", width: 80%),
-  caption: "Lynch 极限环统计表",
-)
+#let lynch-raw = csv("data/lynch-table.csv")
+#let lynch-cells = lynch-raw.enumerate().map(((i, row)) =>
+  row.enumerate().map(((j, s)) =>
+    if i == 0 or j == 0 { strong(s) } else { s }
+  )
+).flatten()
+#let lynch-parts = (table.header(..lynch-cells.slice(0, 18)),) + lynch-cells.slice(18)
 
-Christopher 和 Lloyd @christopherSmallAmplitudeLimitCycles1996 已经证明了上表是对称的，但只是在$f(x)$中的线性系数非零的情况下，最终目的是建立$hat(H)(m, n)$作为$f$和$g$的次数函数的一般公式。2013 年，韩茂安和 Romanovski @hanNumberLimitCycles2013 使用新的方法给出了更多的结果。
+#figure(
+  table(
+    columns: 18,
+    align: center,
+    inset: (x: 3.5pt, y: 2.5pt),
+    ..lynch-parts
+  ),
+  caption: [Lynch 极限环统计表：行与列分别是 $f$ 与 $g$ 的次数，$hat(H)(m, n)$ 的行上界数值 @christopherSmallAmplitudeLimitCycle1999；箭头表示该行/列方向上界继续增长（数据文件 `data/lynch-table.csv`）],
+)
+<lynch-table>
+
+Christopher 和 Lloyd @christopherSmallAmplitudeLimitCycles1996 已经证明了表@lynch-table 是对称的，但只是在$f(x)$中的线性系数非零的情况下，最终目的是建立$hat(H)(m, n)$作为$f$和$g$的次数函数的一般公式。2013 年，韩茂安和 Romanovski @hanNumberLimitCycles2013 使用新的方法给出了更多的结果。
 
 #tip[
   需要注意的是，计算机代数系统与数值计算必须谨慎使用。例如，可能在计算机屏幕上无法区分从细焦点分岔出来的两个极限环。

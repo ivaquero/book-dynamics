@@ -28,8 +28,8 @@ $ r_(n+1) = P(r_n) $
 其中，$r_n$映射到$r_(n+1)$，所有点都位于$Σ$上。求映射$P$的表达式相当于求解微分方程。
 
 #figure(
-  image("images/poincare-sec.svg", width: 40%),
-  caption: "Poincaré 截面",
+  image("images/poincare-sec.svg", width: 62%),
+  caption: [Poincaré 截面：一条轨线绕原点盘旋，每圈交截面射线$Σ$一次；红点为历次返回点$r_0, r_1, …$],
 )
 
 满足公式$P(r^*) = r^*$的点$r^*$被称为周期 1 不动点（fixed point of period one）。相空间中，它对应一条与$Σ$相交一次的闭轨。
@@ -49,8 +49,8 @@ $
 $
 
 #figure(
-  image("images/poincare-sec2.png", width: 60%),
-  caption: "Poincaré 截面（二）",
+  image("images/poincare-sec2.svg", width: 92%),
+  caption: [Poincaré 截面（二）：左为轨线逆时针螺旋趋近原点、每转一圈交回截面$Σ$一次；右为返回映射$P(r) = r / (1 + 2pi r)$的蛛网，从$r_0 = 1$出发沿$1 / n$代数收敛],
 )
 
 不难知道，原点为稳定的焦点，流向为逆时针。取射线$Σ = {(x, y) ∈ ℝ^2 : 0 < x ≤ 1, y = 0\}$为截面，任何从$Σ$出发的轨线都会绕原点螺旋靠近，每转一圈回来一次——注意轨线并不闭合，"绕一圈"的时间恒为$2pi$，因为角速度$dot(θ) = 1$与半径无关。化为极坐标，系统成为
@@ -215,8 +215,8 @@ $
 ]
 
 #figure(
-  image("images/duffing-phase.svg", width: 90%),
-  caption: "Duffing 方程的相图",
+  image("images/duffing-phase.svg", width: 68%),
+  caption: [Duffing 方程的相图（$Γ = 0$，$k = 0.3$）：$M = (-1, 0)$ 与 $N = (1, 0)$ 是稳定焦点（红点），$O = (0, 0)$ 是鞍点（×）；深灰曲线是鞍点的稳定流形，即两个吸引盆的分界线，蓝线为分别落入 $M$、$N$ 的两条典型轨线],
 )
 
 - 当$Γ = 0$时，系统有三个临界点，分别是$M = (-1, 0), N = (1, 0), O = (0, 0)$。
@@ -275,7 +275,9 @@ Poincaré 映射把连续时间的动力学折叠成离散迭代：闭轨对应�
 #companion(
   "julia/ch04_map_poincare.jl",
   "julia/ch04_map_poincare_pts.jl",
+  "julia/ch04_poincare_sec2.jl",
   "julia/ch04_hamiltonian2.jl",
   "julia/ch04_duffing.jl",
+  "julia/ch04_duffing_phase.jl",
   "julia/ch04_bif_duffing.jl",
 )

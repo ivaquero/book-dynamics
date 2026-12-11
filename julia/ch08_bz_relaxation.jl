@@ -34,7 +34,7 @@ function main()
 
     fig = Figure(size=(700, 290))
     ax1 = Axis(fig[1, 1]; xlabel="X", ylabel="Z", title="phase plane",
-        titlealign=:left, limits=(0, 1.0, 0, 0.55))
+        titlealign=:left, limits=(-0.05, 1.0, -0.04, 0.55))
     lines!(ax1, xs[m], zs[m]; color=:slateblue, linewidth=0.9)
     scatter!(ax1, [0.0, 0.1365], [0.0, 0.1365];
         markersize=7, color=:black, marker=:xcross, strokecolor=:black)
