@@ -12,12 +12,16 @@ function traj!(ax, coefs, u0, tspan; color)
     p = (a=coefs[1], b=coefs[2], c=coefs[3], d=coefs[4])
     sol, _ = solve_traj(derivatives, collect(u0), p, tspan, 6000)
     lines!(ax, sol[1, :], sol[2, :]; color, linewidth=0.8)
+    trajectory_arrows!(ax, sol[1, :], sol[2, :]; color, at=(0.45, 0.8), len=0.55)
     return ax
 end
 
 function circle!(ax, k; color)
     t = range(0, 2π; length=400)
-    lines!(ax, k .* cos.(t), k .* sin.(t); color, linewidth=0.8)
+    cx, cy = k .* cos.(t), k .* sin.(t)
+    lines!(ax, cx, cy; color, linewidth=0.8)
+    # 参数向为逆时针，箭头置于上、下两点示向
+    trajectory_arrows!(ax, cx, cy; color, at=(0.25, 0.75), len=0.55)
     return ax
 end
 

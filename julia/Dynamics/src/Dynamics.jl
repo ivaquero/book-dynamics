@@ -41,6 +41,7 @@ export euler_fixed, euler_delay, solve_traj, rk4_step, euler_step
 # ── plotting：网格、向量场与绘图原语 ─────────────────────────────
 export derivatives, gen_mesh, vector_field!, pillar, pillars!, arrows_param!, arrows_with_r!
 export base_panel!, panel_label!, fhn_nullclines
+export trajectory_arrows!, eigen_ray!
 
 # ── style：成书样式与图片路径 ────────────────────────────────────
 export book_theme!, figure_path

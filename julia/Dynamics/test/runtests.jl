@@ -501,6 +501,8 @@ end
         @test length(px) == 100 && px[1] == 1.0 && px[end] == 100.0
         @test pt == Float64.(1:100)
         @test pillars!(ax, xs, ys, 1) === ax
+        @test trajectory_arrows!(ax, xs, ys) === ax
+        @test eigen_ray!(ax, false; color=:black, sense=+1) === ax
         @test endswith(figure_path("__probe__"), "__probe__.svg")
         @test isabspath(figure_path("__probe__"))
         @test book_theme!() === nothing

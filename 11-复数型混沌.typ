@@ -215,8 +215,8 @@ $ |dv(f_c^2, z)(z_(2, 1))| = |4 c + 4| $
 $ |c + 1| = 1 / 4 $
 
 #figure(
-  image("images/mandelbrot-boundary.png", width: 60%),
-  caption: "Mandelbrot 集的边界",
+  image("images/mandelbrot-boundary.svg", width: 60%),
+  caption: [Mandelbrot 集边界结构：主心形（周期 1 分量）与圆盘$|c + 1| = 1 / 4$（周期 2 分量）在$c = -0.75$处外切],
 )
 
 在 Argand 平面上形成了一个半径为 1/4 的以$(-1, 0)$为中心的圆。
@@ -264,4 +264,5 @@ Julia 集与 Mandelbrot 集是同一迭代在两个空间中的投影。对固�
 #companion(
   "julia/ch11_set_julia.jl",
   "julia/ch11_set_mandelbrot.jl",
+  "julia/ch11_mandelbrot_boundary.jl",
 )
