@@ -24,7 +24,7 @@ typst compile --root . slides/lagrange.typ slides/lagrange.pdf
 
 ## 配套代码
 
-`julia/chXX_*.jl` 是各章绘图与数值实验脚本（共 81 个），`julia/Dynamics/` 是跨章共享的模型、积分器与绘图工具（含 `systems.jl`、`integrators.jl`、`plotting.jl`、`style.jl` 等模块）。依赖声明在 `Project.toml`（BifurcationKit、CairoMakie、DifferentialEquations、Symbolics、DynamicPolynomials、Groebner 等），要求 Julia 1.10+（CI 使用 1.13，`Manifest.toml` 锁定 1.13.4）。
+`julia/chXX_*.jl` 是各章绘图与数值实验脚本（共 82 个），`julia/Dynamics/` 是跨章共享的模型、积分器与绘图工具（含 `systems.jl`、`integrators.jl`、`plotting.jl`、`style.jl` 等模块）。依赖声明在 `Project.toml`（BifurcationKit、CairoMakie、DifferentialEquations、Symbolics、DynamicPolynomials、Groebner 等），要求 Julia 1.10+（CI 使用 1.13，`Manifest.toml` 锁定 1.13.4）。
 
 从仓库根目录运行单个脚本：
 
@@ -34,7 +34,7 @@ julia --project julia/ch02_lotka_volterra.jl
 
 脚本默认按 `julia/Dynamics/src/style.jl` 的成书样式绘图，并把 SVG 写到 `images/`。章末「配套代码」清单列出该章实际使用的脚本；`chNN` 前缀指主要服务的章节，并非严格一一对应，个别脚本被前后两章共用，以清单为准。
 
-全书 61 幅在用插图中，56 幅可由这些脚本溯源再生，其余 5 幅为历史遗留（图风与成书样式不一致，重制列入后续计划）。`julia/verify_figures.jl` 逐幅核对正文引用与脚本声明：引用了不存在的文件判为致命，在用无源、声明无引用、产物冗余只作提示列出，不阻断：
+全书 61 幅在用插图中，57 幅可由这些脚本溯源再生，其余 4 幅为历史遗留（图风与成书样式不一致，重制列入后续计划）。`julia/verify_figures.jl` 逐幅核对正文引用与脚本声明：引用了不存在的文件判为致命，在用无源、声明无引用、产物冗余只作提示列出，不阻断：
 
 ```bash
 julia --project=julia/Dynamics julia/verify_figures.jl
