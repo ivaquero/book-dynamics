@@ -11,8 +11,8 @@ const TRAJ_COLORS = ("#d62728", "#f28e2b", "#e6b800", "#d62728")
 function traj!(ax, coefs, u0, tspan; color)
     p = (a=coefs[1], b=coefs[2], c=coefs[3], d=coefs[4])
     sol, _ = solve_traj(derivatives, collect(u0), p, tspan, 4000)
-    lines!(ax, sol[1, :], sol[2, :]; color, linewidth=0.8)
-    trajectory_arrows!(ax, sol[1, :], sol[2, :]; color, at=(0.3, 0.66), len=0.55)
+    lines!(ax, sol[1, :], sol[2, :]; color, linewidth=1.05)
+    trajectory_arrows!(ax, sol[1, :], sol[2, :]; color, at=(0.3, 0.62, 0.9))
     return ax
 end
 
@@ -20,8 +20,8 @@ end
 function ray_pair!(ax, ux, uy; color)
     lines!(ax, -3.5ux .* [1, -1], -3.5uy .* [1, -1]; color, linewidth=0.9)
     for s in (+1, -1)
-        arrows2d!(ax, [s * 2.2 * ux], [s * 2.2 * uy], [s * 0.55 * ux], [s * 0.55 * uy];
-            normalize=false, color, shaftwidth=0.9, tipwidth=2.2, tiplength=3.4)
+        arrows2d!(ax, [s * 2.2 * ux], [s * 2.2 * uy], [s * 0.85 * ux], [s * 0.85 * uy];
+            normalize=false, color, shaftwidth=1.2, tipwidth=3.2, tiplength=5.0)
     end
     return ax
 end

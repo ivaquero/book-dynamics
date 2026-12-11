@@ -71,15 +71,15 @@ function arrows_with_r!(ax, r_val, X_list, func, func_args...; color=:black, kw.
 end
 
 """线性系统相图底板：归一化向量场、坐标轴与统一坐标范围。
-`mesh_n` 控制场线密度（默认 10×10，箭头可见、不堆叠）。"""
-function base_panel!(ax, coefs; field_color="#4c72b0", mesh_n=10)
+`mesh_n` 控制场线密度（默认 9×9，箭头醒目、不堆叠）。"""
+function base_panel!(ax, coefs; field_color="#4c72b0", mesh_n=9)
     ax.xgridvisible = false
     ax.ygridvisible = false
     X, Y = gen_mesh((-3.5, 3.5, -3.5, 3.5), mesh_n)
     p = (a=coefs[1], b=coefs[2], c=coefs[3], d=coefs[4])
     u, v = derivatives((X, Y), p)
     vector_field!(ax, X, Y, u, v; color=field_color,
-        shaftwidth=0.55, tipwidth=1.6, tiplength=3.2)
+        shaftwidth=0.9, tipwidth=2.8, tiplength=5.2)
     hlines!(ax, [0.0]; color=:black, linewidth=0.6)
     vlines!(ax, [0.0]; color=:black, linewidth=0.6)
     text!(ax, 3.45, 0.05; text="x", align=(:right, :bottom), fontsize=11)
@@ -93,7 +93,7 @@ end
 
 """在轨迹线的 `at` 分位处放置沿时间增大方向的切向小箭头（数据坐标）。"""
 function trajectory_arrows!(ax, xs, ys; at=(0.35, 0.7), color=:black,
-        len=0.5, shaftwidth=0.9, tipwidth=2.2, tiplength=3.4)
+        len=0.85, shaftwidth=1.2, tipwidth=3.2, tiplength=5.0)
     n = length(xs)
     for f in at
         i = clamp(Int(round(f * n)), 2, n - 1)
@@ -115,8 +115,8 @@ function eigen_ray!(ax, vertical; color, sense=+1, linewidth=0.9)
         oy = vertical ? s * R * 0.55 : 0.0
         dx = vertical ? 0.0 : Float64(sense * s)
         dy = vertical ? Float64(sense * s) : 0.0
-        arrows2d!(ax, [ox], [oy], [dx * 0.6], [dy * 0.6]; normalize=false,
-            color, shaftwidth=0.9, tipwidth=2.2, tiplength=3.4)
+        arrows2d!(ax, [ox], [oy], [dx * 0.85], [dy * 0.85]; normalize=false,
+            color, shaftwidth=1.2, tipwidth=3.2, tiplength=5.0)
     end
     return ax
 end
