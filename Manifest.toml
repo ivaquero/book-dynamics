@@ -1,8 +1,8 @@
 # This file is machine-generated - editing it directly is not advised
 
-julia_version = "1.13.4"
+julia_version = "1.13.5"
 manifest_format = "2.1"
-project_hash = "cda73a66083970e2121d306c52f1d6d8f6c93e86"
+project_hash = "0aa1ee9c928fbcbdb0a5724ebc6e877e3de4a192"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -235,10 +235,10 @@ version = "7.31.0"
 
 [[deps.ArrayLayouts]]
 deps = ["FillArrays", "LinearAlgebra", "StaticArrays"]
-git-tree-sha1 = "1e73ed09dfb0df4de9b3e41e7ce92d39a51f69cb"
+git-tree-sha1 = "5cba5d21fd986798619f19f091270fd0f86596d8"
 registries = "General"
 uuid = "4c555306-a7a7-4459-81d9-ec55ddd5c99a"
-version = "1.16.1"
+version = "1.16.2"
 weakdeps = ["SparseArrays"]
 
     [deps.ArrayLayouts.extensions]
@@ -282,10 +282,10 @@ version = "0.4.8"
 
 [[deps.BandedMatrices]]
 deps = ["ArrayLayouts", "FillArrays", "LinearAlgebra", "PrecompileTools"]
-git-tree-sha1 = "54e3d0ce61d4c4863911fe2823d18b27d8d32988"
+git-tree-sha1 = "c26e996ee981cebfd512e25dbe9a87402b0ca9cf"
 registries = "General"
 uuid = "aae01518-5342-5314-be14-df237901396f"
-version = "1.14.0"
+version = "1.15.0"
 
     [deps.BandedMatrices.extensions]
     BandedMatricesSparseArraysExt = "SparseArrays"
@@ -716,10 +716,10 @@ version = "1.9.1"
 
 [[deps.DiffEqBase]]
 deps = ["ArrayInterface", "BracketingNonlinearSolve", "DocStringExtensions", "FastBroadcast", "FastClosures", "FastPower", "FunctionWrappers", "FunctionWrappersWrappers", "LinearAlgebra", "Logging", "Markdown", "MuladdMacro", "PrecompileTools", "Printf", "RecursiveArrayTools", "Reexport", "RespecializeParams", "SciMLBase", "SciMLLogging", "SciMLOperators", "SciMLStructures", "Setfield", "StaticArraysCore", "SymbolicIndexingInterface", "TruncatedStacktraces"]
-git-tree-sha1 = "f0887c258939a176f2e15bc3f73089f2833332ac"
+git-tree-sha1 = "822f12e7090b9a9df2c4da6346e5200f360a887e"
 registries = "General"
 uuid = "2b5f629d-d688-5b77-993f-72d75c75574e"
-version = "7.23.0"
+version = "7.23.1"
 
     [deps.DiffEqBase.extensions]
     DiffEqBaseCUDAExt = "CUDA"
@@ -917,7 +917,7 @@ uuid = "7c1d4256-1411-5781-91ec-d7bc3513ac07"
 version = "0.6.8"
 
 [[deps.Dynamics]]
-deps = ["Agents", "CairoMakie", "CellularAutomata", "DynamicPolynomials", "Groebner", "LinearAlgebra"]
+deps = ["Agents", "Base64", "CairoMakie", "CellularAutomata", "DynamicPolynomials", "Groebner", "LinearAlgebra"]
 path = "julia/Dynamics"
 uuid = "8794b347-c5fc-493a-89ba-0a064f987dbe"
 version = "0.1.0"
@@ -948,10 +948,10 @@ weakdeps = ["Adapt", "ChainRulesCore"]
 
 [[deps.ExactPredicates]]
 deps = ["IntervalArithmetic", "Random", "StaticArrays"]
-git-tree-sha1 = "83231673ea4d3d6008ac74dc5079e77ab2209d8f"
+git-tree-sha1 = "2224eaa9f258af75efecd184242a745db6425a43"
 registries = "General"
 uuid = "429591f6-91af-11e9-00e2-59fbe8cec110"
-version = "2.2.9"
+version = "2.3.0"
 
 [[deps.Expat_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
@@ -1001,10 +1001,10 @@ version = "301.600.1+0"
 
 [[deps.FastBroadcast]]
 deps = ["ArrayInterface", "LinearAlgebra", "PrecompileTools"]
-git-tree-sha1 = "093bf5e9ea63b36032240033ec2f149088fc0926"
+git-tree-sha1 = "3718c5f08f0e328bb23a5d69fc9d7a07e1fbf7d3"
 registries = "General"
 uuid = "7034ab61-46d4-4ed7-9d0f-46aef9175898"
-version = "1.5.1"
+version = "1.5.2"
 
     [deps.FastBroadcast.extensions]
     FastBroadcastPolyesterExt = "Polyester"
@@ -1195,10 +1195,10 @@ version = "1.3.7"
 
 [[deps.ForwardDiff]]
 deps = ["CommonSubexpressions", "DiffResults", "DiffRules", "LinearAlgebra", "LogExpFunctions", "NaNMath", "Preferences", "Printf", "Random", "SpecialFunctions"]
-git-tree-sha1 = "a6fec1fb7a2cebfa203852419f4f7bdd3f9a8b38"
+git-tree-sha1 = "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10"
 registries = "General"
 uuid = "f6369f11-7733-5829-9624-2563aa707210"
-version = "1.5.0"
+version = "1.5.1"
 weakdeps = ["StaticArrays"]
 
     [deps.ForwardDiff.extensions]
@@ -1737,10 +1737,10 @@ version = "2.2.3"
 
 [[deps.LLVM]]
 deps = ["CEnum", "LLVMExtra_jll", "Libdl", "PrecompileTools", "Preferences", "Printf", "ScopedValues", "Unicode"]
-git-tree-sha1 = "f24ddf2a17dbc03897733b912895b9f7ab8ded1b"
+git-tree-sha1 = "5ee31e1fc08bce4da9a6e902f69294365759b3e9"
 registries = "General"
 uuid = "929cbde3-209d-540e-8aea-75f648917ca0"
-version = "10.8.3"
+version = "10.10.0"
 
     [deps.LLVM.extensions]
     BFloat16sExt = "BFloat16s"
@@ -1751,10 +1751,10 @@ version = "10.8.3"
 
 [[deps.LLVMExtra_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl", "TOML"]
-git-tree-sha1 = "3fb7b7a73ff49f9c3820b536949c5bdaf7b807da"
+git-tree-sha1 = "3947838924cb6298caf1998fadf052583e1cb622"
 registries = "General"
 uuid = "dad2f222-ce93-54a1-a47d-0025e8a3acab"
-version = "0.0.61+0"
+version = "0.0.62+0"
 
 [[deps.LLVMOpenMP_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
@@ -1795,7 +1795,7 @@ version = "1.0.0"
 [[deps.LibCURL_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "LibSSH2_jll", "Libdl", "OpenSSL_jll", "Zlib_jll", "Zstd_jll", "nghttp2_jll"]
 uuid = "deac9b47-8bc7-5906-a0fe-35ac56dc84c0"
-version = "8.22.0+0"
+version = "8.23.0+0"
 
 [[deps.LibGit2]]
 deps = ["LibGit2_jll", "NetworkOptions", "Printf", "SHA"]
@@ -2183,7 +2183,7 @@ version = "0.3.13"
 
 [[deps.MozillaCACerts_jll]]
 uuid = "14a3606d-f60d-562e-9121-12d972cd8159"
-version = "2026.11.5"
+version = "2026.12.3"
 
 [[deps.MuladdMacro]]
 deps = ["PrecompileTools"]
@@ -2336,10 +2336,10 @@ weakdeps = ["ForwardDiff"]
     NonlinearSolveSpectralMethodsForwardDiffExt = "ForwardDiff"
 
 [[deps.Observables]]
-git-tree-sha1 = "7438a59546cf62428fc9d1bc94729146d37a7225"
+git-tree-sha1 = "551d007e8d27a8e08387f19b3a9a8631a58c7b71"
 registries = "General"
 uuid = "510215fc-4207-5dde-b226-833fc4488ee2"
-version = "0.5.5"
+version = "0.5.7"
 
 [[deps.OffsetArrays]]
 git-tree-sha1 = "750d0f2b5aac238d50dfee5f7a44fae3175a3305"
@@ -2413,7 +2413,7 @@ version = "0.8.7+0"
 [[deps.OpenSSL_jll]]
 deps = ["Artifacts", "Libdl"]
 uuid = "458c3c95-2e84-50aa-8efc-19380b2a3a95"
-version = "3.5.8+0"
+version = "3.5.10+0"
 
 [[deps.OpenSpecFun_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "JLLWrappers", "Libdl"]
@@ -2506,10 +2506,10 @@ version = "2.4.2"
 
 [[deps.OrdinaryDiffEqSDIRK]]
 deps = ["ADTypes", "CommonSolve", "ConstructionBase", "DiffEqBase", "FastBroadcast", "LinearAlgebra", "MacroTools", "MuladdMacro", "OrdinaryDiffEqCore", "OrdinaryDiffEqDifferentiation", "OrdinaryDiffEqNonlinearSolve", "PrecompileTools", "Preferences", "RecursiveArrayTools", "Reexport", "SciMLBase", "TruncatedStacktraces"]
-git-tree-sha1 = "11611afd168ac6c064daff12e6abed1e10cca73a"
+git-tree-sha1 = "7a560e5f63b27f360540bf43ed68fd78c726d734"
 registries = "General"
 uuid = "2d112036-d095-4a1e-ab9a-08536f3ecdbf"
-version = "2.9.9"
+version = "2.9.10"
 
 [[deps.OrdinaryDiffEqTsit5]]
 deps = ["CommonSolve", "DiffEqBase", "FastBroadcast", "LinearAlgebra", "MuladdMacro", "OrdinaryDiffEqCore", "PrecompileTools", "Preferences", "RecursiveArrayTools", "Reexport", "SciMLBase", "TruncatedStacktraces"]
@@ -2528,7 +2528,7 @@ version = "2.4.2"
 [[deps.PCRE2_jll]]
 deps = ["Artifacts", "Libdl"]
 uuid = "efcefdf7-47ab-520b-bdef-62a2eaa19f15"
-version = "10.47.0+0"
+version = "10.49.1+0"
 
 [[deps.PDMats]]
 deps = ["LinearAlgebra", "SparseArrays", "SuiteSparse"]
@@ -3116,10 +3116,10 @@ version = "1.2.0"
 
 [[deps.ShaderAbstractions]]
 deps = ["ColorTypes", "FixedPointNumbers", "GeometryBasics", "LinearAlgebra", "Observables", "StaticArrays"]
-git-tree-sha1 = "57aa595158717ef165e6f5ab639fe2e3178c0a2b"
+git-tree-sha1 = "abc9b6d2b0f87775335cb901ef8068073832cd5c"
 registries = "General"
 uuid = "65257c39-d410-5151-9873-9b3e5be5013e"
-version = "0.5.1"
+version = "0.5.2"
 
 [[deps.SharedArrays]]
 deps = ["Distributed", "Mmap", "Random", "Serialization"]
@@ -3372,10 +3372,10 @@ version = "0.6.1"
 
 [[deps.StructArrays]]
 deps = ["ConstructionBase", "DataAPI", "Tables"]
-git-tree-sha1 = "4daaddbe37aa80b4551bf7c56adf53e7cfcdf35a"
+git-tree-sha1 = "991e1707f2480103934b68046f0f6d826b744e7e"
 registries = "General"
 uuid = "09ab397b-f2b6-538f-b94a-2f83cf4a842a"
-version = "0.7.4"
+version = "0.7.5"
 
     [deps.StructArrays.extensions]
     AdaptExt = "Adapt"
@@ -3757,12 +3757,12 @@ version = "1.6.0+0"
 [[deps.Zlib_jll]]
 deps = ["Libdl"]
 uuid = "83775a58-1f1d-513f-b197-d71354ab007a"
-version = "1.3.2+0"
+version = "1.4.0+0"
 
 [[deps.Zstd_jll]]
 deps = ["CompilerSupportLibraries_jll", "Libdl"]
 uuid = "3161d3a3-bdf6-5164-811a-617609db77b4"
-version = "1.5.7+1"
+version = "1.6.0+1"
 
 [[deps.isoband_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]

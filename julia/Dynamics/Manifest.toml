@@ -1,8 +1,8 @@
 # This file is machine-generated - editing it directly is not advised
 
-julia_version = "1.13.4"
+julia_version = "1.13.5"
 manifest_format = "2.1"
-project_hash = "0cb6cd6935c8e194722a1c01668709203f95b326"
+project_hash = "1eead1ea12cb3063d4b6efc396076477c642711a"
 
 [[deps.AbstractAlgebra]]
 deps = ["Compat", "LinearAlgebra", "MacroTools", "PrecompileTools", "Preferences", "Random", "RandomExtensions"]
@@ -564,7 +564,7 @@ uuid = "7c1d4256-1411-5781-91ec-d7bc3513ac07"
 version = "0.6.8"
 
 [[deps.Dynamics]]
-deps = ["Agents", "CairoMakie", "CellularAutomata", "DynamicPolynomials", "Groebner", "LinearAlgebra"]
+deps = ["Agents", "Base64", "CairoMakie", "CellularAutomata", "DynamicPolynomials", "Groebner", "LinearAlgebra"]
 path = "."
 uuid = "8794b347-c5fc-493a-89ba-0a064f987dbe"
 version = "0.1.0"
