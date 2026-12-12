@@ -1,4 +1,4 @@
-# 初等细胞自动机的邻域类型示意：一维半径 1、半径 2，二维 von Neumann 与 Moore 邻域。
+# 初等元胞自动机的邻域类型示意：一维半径 1、半径 2，二维 von Neumann 与 Moore 邻域。
 # 中心细胞染深红，半径 1 的邻居浅蓝，半径 2 的外环更淡；被更新细胞只读这些格。
 # 二维面板的染色格直接取自 CellularAutomata.neighborhood_offsets，与演化核同一来源。
 # 运行（仓库根目录）：julia --project julia/ch17_ca_neighborhood.jl
@@ -26,7 +26,7 @@ function frame!(grid, r, c, xlims, ylims)
     hidespines!(ax)
     xlims!(ax, xlims...)
     ylims!(ax, ylims...)
-    Label(grid[r, c, TopLeft()]; text="(" * LABELS[r * 2 - 2 + c] * ")",
+    Label(grid[r, c, TopLeft()]; text="(" * LABELS[r*2-2+c] * ")",
         fontsize=14, font=:bold, tellwidth=false, tellheight=false,
         padding=(4, 0, 0, 2))
     return ax

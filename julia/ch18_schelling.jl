@@ -44,10 +44,10 @@ function schelling_step!(a, model)
 end
 
 function initialize(; min_to_be_happy::Integer=3, grid=GRID, nagents::Integer=NAG,
-        seed::Integer=SEED, metric::Symbol=:chebyshev)
+    seed::Integer=SEED, metric::Symbol=:chebyshev)
     space = GridSpaceSingle(grid; periodic=false, metric)
     model = StandardABM(House, space;
-        agent_step! = schelling_step!,
+        (agent_step!)=schelling_step!,
         properties=Dict(:min_to_be_happy => min_to_be_happy, :moves => 0),
         rng=Xoshiro(seed), container=Vector,
         scheduler=Schedulers.Randomly())
@@ -127,8 +127,8 @@ function main()
     book_theme!()
     println("── 谢林分离模型（Agents.jl 版）──")
     println("城市 $(GRID[1])×$(GRID[2])，主体 $(NAG)（空房 10%），非周期边界，邻域 = GridSpaceSingle(metric=:chebyshev, r=1) 即 Moore")
-    curves = Dict{Int, Vector{Float64}}()
-    nsteps = Dict{Int, Int}()
+    curves = Dict{Int,Vector{Float64}}()
+    nsteps = Dict{Int,Int}()
     for m in 1:4
         mod = initialize(min_to_be_happy=m)
         h0 = homophily(mod)
@@ -140,7 +140,7 @@ function main()
         @printf "      群落数 %d，最大群落占 %.3f；最后一步满意者 %d / %d\n" cl[1] cl[2] happy[end] NAG
     end
     println("── 只换邻域距离：metric=:manhattan（r=1 即 von Neumann 四邻居，其余全同）──")
-    mcurves = Dict{Int, Vector{Float64}}()
+    mcurves = Dict{Int,Vector{Float64}}()
     for m in (1, 2)
         mod = initialize(min_to_be_happy=m; metric=:manhattan)
         h0 = homophily(mod)
@@ -151,7 +151,7 @@ function main()
     println("── 收敛最后几步（m=3）：每步都重算全体情绪，满意者单调上升到满 ──")
     mod3 = initialize(min_to_be_happy=3)
     _, hv3, happy3, _ = evolve(mod3)
-    for k in max(1, length(happy3) - 5):length(happy3)
+    for k in max(1, length(happy3)-5):length(happy3)
         @printf "  第 %3d 步：满意 %5d / %d，h = %.4f\n" k-1 happy3[k] NAG hv3[k]
     end
 
@@ -167,7 +167,7 @@ function main()
     ax3 = Axis(fig[1, 3]; title="homophily vs steps", xlabel="steps", ylabel=L"h")
     for m in 1:4
         n = length(curves[m])
-        pl = lines!(ax3, 0:n-1, curves[m]; label="m = $m", linewidth=1.3)
+        pl = lines!(ax3, 0:(n-1), curves[m]; label="m = $m", linewidth=1.3)
         n < MAXSTEPS && lines!(ax3, (n-1):MAXSTEPS, fill(curves[m][end], MAXSTEPS-n+2);
             linewidth=0.9, linestyle=:dot, color=pl.color[])
     end
@@ -177,7 +177,7 @@ function main()
         ylabel=L"h")
     for m in (1, 2)
         n = length(mcurves[m])
-        pl = lines!(ax4, 0:n-1, mcurves[m]; label="m = $m", linewidth=1.3)
+        pl = lines!(ax4, 0:(n-1), mcurves[m]; label="m = $m", linewidth=1.3)
         n < MAXSTEPS && lines!(ax4, (n-1):MAXSTEPS, fill(mcurves[m][end], MAXSTEPS-n+2);
             linewidth=0.9, linestyle=:dot, color=pl.color[])
     end
@@ -186,7 +186,7 @@ function main()
 
     out = Dynamics.save(fig, NAME)
     println("图已保存：", out)
-    println("提示：一步 = 全体主体各被随机顺序激活一次；这与细胞自动机的同步拍不同——调度轮是同步的，逐主体的搬家与随机空位选取是异步的")
+    println("提示：一步 = 全体主体各被随机顺序激活一次；这与元胞自动机的同步拍不同——调度轮是同步的，逐主体的搬家与随机空位选取是异步的")
     return nothing
 end
 

@@ -1,4 +1,4 @@
-# 一维细胞自动机的四种边界处理：周期、固定、绝热、反射。
+# 一维元胞自动机的四种边界处理：周期、固定、绝热、反射。
 # 实线格为内部 12 格（深灰 = 活，白 = 死），两端虚线格是边界外的“虚拟邻居”，
 # 蓝色箭头指出该虚拟邻居的状态来自哪一格；固定边界的虚拟格恒取常量 0。
 # 周期、固定、反射三面板的虚拟格状态不手写，而由 CellularAutomata 单步结果反推：
@@ -61,7 +61,7 @@ function frame!(grid, r, c)
     hidespines!(ax)
     xlims!(ax, -0.7, N + 1.7)
     ylims!(ax, -0.35, 2.35)
-    Label(grid[r, c, TopLeft()]; text="(" * LABELS[r * 2 - 2 + c] * ")",
+    Label(grid[r, c, TopLeft()]; text="(" * LABELS[r*2-2+c] * ")",
         fontsize=14, font=:bold, tellwidth=false, tellheight=false,
         padding=(4, 0, 0, 2))
     return ax
@@ -88,17 +88,20 @@ function main()
     # b：固定边界——边界外一律取常量 0
     axb = frame!(grid, 1, 2)
     strip!(axb, ghosts(ConstantBoundary(0))...)
-    zero_label!(axb, 0); zero_label!(axb, N + 1)
+    zero_label!(axb, 0)
+    zero_label!(axb, N + 1)
 
     # c：绝热边界——虚拟邻居复制最近的边界格（包内无此取法，按定义给出）
     axc = frame!(grid, 2, 1)
     strip!(axc, S[1], S[N])
-    link!(axc, 1, 0); link!(axc, N, N + 1)
+    link!(axc, 1, 0)
+    link!(axc, N, N + 1)
 
     # d：反射边界——虚拟邻居取镜像，即第二格的复制
     axd = frame!(grid, 2, 2)
     strip!(axd, ghosts(Reflecting())...)
-    link!(axd, 2, 0); link!(axd, N - 1, N + 1)
+    link!(axd, 2, 0)
+    link!(axd, N - 1, N + 1)
 
     return fig, Dynamics.save(fig, "ca-boundary")
 end

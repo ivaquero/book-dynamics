@@ -51,7 +51,7 @@ export book_theme!, figure_path
 export logistic_map, henon, cobweb_points, iterate_map_2d
 export prepare_cobweb_data, compute_henon_lyapunov_exponents
 
-# ── ca：细胞自动机（封装 CellularAutomata.jl）─────────────────────
+# ── ca：元胞自动机（封装 CellularAutomata.jl）─────────────────────
 export DCA, CCA, TCA, Life
 export Periodic, Reflecting, ConstantBoundary
 export Moore, VonNeumann

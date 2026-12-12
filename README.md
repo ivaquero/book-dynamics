@@ -1,6 +1,6 @@
 # 动力系统入门
 
-一本面向高年级本科生与低年级研究生的进阶教材，以 Typst 排版。全书 18 章 + 5 附录，讨论非线性动力系统的定性方法：平面系统、相图与稳定性、分岔、极限环数目、混沌、时滞、控制、从连续模型到数值结果的完整链路，以及第 17–18 章的复杂性专题（细胞自动机与临界现象、多主体建模）；附录 D 把博弈论与社会科学建模写成向量场，供正文各章取用，附录 E 是一篇关于"复杂性"这一观念来源的短文，不设习题与代码。
+一本面向高年级本科生与低年级研究生的进阶教材，以 Typst 排版。全书 18 章 + 5 附录，讨论非线性动力系统的定性方法：平面系统、相图与稳定性、分岔、极限环数目、混沌、时滞、控制、从连续模型到数值结果的完整链路，以及第 17–18 章的复杂性专题（元胞自动机与临界现象、多主体建模）；附录 D 把博弈论与社会科学建模写成向量场，供正文各章取用，附录 E 是一篇关于"复杂性"这一观念来源的短文，不设习题与代码。
 
 本书是在既有材料基础上的大幅重写与扩充，不是译本。前言列出四处重点：极限环数目（第 7 章，Hilbert 第十六问题后半问）、复平面迭代（第 11 章，Julia 集与 Mandelbrot 集）、控制视角（第 12 章时滞与第 14 章 OGY / Pyragas 反馈）、数值环节（第 16 章，从插值误差到常微分方程数值解）。前言还给出四组主题的划分、章节依赖关系与两套学时建议（本科选修 48 学时、研究生学位课 64 学时）。每章有导语与本章小结，习题分基础、进阶、挑战三档。
 
@@ -24,7 +24,7 @@ typst compile --root . slides/lagrange.typ slides/lagrange.pdf
 
 ## 配套代码
 
-`julia/chXX_*.jl` 是各章绘图与数值实验脚本（共 96 个），`julia/Dynamics/` 是跨章共享的模型、积分器与绘图工具（含 `systems.jl`、`integrators.jl`、`plotting.jl`、`style.jl`、`ca.jl` 等模块；细胞自动机的演化核复用 `CellularAutomata.jl`，`ca.jl` 只做输出形状与记号封装；第 18 章的多主体仿真复用 `Agents.jl`，空间、邻居索引、调度与迁移都由该包承担）。依赖声明在 `Project.toml`（BifurcationKit、CairoMakie、DifferentialEquations、Symbolics、DynamicPolynomials、Groebner、Agents 等），要求 Julia 1.10+（CI 使用 1.13，`Manifest.toml` 锁定 1.13.4）。
+`julia/chXX_*.jl` 是各章绘图与数值实验脚本（共 96 个），`julia/Dynamics/` 是跨章共享的模型、积分器与绘图工具（含 `systems.jl`、`integrators.jl`、`plotting.jl`、`style.jl`、`ca.jl` 等模块；元胞自动机的演化核复用 `CellularAutomata.jl`，`ca.jl` 只做输出形状与记号封装；第 18 章的多主体仿真复用 `Agents.jl`，空间、邻居索引、调度与迁移都由该包承担）。依赖声明在 `Project.toml`（BifurcationKit、CairoMakie、DifferentialEquations、Symbolics、DynamicPolynomials、Groebner、Agents 等），要求 Julia 1.10+（CI 使用 1.13，`Manifest.toml` 锁定 1.13.4）。
 
 从仓库根目录运行单个脚本：
 
@@ -55,7 +55,7 @@ julia --project=julia/Dynamics -e 'using Pkg; Pkg.test()'
 ```text
 dynamics.typ          全书入口与章计数器
 00-前言.typ           定位、主题分组、章节依赖与两套学时建议
-01–18-*.typ           正文（第 11 章含分形与维数一节，第 17–18 章为复杂性专题：细胞自动机与临界现象、多主体建模）
+01–18-*.typ           正文（第 11 章含分形与维数一节，第 17–18 章为复杂性专题：元胞自动机与临界现象、多主体建模）
 A-E-*.typ           附录：常微分方程 / 自指与可计算性 / 主要符号表 / 博弈论与社会科学建模 / 复杂性观念小史
 slides/lagrange.typ   独立讲义（不进正文）
 lib/lib.typ           版式、编号环境与章末参考文献

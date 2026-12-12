@@ -29,7 +29,7 @@
 #chapter("14-混沌控制.typ")
 #chapter("15-非线性系统.typ")
 #chapter("16-系统仿真.typ")
-#chapter("17-细胞自动机与临界.typ")
+#chapter("17-元胞自动机与临界.typ")
 #chapter("18-多主体建模.typ")
 #chapter("A-常微分方程.typ")
 #chapter("B-自指与可计算性.typ")

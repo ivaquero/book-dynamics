@@ -1,4 +1,4 @@
-# 细胞自动机：对 CellularAutomata.jl 的薄封装
+# 元胞自动机：对 CellularAutomata.jl 的薄封装
 #
 # 演化核（规则表、单步更新、边界条件、邻域形状）一律由 CellularAutomata.jl 提供，
 # 本文件只做三件事：统一本书脚本的输出形状、给出 Wolfram 编号的便捷入口、
@@ -22,7 +22,7 @@ using CellularAutomata
 `scheme`（默认 `Synchronous()`，或 `Stochastic(rate)` 配 `rng`）。
 """
 function ca_evolve(rule::AbstractCellularAutomatonRule, init::AbstractArray, t::Integer;
-        kwargs...)
+    kwargs...)
     t >= 1 || throw(ArgumentError("演化步数须为正，收到 $t"))
     return rollout(rule, init, t - 1; save=true, kwargs...)
 end
@@ -34,7 +34,7 @@ end
 `ca_evolve(DCA(rule; states, radius), init, t; kwargs...)`。
 """
 function ca_evolve(rule::Integer, init::AbstractArray, t::Integer; states::Int=2,
-        radius=1, kwargs...)
+    radius=1, kwargs...)
     return ca_evolve(DCA(rule; states, radius), init, t; kwargs...)
 end
 
@@ -45,7 +45,7 @@ end
 用于展示规则的自相似生长轮廓。
 """
 function ca_seed(rule, n::Integer, t::Integer; x0::Union{Integer,Nothing}=nothing,
-        kwargs...)
+    kwargs...)
     init = zeros(Int, n)
     init[x0 === nothing ? div(n, 2) + 1 : Int(x0)] = 1
     return ca_evolve(rule, init, t; kwargs...)
