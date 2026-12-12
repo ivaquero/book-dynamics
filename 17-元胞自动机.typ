@@ -447,7 +447,7 @@ CA 是把第 9 章的映射搬到格点上：状态集有限、邻域局部、�
 
 本章的规则编号约定、$Λ$ 的经验刻度与范型名词表，参照 Downey 的《Think Complexity》@downeyThinkComplexityExploring2016；正文表述、判据取舍与全部插图另按本书口径重写。
 
-#chapterbib("17-元胞自动机与临界.typ")
+#chapterbib("17-元胞自动机.typ")
 
 = 习题
 <ch17-习题>

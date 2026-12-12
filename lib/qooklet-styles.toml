@@ -1,7 +1,3 @@
-# qooklet 0.7.2 styles.toml 的仓库副本：唯一改动是 [fonts.zh] 的字体链
-# （上游写死 macOS 的 "Kaiti SC"，Windows 应为 KaiTi、Linux CI 应为
-#  fonts-noto-cjk，见 .github/workflows/build.yml 的安装步骤）。
-# 升级 qooklet 时需同步此文件。
 [paper]
 note = "a4"
 booklet = "iso-b5"
