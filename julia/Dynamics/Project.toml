@@ -3,21 +3,23 @@ uuid = "8794b347-c5fc-493a-89ba-0a064f987dbe"
 version = "0.1.0"
 
 [deps]
+Agents = "46ada45e-f475-11e8-01d0-f70cc89e6671"
 CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
 CellularAutomata = "878138dc-5b27-11ea-1a71-cb95d38d6b29"
-LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 DynamicPolynomials = "7c1d4256-1411-5781-91ec-d7bc3513ac07"
 Groebner = "0b43b601-686d-58a3-8a1c-6623616c7cd4"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+
+[compat]
+Agents = "7.1.3"
+CairoMakie = "0.15.17"
+CellularAutomata = "0.1"
+DynamicPolynomials = "0.6.8"
+Groebner = "0.10.12"
+julia = "1.10"
 
 [extras]
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
 test = ["Test"]
-
-[compat]
-CairoMakie = "0.15.17"
-CellularAutomata = "0.1"
-DynamicPolynomials = "0.6.8"
-Groebner = "0.10.12"
-julia = "1.10"

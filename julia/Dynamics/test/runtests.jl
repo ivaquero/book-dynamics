@@ -548,11 +548,24 @@ end
     @test size(ca_seed(90, 5, 1)) == (5, 1)
     @test_throws ArgumentError ca_evolve(30, [0, 1, 0], 0)
 
-    # 单粒初态取第 x0 格，缺省正中；规则 18 自相似三角后进入周期 4
+    # 单粒初态取第 x0 格，缺省正中
     s = ca_seed(90, 5, 2; x0=1)
     @test s[:, 1] == [1, 0, 0, 0, 0] && s[:, 2] == [0, 1, 0, 0, 1]
-    h18 = ca_seed(18, 21, 32)
-    @test h18[:, 32] == h18[:, 28]
+
+    # 规则 18 的严格自相似：活格数 y(t) = 2^s₂(t-1)（图案未触环边界时成立），
+    # 故 y(2i) = 2y(i)，前 2^k 行累计活格 S(2^k) = 3^k。n=129 时 t ≤ 65 内有效，
+    # 再晚图案与自身平移叠合，等式失效——这正说明环上"无周期"只是有限窗口的结论。
+    h18 = ca_seed(18, 129, 33; x0=65)
+    y18 = [count(!iszero, h18[:, t]) for t in 1:33]
+    s2(m) = count(==(1), digits(m; base=2))
+    @test all(y18 .== 2 .^ s2.(0:32))
+    @test all(y18[2i] == 2y18[i] for i in 1:16)
+    @test all(sum(y18[1:2^k]) == 3^k for k in 1:5)
+
+    # 规则 90 在 GF(2) 上线性，倍时刻构型退化为初态的两个平移之和
+    seed90 = [1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0]
+    h90 = ca_evolve(90, seed90, 5)
+    @test h90[:, 5] == xor.(circshift(seed90, 4), circshift(seed90, -4))
 
     # 规则 184：自由车流在周期边界下整体右移一格
     @test next_state(DCA(184), [1, 0, 1, 0, 0, 0]; boundary=Periodic()) == [0, 1, 0, 1, 0, 0]

@@ -1,6 +1,6 @@
 # 动力系统入门
 
-一本面向高年级本科生与低年级研究生的进阶教材，以 Typst 排版。全书 17 章 + 3 附录，讨论非线性动力系统的定性方法：平面系统、相图与稳定性、分岔、极限环数目、混沌、时滞、控制、从连续模型到数值结果的完整链路，以及第 17 章起的复杂性专题（细胞自动机）。
+一本面向高年级本科生与低年级研究生的进阶教材，以 Typst 排版。全书 18 章 + 4 附录，讨论非线性动力系统的定性方法：平面系统、相图与稳定性、分岔、极限环数目、混沌、时滞、控制、从连续模型到数值结果的完整链路，以及第 17–18 章的复杂性专题（细胞自动机与临界现象、多主体建模）；附录 D 把博弈论与社会科学建模写成向量场，供正文各章取用。
 
 本书是在既有材料基础上的大幅重写与扩充，不是译本。前言列出四处重点：极限环数目（第 7 章，Hilbert 第十六问题后半问）、复平面迭代（第 11 章，Julia 集与 Mandelbrot 集）、控制视角（第 12 章时滞与第 14 章 OGY / Pyragas 反馈）、数值环节（第 16 章，从插值误差到常微分方程数值解）。前言还给出四组主题的划分、章节依赖关系与两套学时建议（本科选修 48 学时、研究生学位课 64 学时）。每章有导语与本章小结，习题分基础、进阶、挑战三档。
 
@@ -12,7 +12,7 @@
 typst compile --root . dynamics.typ dynamics.pdf
 ```
 
-`dynamics.typ` 是全书入口：封面、两级目录、前言、17 章正文与 3 个附录按此文件顺序装配，并在每章前重置公式、图、表计数器。图、表按章编号，定理、定义、例题与推论只带标签不编号；参考文献按章分散在章末。
+`dynamics.typ` 是全书入口：封面、两级目录、前言、18 章正文与 4 个附录按此文件顺序装配，并在每章前重置公式、图、表计数器。图、表按章编号，定理、定义、例题与推论只带标签不编号；参考文献按章分散在章末。
 
 另有一份独立讲义 `slides/lagrange.typ`（拉格朗日插值在羊群追踪中的应用，18 页），不属于正文，需单独编译：
 
@@ -24,7 +24,7 @@ typst compile --root . slides/lagrange.typ slides/lagrange.pdf
 
 ## 配套代码
 
-`julia/chXX_*.jl` 是各章绘图与数值实验脚本（共 86 个），`julia/Dynamics/` 是跨章共享的模型、积分器与绘图工具（含 `systems.jl`、`integrators.jl`、`plotting.jl`、`style.jl`、`ca.jl` 等模块；细胞自动机的演化核复用 `CellularAutomata.jl`，`ca.jl` 只做输出形状与记号封装）。依赖声明在 `Project.toml`（BifurcationKit、CairoMakie、DifferentialEquations、Symbolics、DynamicPolynomials、Groebner 等），要求 Julia 1.10+（CI 使用 1.13，`Manifest.toml` 锁定 1.13.4）。
+`julia/chXX_*.jl` 是各章绘图与数值实验脚本（共 92 个），`julia/Dynamics/` 是跨章共享的模型、积分器与绘图工具（含 `systems.jl`、`integrators.jl`、`plotting.jl`、`style.jl`、`ca.jl` 等模块；细胞自动机的演化核复用 `CellularAutomata.jl`，`ca.jl` 只做输出形状与记号封装；第 18 章的多主体仿真复用 `Agents.jl`，空间、邻居索引、调度与迁移都由该包承担）。依赖声明在 `Project.toml`（BifurcationKit、CairoMakie、DifferentialEquations、Symbolics、DynamicPolynomials、Groebner、Agents 等），要求 Julia 1.10+（CI 使用 1.13，`Manifest.toml` 锁定 1.13.4）。
 
 从仓库根目录运行单个脚本：
 
@@ -34,7 +34,7 @@ julia --project julia/ch02_lotka_volterra.jl
 
 脚本默认按 `julia/Dynamics/src/style.jl` 的成书样式绘图，并把 SVG 写到 `images/`。章末「配套代码」清单列出该章实际使用的脚本；`chNN` 前缀指主要服务的章节，并非严格一一对应，个别脚本被前后两章共用，以清单为准。
 
-全书 64 幅在用插图中，61 幅可由这些脚本溯源再生，其余 3 幅为历史遗留（图风与成书样式不一致，重制列入后续计划）。`julia/verify_figures.jl` 逐幅核对正文引用与脚本声明：引用了不存在的文件判为致命，在用无源、声明无引用、产物冗余只作提示列出，不阻断：
+全书 70 幅在用插图中，67 幅可由这些脚本溯源再生，其余 3 幅为历史遗留（图风与成书样式不一致，重制列入后续计划）。`julia/verify_figures.jl` 逐幅核对正文引用与脚本声明：引用了不存在的文件判为致命，在用无源、声明无引用、产物冗余只作提示列出，不阻断：
 
 ```bash
 julia --project=julia/Dynamics julia/verify_figures.jl
@@ -55,8 +55,8 @@ julia --project=julia/Dynamics -e 'using Pkg; Pkg.test()'
 ```text
 dynamics.typ          全书入口与章计数器
 00-前言.typ           定位、主题分组、章节依赖与两套学时建议
-01–17-*.typ           正文（第 17 章为复杂性专题起点：细胞自动机）
-A/B/C-*.typ           附录：常微分方程 / 自指与可计算性 / 主要符号表
+01–18-*.typ           正文（第 17–18 章为复杂性专题：细胞自动机与临界现象、多主体建模）
+A/B/C/D-*.typ        附录：常微分方程 / 自指与可计算性 / 主要符号表 / 博弈论与社会科学建模
 slides/lagrange.typ   独立讲义（不进正文）
 lib/lib.typ           版式、编号环境与章末参考文献
 lib/dynam.bib         参考文献
