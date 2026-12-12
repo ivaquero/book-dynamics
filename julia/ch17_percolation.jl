@@ -91,23 +91,6 @@ function panel!(fig, col, p, porous, wet; title)
 end
 
 "像素图直接存 SVG 会把每格画成矩形，故先渲染 PNG，再包一层 base64 的 SVG 外壳。"
-function embed_png_as_svg!(fig; w=FIGSIZE[1] * PX, h=FIGSIZE[2] * PX)
-    png_path = joinpath(tempdir(), "dynam_percolation_$(getpid()).png")
-    CairoMakie.save(png_path, fig; px_per_unit=PX)
-    b64 = base64encode(read(png_path))
-    rm(png_path; force=true)
-    svg = """<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="$w" height="$h" viewBox="0 0 $w $h">
-<image width="$w" height="$h" href="data:image/png;base64,$b64"/>
-</svg>
-"""
-    path = Dynamics.figure_path("ca-percolation"; fmt="svg")
-    open(path, "w") do io
-        write(io, svg)
-    end
-    return path
-end
-
 function main()
     book_theme!()
     rng = MersenneTwister(SEED)
@@ -121,7 +104,7 @@ function main()
         @printf "成图 L=%d  p=%.6f：湿化收敛于 %3d 拍，湿格 %5d/%d = %.4f，左右贯通 = %-5s（与 BFS 逐一相符 = %s）\n" L p steps nf (L*L) nf/(L*L) crosses agree
         panel!(fig, k, p, por, wet; title="p = $(round(p; digits=3))")
     end
-    out = embed_png_as_svg!(fig)
+    out = Dynamics.embed_png_as_svg!(fig, "ca-percolation"; w=FIGSIZE[1]*PX, h=FIGSIZE[2]*PX, px=PX)
     println("图已保存：", out)
 
     # ── 正文用的阈值扫描（BFS 判贯通，样本 400）──

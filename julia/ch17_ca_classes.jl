@@ -46,31 +46,13 @@ function panel!(fig, r, c, rule, cls)
     return ax
 end
 
-function embed_png_as_svg!(fig; w=FIGSIZE[1] * PX, h=FIGSIZE[2] * PX)
-    png_path = joinpath(tempdir(), "dynam_ca_$(getpid()).png")
-    CairoMakie.save(png_path, fig; px_per_unit=PX)
-    b64 = base64encode(read(png_path))
-    rm(png_path; force=true)
-    svg = """<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="$w" height="$h" viewBox="0 0 $w $h">
-<image width="$w" height="$h" href="data:image/png;base64,$b64"/>
-</svg>
-"""
-    # 输出名写成字面量，供 julia/verify_figures.jl 的溯源正则识别
-    path = Dynamics.figure_path("ca-four-classes"; fmt="svg")
-    open(path, "w") do io
-        write(io, svg)
-    end
-    return path
-end
-
 function main()
     book_theme!()
     fig = Figure(size=FIGSIZE)
     for (k, rule) in enumerate(RULES)
         panel!(fig, 1 + (k - 1) ÷ 2, 1 + (k - 1) % 2, rule, CLASS[k])
     end
-    return fig, embed_png_as_svg!(fig)
+    return fig, Dynamics.embed_png_as_svg!(fig, "ca-four-classes"; w=FIGSIZE[1]*PX, h=FIGSIZE[2]*PX, px=PX)
 end
 
 """题注数字的出处：逐格周期分布（判据：末 2p 步以 p 为重复）、末 30 步密度、

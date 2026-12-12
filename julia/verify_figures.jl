@@ -46,6 +46,10 @@ function script_outputs()
         for m in eachmatch(r"""figure_path\(\s*"([^"]+)"((?:\s*;[^)]*)?)""", txt)
             declare(m.captures[1], guess_fmt(m.captures[2]))
         end
+        # Dynamics.embed_png_as_svg!(fig, "name"; ...)（base64 嵌入输出，默认 svg）
+        for m in eachmatch(r"""embed_png_as_svg!\([^,()]+,\s*"([^"]+)"""", txt)
+            declare(m.captures[1], "svg")
+        end
         # 直接以字符串路径保存（如 CairoMakie.save("images/x.png", fig)）
         for m in eachmatch(r"""(?:CairoMakie\.)?save\(\s*\x22((?:[^\x22\\]|\\.)+\.(?:svg|png))\x22"""i, txt)
             p = replace(m.captures[1], "\\" => "/")

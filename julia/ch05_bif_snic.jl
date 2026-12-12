@@ -7,18 +7,6 @@
 using CairoMakie
 using Dynamics
 
-function axis_arrow!(ax, from, to; color = :black, lw = 1.2, head = 0.16)
-    lines!(ax, [from[1], to[1]], [from[2], to[2]]; color, linewidth = lw)
-    dx, dy = to[1] - from[1], to[2] - from[2]
-    L = hypot(dx, dy); ux, uy = dx / L, dy / L
-    ca, sa = cosd(22), sind(22)
-    for s in (+1, -1)
-        wx = to[1] - head * (ux * ca - s * uy * sa)
-        wy = to[2] - head * (uy * ca + s * ux * sa)
-        lines!(ax, [to[1], wx], [to[2], wy]; color, linewidth = lw)
-    end
-end
-
 # 三次 Bézier 采样，返回 (xs, ys)
 function bez(p0, p1, p2, p3, n = 60)
     ts = range(0, 1; length = n)
@@ -64,8 +52,8 @@ function main()
            linestyle = :dash)
 
     # 十字箭头轴
-    axis_arrow!(ax, (0, -2.1), (0, 2.42))
-    axis_arrow!(ax, (-4.5, 0), (4.62, 0))
+    axis_arrow!(ax, (0, -2.1), (0, 2.42); head=0.16)
+    axis_arrow!(ax, (-4.5, 0), (4.62, 0); head=0.16)
     text!(ax, Point2f(-0.32, 2.1); text = "θ", fontsize = 19,
           align = (:right, :bottom))
     text!(ax, Point2f(4.5, -0.2); text = "γ", fontsize = 19,

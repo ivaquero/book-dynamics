@@ -44,8 +44,9 @@ export derivatives, gen_mesh, vector_field!, pillar, pillars!, arrows_param!, ar
 export base_panel!, panel_label!, fhn_nullclines
 export trajectory_arrows!, eigen_ray!
 
-# ── style：成书样式与图片路径 ────────────────────────────────────
+# ── style：成书样式、图片路径与共享绘图辅助 ──────────────────────
 export book_theme!, figure_path
+export embed_png_as_svg!, axis_arrow!
 
 # ── maps：离散映射、蛛网与 Lyapunov ──────────────────────────────
 export logistic_map, henon, cobweb_points, iterate_map_2d

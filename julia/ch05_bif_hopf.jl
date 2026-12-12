@@ -7,18 +7,6 @@
 using CairoMakie
 using Dynamics
 
-function axis_arrow!(ax, from, to; color = :black, lw = 1.2, head = 0.09)
-    lines!(ax, [from[1], to[1]], [from[2], to[2]]; color, linewidth = lw)
-    dx, dy = to[1] - from[1], to[2] - from[2]
-    L = hypot(dx, dy); ux, uy = dx / L, dy / L
-    ca, sa = cosd(22), sind(22)
-    for s in (+1, -1)
-        wx = to[1] - head * (ux * ca - s * uy * sa)
-        wy = to[2] - head * (uy * ca + s * ux * sa)
-        lines!(ax, [to[1], wx], [to[2], wy]; color, linewidth = lw)
-    end
-end
-
 function draw_panel!(fig, col; neg_style, pos_style, branch_ls)
     ax = Axis(fig[1, col]; limits = ((-0.78, 1.32), (-0.62, 1.45)))
     hidedecorations!(ax)
