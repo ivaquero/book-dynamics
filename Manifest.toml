@@ -917,7 +917,7 @@ uuid = "7c1d4256-1411-5781-91ec-d7bc3513ac07"
 version = "0.6.8"
 
 [[deps.Dynamics]]
-deps = ["Agents", "Base64", "CairoMakie", "CellularAutomata", "DynamicPolynomials", "Groebner", "LinearAlgebra"]
+deps = ["Agents", "Base64", "CairoMakie", "CellularAutomata", "DynamicPolynomials", "Groebner", "LinearAlgebra", "Random"]
 path = "julia/Dynamics"
 uuid = "8794b347-c5fc-493a-89ba-0a064f987dbe"
 version = "0.1.0"

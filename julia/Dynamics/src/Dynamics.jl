@@ -8,17 +8,18 @@ Dynamics —— 《动力系统入门》配套 Julia 包。
 - 教学性积分器（euler 系列）手写保留，不代理给微分方程库；
 - 绘图原语基于 CairoMakie，`book_theme!()` 复刻 matplotlib 侧的成书样式。
 
-模块状态：systems / integrators / plotting / style / maps / ca / bifurcations / fractals / symbolic 均已就位。
+模块状态：systems / integrators / plotting / style / maps / ca / bifurcations / fractals / physics / symbolic 均已就位。
 
 导出面按实现模块分节列在文件下半部，可与 `include` 顺序一一对照：连续系统右端
 (systems)、积分器 (integrators)、绘图原语 (plotting)、成书样式与图片输出 (style)、
 离散映射 (maps)、元胞自动机 (ca)、分岔工具 (bifurcations)、分形 (fractals)、
-符号计算 (symbolic)。章节脚本统一 `using Dynamics`，故维持单一扁平导出面；
+物理模型 (physics)、符号计算 (symbolic)。章节脚本统一 `using Dynamics`，故维持单一扁平导出面；
 按主题定位 API 时先看对应分节，再到同名源文件查实现。
 """
 module Dynamics
 
 using LinearAlgebra
+using Random
 using CairoMakie
 
 # 导出表按实现模块分节，与下方 include 顺序一一对应；新增符号请归入所属分节。
@@ -33,6 +34,7 @@ include("maps.jl")
 include("ca.jl")
 include("bifurcations.jl")
 include("fractals.jl")
+include("physics.jl")
 include("symbolic.jl")
 
 # ── systems：连续系统右端函数与默认参数 ──────────────────────────
@@ -69,8 +71,12 @@ export ca_evolve, ca_seed, ca_lambda
 export logistic, budworm, hopf, snic, opinion, lac, allee, stability
 export bisect, number_track, track_in_3D, cubic_real_roots, lambertw0
 
-# ── fractals：复平面迭代集 ───────────────────────────────────────
-export complex_set, julia_set
+# ── fractals：复平面迭代集与分形构造 ────────────────────────────
+export complex_set, julia_set, koch_cmds, turtle_walk, snowflake_cmds
+export sierpinski_squares, sierpinski_triangles, barnsley_fern, general_dim_curves
+
+# ── physics：Ising 格点与 Wolff 簇更新 ───────────────────────────
+export ising_grid, wolff_step!, ising_wolff_history
 
 # ── symbolic：符号/多项式工具与 Python 打印格式 ──────────────────
 export first_order_difference, second_order_linear_closed_form, tent_map_rational

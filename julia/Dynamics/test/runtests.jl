@@ -3,6 +3,7 @@ using Dynamics
 using CairoMakie
 using DynamicPolynomials
 using LinearAlgebra
+using Random
 
 include("contract.jl")
 
@@ -17,4 +18,5 @@ include("basics.jl")
 include("contracts.jl")
 include("api.jl")
 include("ca.jl")
+include("repro.jl")
 include("coverage.jl")

@@ -553,7 +553,7 @@ Julia 集与 Mandelbrot 集是同一迭代在两个空间中的投影。对固�
 
 = 配套代码
 
-本章 Julia 集与 Mandelbrot 集的数值图像由以下脚本生成（脚本沿用原书编号 `ch12`）；分形与维数一节由后三个脚本生成：
+本章 Julia 集与 Mandelbrot 集的数值图像由以下脚本生成（脚本沿用原书编号 `ch12`）；分形与维数一节由后三个脚本生成，末六个脚本另给出 Koch 曲线与雪花、谢尔宾斯基方格与三角、Barnsley 蕨及多重分形三谱的独立画法：
 
 #companion(
   "julia/ch11_set_julia.jl",
@@ -562,4 +562,10 @@ Julia 集与 Mandelbrot 集是同一迭代在两个空间中的投影。对固�
   "julia/ch11_cantor_koch.jl",
   "julia/ch11_chaos_game.jl",
   "julia/ch11_multifractal.jl",
+  "julia/ch11_fern_ifs.jl",
+  "julia/ch11_general_dim.jl",
+  "julia/ch11_koch_curve.jl",
+  "julia/ch11_koch_flake.jl",
+  "julia/ch11_sierpinski_square.jl",
+  "julia/ch11_sierpinski_triangle.jl",
 )

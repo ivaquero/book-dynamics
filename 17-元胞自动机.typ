@@ -479,4 +479,5 @@ CA 是把第 9 章的映射搬到格点上：状态集有限、邻域局部、�
   "julia/ch17_percolation.jl",
   "julia/ch17_sandpile.jl",
   "julia/ch17_ising.jl",
+  "julia/ch17_ising_wolff.jl",
 )
