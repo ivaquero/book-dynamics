@@ -1,6 +1,10 @@
 # 图文溯源预检：校验正文 image() 引用与 julia/*.jl 输出之间的双向映射。
 # 运行（仓库根目录）：julia --project=julia/Dynamics julia/verify_figures.jl
 # 退出码：存在 FAIL 级问题时为 1，否则 0（WARN 不影响）。
+#
+# 图分三类：正文 image() 引用的图、正文 #companion 清单脚本产出的配图（仅作
+# 代码清单配图，不进正文，属预期）、既无引用也不在 companion 清单的孤儿图。
+# 后者才报 WARN，避免把有意不入正文的配套图误判为孤儿。
 
 const ROOT = normpath(joinpath(@__DIR__, ".."))
 const IMGDIR = "images"
@@ -19,6 +23,24 @@ function typ_refs()
         end
     end
     return refs
+end
+
+# ---------- 收集正文 companion 脚本清单 ----------
+function companion_scripts()
+    scripts = Set{String}()
+    for f in sort(filter(e -> endswith(e, ".typ"), readdir(ROOT)))
+        txt = try
+            read(joinpath(ROOT, f), String)
+        catch
+            continue
+        end
+        for m in eachmatch(r"#companion\(\s*(.*?)\s*\)"s, txt)
+            for s in eachmatch(r"\x22(julia/[^\x22]+\.jl)\x22", m.captures[1])
+                push!(scripts, s.captures[1])
+            end
+        end
+    end
+    return scripts
 end
 
 # ---------- 收集脚本声明的输出 ----------
@@ -63,6 +85,7 @@ end
 function main()
     refs = typ_refs()
     outs = script_outputs()
+    companion = companion_scripts()
     fails = String[]
 
     # 1) 引用完整性（FAIL）
@@ -77,20 +100,28 @@ function main()
 
     # 2) 有引用但无脚本产图（WARN，即"历史遗留图"）
     unlinked = sort([p for (p, _) in refs if !haskey(outs, p)])
-    # 3) 有脚本产图但正文无引用（WARN，孤儿输出）
-    orphans = sort([p for (p, _) in outs if !haskey(refs, p) && isfile(joinpath(ROOT, p))])
+    # 3) 有脚本产图但正文无引用，按是否列入 companion 清单拆成两类
+    unrefed = [p for (p, _) in outs if !haskey(refs, p) && isfile(joinpath(ROOT, p))]
+    in_companion = p -> all(s -> s in companion, outs[p])
+    companion_only = sort(filter(in_companion, unrefed))  # 配套代码配图，预期行为
+    orphans = sort(filter(p -> !in_companion(p), unrefed))  # 真孤儿，WARN
     # 4) 有脚本声明但产物不在盘上（WARN，未运行或已清理）
     notmade = sort([p for (p, _) in outs if !isfile(joinpath(ROOT, p))])
 
     println("== 图文溯源预检 ==")
     println("正文引用图片：$(length(refs)) 幅；脚本声明输出：$(length(outs)) 个")
     println("匹配（有引用且有源）：$(length(refs) - length(unlinked))")
+    println("正文 companion 脚本：$(length(companion)) 个")
     if !isempty(unlinked)
         println("\n[无脚本的在用图] $(length(unlinked)) 幅（历史遗留）：")
         foreach(p -> println("  - $p"), unlinked)
     end
+    if !isempty(companion_only)
+        println("\n[配套代码配图] $(length(companion_only)) 幅（companion 脚本产出，按设计不入正文）：")
+        foreach(p -> println("  - $p  ← " * join(unique(outs[p]), ", ")), companion_only)
+    end
     if !isempty(orphans)
-        println("\n[有脚本但正文未引用] $(length(orphans)) 个：")
+        println("\n[孤儿输出：正文无引用且脚本不在 companion 清单] $(length(orphans)) 个：")
         foreach(p -> println("  - $p  ← " * join(unique(outs[p]), ", ")), orphans)
     end
     if !isempty(notmade)

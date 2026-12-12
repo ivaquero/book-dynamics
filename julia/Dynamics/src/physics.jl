@@ -1,5 +1,7 @@
 # 物理模型：Ising 格点与 Wolff 簇更新
 
+using Random
+
 """size×size 的随机 ±1 自旋格点。"""
 function ising_grid(size::Integer, rng::AbstractRNG)
     return 2 .* rand(rng, 0:1, size, size) .- 1

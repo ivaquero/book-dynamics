@@ -1,6 +1,12 @@
 # 第 11 章「多重分形」配图：二项测度的 τ(q)、D_q 与 f(α) 三条曲线。
 # 忠实复刻 book-probability/python/fractals.py 的 fractals/general_dim：
 # p1=1/9、p2=8/9、k=500、q∈[-20,20]、τ 取 1000 点、D_q 两段各 100 点。
+#
+# 符号约定警告：本脚本沿用原书的 τ 取正号、以 3 为底对数；本书第 11 章正文用
+# τ 取负号、以 2 为底（τ(0) = −D_0 = −1），两套数值不可直接比较。正文的多重
+# 分形三谱以 ch11_multifractal.jl 与书中数值表为准，本图仅作另一套约定的独立
+# 实现对照。
+#
 # 运行（仓库根目录）：julia --project julia/ch11_general_dim.jl
 # 输出：images/general-dim.svg
 

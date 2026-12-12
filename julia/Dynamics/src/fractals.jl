@@ -1,5 +1,7 @@
 # 分形集合生成器
 
+using Random
+
 """Mandelbrot / Julia 集合的逃逸计数网格，返回 `(X, Y, Q)`。
 """
 function complex_set(num_iter::Integer, n_points::Integer, X0; fractal="Mandelbrot")
@@ -129,7 +131,12 @@ function barnsley_fern(num_points::Integer; seed::Integer=1)
     return xs, ys
 end
 
-"""二项测度的质量指数 τ(q)、广义维数 D_q 与奇异谱 f(α) 曲线。"""
+"""二项测度的质量指数 τ(q)、广义维数 D_q 与奇异谱 f(α) 曲线。
+
+沿用 book-probability 的约定：τ 取正号、以 3 为底对数。本书第 11 章正文用
+τ 取负号、以 2 为底（τ(0) = −D_0 = −1），两套数值不可直接比较；正文数值
+以 `ch11_multifractal.jl` 为准。
+"""
 function general_dim_curves(; p1::Real=1 / 9, p2::Real=8 / 9, k::Integer=500,
     x_min::Real=-20.0, x_max::Real=20.0, tau_num::Integer=1000, dq_num::Integer=100)
     log3 = log(3.0)

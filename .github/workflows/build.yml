@@ -54,11 +54,9 @@ jobs:
       - name: Verify figure provenance
         run: julia --project=julia/Dynamics julia/verify_figures.jl
 
-      # 抽检章节脚本的运行期行为（编译/绘图/Agents），捕获静态溯源与包测试无法发现
-      # 的脚本层回归。仅选仅依赖 Dynamics 包环境的脚本，避免引入根环境的重依赖。
       - name: Smoke test chapter scripts
         run: |
-          for s in ch11_cantor_koch ch18_schelling; do
+          for s in ch11_cantor_koch ch18_schelling ch11_general_dim ch17_ising_wolff; do
             echo "Running $s.jl"
             julia --project=julia/Dynamics "julia/$s.jl" > /dev/null
           done
