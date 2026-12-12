@@ -76,7 +76,7 @@ function bfs_cluster(porous::AbstractMatrix{Int})
 end
 
 function panel!(fig, col, p, porous, wet; title)
-    state = [porous[i, j] == 0 ? 0 : (wet[i, j] == 1 ? 2 : 1) for i in 1:size(porous, 1), j in 1:size(porous, 2)]
+    state = [porous[i, j] == 0 ? 0 : (wet[i, j] == 1 ? 2 : 1) for i in axes(porous, 1), j in axes(porous, 2)]
     ax = Axis(fig[1, col]; aspect=DataAspect(), title=title,
         xgridvisible=false, ygridvisible=false,
         xticklabelsvisible=false, yticklabelsvisible=false,
@@ -158,7 +158,7 @@ function main()
     ls = [2, 4, 8, 16, 32, 64]
     nb = [boxcount(wmask, l) for l in ls]
     @printf "  ℓ = %s\n  N = %s\n" join(ls, ", ") join(nb, ", ")
-    for k in 2:length(ls)
+    for k in axes(ls, 1)[2:end]
         @printf "  ℓ∈[%2d,%2d] 局部斜率 = %.3f\n" ls[k-1] ls[k] log(nb[k-1]/nb[k]) / log(ls[k]/ls[k-1])
     end
     x = log.(1 ./ ls); y = log.(nb)

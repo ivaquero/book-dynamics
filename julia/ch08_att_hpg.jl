@@ -9,7 +9,7 @@ function main()
     book_theme!()
     # 3D：Euler 1000 步，步长 0.1
     traj, = euler_fixed(HPG, [1.0, 0.2, 2.0], NamedTuple(), 0.1, 1000)
-    derivs = [HPG(traj[:, i], 0.0) for i in 1:size(traj, 2)]
+    derivs = [HPG(traj[:, i], 0.0) for i in axes(traj, 2)]
     d = reduce(hcat, derivs)
 
     # 2D：5 个角度 × 外/内半径，共 10 条轨迹

@@ -32,7 +32,7 @@ end
 # ---- 第 n 档网格中被占格子的计数 ----
 function box_counts(X::AbstractMatrix, n::Int)
     k = fill(0, n * n * n)
-    @inbounds for j in 1:size(X, 2)
+    @inbounds for j in axes(X, 2)
         i1 = min(n, max(1, ceil(Int, n * X[1, j])))
         i2 = min(n, max(1, ceil(Int, n * X[2, j])))
         i3 = min(n, max(1, ceil(Int, n * X[3, j])))
@@ -63,9 +63,9 @@ function correlation_integral(X::AbstractMatrix)
         rows = X[:, i0:min(i0 + BLOCK - 1, M)]
         for j0 in 1:4096:M
             cols = X[:, j0:min(j0 + 4096, M)]
-            for a in 1:size(rows, 2)
+            for a in axes(rows, 2)
                 a1 = rows[1, a]; a2 = rows[2, a]; a3 = rows[3, a]
-                for d in 1:size(cols, 2)
+                for d in axes(cols, 2)
                     dx = a1 - cols[1, d]; dy = a2 - cols[2, d]; dz = a3 - cols[3, d]
                     r = sqrt(dx * dx + dy * dy + dz * dz)
                     r >= edges[1] || continue
