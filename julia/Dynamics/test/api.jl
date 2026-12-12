@@ -35,6 +35,7 @@
     @testset "plotting primitives" begin
         fig = Figure(size=(240, 240))
         ax = Axis(fig[1, 1])
+        @test derivatives((1.0, 2.0), (a=1, b=0, c=0, d=-1), 0.0) == [1.0, -2.0]
         @test base_panel!(ax, (1, 0, 0, -1)) === ax
         @test panel_label!(fig, 1, "a") === fig
         X, Y = gen_mesh((-1.0, 1.0, -1.0, 1.0), 3)

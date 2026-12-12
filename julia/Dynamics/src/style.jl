@@ -22,15 +22,15 @@ function book_theme!()
     return nothing
 end
 
-"""返回 `images/<name>.<fmt>` 绝对路径。`chapter` 保留以兼容既有调用。"""
-function figure_path(name; chapter=nothing, fmt="svg")
+"""返回 `images/<name>.<fmt>` 绝对路径。"""
+function figure_path(name; fmt="svg")
     mkpath(IMAGE_DIR)
     return joinpath(IMAGE_DIR, "$name.$fmt")
 end
 
 """保存图片到 `images/`，返回路径。"""
-function save(fig, name; chapter=nothing, fmt="svg")
-    path = figure_path(name; chapter, fmt)
+function save(fig, name; fmt="svg")
+    path = figure_path(name; fmt)
     CairoMakie.save(path, fig)
     return path
 end

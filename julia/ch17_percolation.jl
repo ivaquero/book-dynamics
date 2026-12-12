@@ -156,6 +156,8 @@ function main()
         w2, st, cr = wetify(por2)
         @printf "  p=%.6f：收敛 %4d 拍，湿格占比 %.4f，贯通 %s\n" p st count(==(1), w2)/(128*128) cr
     end
+
+    neighborhood_contrast()
     return nothing
 end
 
@@ -199,7 +201,8 @@ function moore_contrast(n::Int, p::Float64, seed::Int)
     return count(==(1), por), count(==(1), wet), count(==(1), bfs_cluster(por))
 end
 
-function main2()
+"邻域 Moore(1)（含对角、8 连通）的湿化对照，用于说明「邻域即模型」。"
+function neighborhood_contrast()
     println("\n── 邻域对照（L=24，p=0.40，种子 2；同一片多孔介质）──")
     nop, w8, w4 = moore_contrast(24, 0.40, 2)
     @printf "  开格 %d：4 连通（von Neumann 邻域）湿化簇 = %d，8 连通（Moore 邻域）湿化簇 = %d\n" nop w4 w8
@@ -208,4 +211,3 @@ function main2()
 end
 
 main()
-main2()

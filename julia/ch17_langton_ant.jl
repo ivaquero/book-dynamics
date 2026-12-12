@@ -59,11 +59,15 @@ function longest_highway(states::Vector, p::Int; t0min::Int = 3_000)
     return best
 end
 
-states, nblack = run_ant(STEPS)
-t0, nrun, disp = longest_highway(states, PERIOD)
-@printf "Langton 蚂蚁（空白单格起步，%d 步）\n" STEPS
-@printf "  最长平移周期段：自第 %d 步起，连续 %d 拍满足平移关系（覆盖至第 %d 步）\n" t0 nrun (t0 + nrun)
-@printf "  周期长度 = %d 步，每周期净位移 = (%d, %d)，即连续 %d 个完整周期\n" PERIOD disp[1] disp[2] div(nrun, PERIOD)
-@printf "  自第 %d 步至末步按 %d 步计共 %d 个周期；末态位置 = %s，黑格数 = %d\n" t0 PERIOD div(STEPS - t0, PERIOD) states[end] nblack
-@printf "  前 %d 步（约 10^4 量级）为过渡瞬态，无平移周期性\n" t0
-nothing
+function main()
+    states, nblack = run_ant(STEPS)
+    t0, nrun, disp = longest_highway(states, PERIOD)
+    @printf "Langton 蚂蚁（空白单格起步，%d 步）\n" STEPS
+    @printf "  最长平移周期段：自第 %d 步起，连续 %d 拍满足平移关系（覆盖至第 %d 步）\n" t0 nrun (t0 + nrun)
+    @printf "  周期长度 = %d 步，每周期净位移 = (%d, %d)，即连续 %d 个完整周期\n" PERIOD disp[1] disp[2] div(nrun, PERIOD)
+    @printf "  自第 %d 步至末步按 %d 步计共 %d 个周期；末态位置 = %s，黑格数 = %d\n" t0 PERIOD div(STEPS - t0, PERIOD) states[end] nblack
+    @printf "  前 %d 步（约 10^4 量级）为过渡瞬态，无平移周期性\n" t0
+    return nothing
+end
+
+main()
