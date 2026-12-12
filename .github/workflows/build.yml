@@ -21,7 +21,7 @@ jobs:
         run: |
           curl -sL "https://github.com/typst/typst/releases/download/${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz" \
             | tar -xJ
-          echo "$GITHUB_WORKSPACE/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+          sudo install -m 755 typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst
           typst --version
 
       - uses: julia-actions/setup-julia@v2

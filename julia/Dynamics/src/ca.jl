@@ -2,7 +2,7 @@
 #
 # 演化核（规则表、单步更新、边界条件、邻域形状）一律由 CellularAutomata.jl 提供，
 # 本文件只做三件事：统一本书脚本的输出形状、给出 Wolfram 编号的便捷入口、
-# 补一个正文 §λ 法则 需要的查表统计量。
+# 补一个正文 §Langton 蚂蚁与 Λ 法则 需要的查表统计量。
 #
 # 包内约定（与 `maps.jl` 一致）：状态取 0/1（1 为活）；一维 `ca_evolve` 返回
 # `n × t` 矩阵（`M[i, j]` 为第 `i` 格在第 `j` 步的状态），二维规则返回
@@ -54,8 +54,8 @@ end
 """
     ca_lambda(rule::Integer; states=2, radius=1)
 
-Langton 的 λ 参数：查表中不返回背景态（0）的比例，即 `λ = 1 - n_q / s^n`。
-取值越大，规则越倾向产生活细胞、构形越混沌。
+Langton 的 Λ 参数（正文用大写 Λ，函数名保留 `lambda`）：查表中不返回背景态（0）
+的比例，即 `Λ = 1 - n_q / s^n`。取值越大，规则越倾向产生活细胞、构形越混沌。
 """
 function ca_lambda(rule::Integer; states::Int=2, radius=1)
     tab = rule_lookup_table(DCA(rule; states, radius))
