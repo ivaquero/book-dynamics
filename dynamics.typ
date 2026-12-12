@@ -35,3 +35,4 @@
 #chapter("B-自指与可计算性.typ")
 #chapter("C-符号表.typ")
 #chapter("D-博弈论与社会科学建模.typ")
+#chapter("E-复杂性观念小史.typ")

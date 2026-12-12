@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+env:
+  TYPST_VERSION: v0.15.1
+
 jobs:
   book:
     runs-on: ubuntu-latest
@@ -16,14 +19,37 @@ jobs:
 
       - name: Install Typst
         run: |
-          TAG=$(curl -s https://api.github.com/repos/typst/typst/releases/latest | jq -r .tag_name)
-          curl -sL "https://github.com/typst/typst/releases/download/${TAG}/typst-x86_64-unknown-linux-musl.tar.xz" \
+          curl -sL "https://github.com/typst/typst/releases/download/${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz" \
             | tar -xJ
           echo "$GITHUB_WORKSPACE/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+          typst --version
 
       - uses: julia-actions/setup-julia@v2
         with:
           version: "1.13"
+      - name: Cache Julia depot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.julia/packages
+            ~/.julia/artifacts
+            ~/.julia/compiled
+          key: julia-${{ runner.os }}-${{ hashFiles('julia/Dynamics/Manifest.toml', 'julia/Dynamics/Project.toml') }}
+          restore-keys: |
+            julia-${{ runner.os }}-
+
+      - name: Instantiate Julia environment
+        run: julia --project=julia/Dynamics -e 'using Pkg; Pkg.instantiate(); Pkg.status()'
+
+      - name: Check declared packages load
+        run: |
+          julia --project=julia/Dynamics -e '
+            using Agents, CairoMakie, CellularAutomata, DynamicPolynomials, Groebner
+            using LinearAlgebra, Dynamics, Pkg
+            println("Agents           ", pkgversion(Agents))
+            println("CairoMakie       ", pkgversion(CairoMakie))
+            println("CellularAutomata ", pkgversion(CellularAutomata))
+            println("Dynamics         ", pkgversion(Dynamics))'
 
       - name: Verify figure provenance
         run: julia --project=julia/Dynamics julia/verify_figures.jl
