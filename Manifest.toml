@@ -2,7 +2,7 @@
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "29d8387c709da2c8c42d8d387724e3c703b7b7a3"
+project_hash = "f76353b3ba08c33ae73d4ff7900e6c39fd0a8cc6"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -407,6 +407,13 @@ git-tree-sha1 = "0cfb779e24fdced77a05df1dbe99200821a9f563"
 registries = "General"
 uuid = "83423d85-b0ee-5818-9007-b63ccbeb887a"
 version = "1.18.8+1"
+
+[[deps.CellularAutomata]]
+deps = ["ConcreteStructs", "Random"]
+git-tree-sha1 = "2b0258b28ca2060a70b5d658ac147134f66207a2"
+registries = "General"
+uuid = "878138dc-5b27-11ea-1a71-cb95d38d6b29"
+version = "0.1.4"
 
 [[deps.ChainRulesCore]]
 deps = ["LinearAlgebra"]
@@ -813,7 +820,7 @@ uuid = "7c1d4256-1411-5781-91ec-d7bc3513ac07"
 version = "0.6.8"
 
 [[deps.Dynamics]]
-deps = ["CairoMakie", "DynamicPolynomials", "Groebner", "LinearAlgebra", "Symbolics", "Test"]
+deps = ["CairoMakie", "CellularAutomata", "DynamicPolynomials", "Groebner", "LinearAlgebra"]
 path = "julia/Dynamics"
 uuid = "8794b347-c5fc-493a-89ba-0a064f987dbe"
 version = "0.1.0"

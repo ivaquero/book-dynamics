@@ -8,7 +8,7 @@ Dynamics —— 《动力系统入门》配套 Julia 包。
 - 教学性积分器（euler 系列）手写保留，不代理给微分方程库；
 - 绘图原语基于 CairoMakie，`book_theme!()` 复刻 matplotlib 侧的成书样式。
 
-模块状态：systems / integrators / plotting / style / bifurcations / maps / fractals / symbolic 均已就位。
+模块状态：systems / integrators / plotting / style / maps / ca / bifurcations / fractals / symbolic 均已就位。
 """
 module Dynamics
 
@@ -24,6 +24,7 @@ include("integrators.jl")
 include("plotting.jl")
 include("style.jl")
 include("maps.jl")
+include("ca.jl")
 include("bifurcations.jl")
 include("fractals.jl")
 include("symbolic.jl")
@@ -49,6 +50,13 @@ export book_theme!, figure_path
 # ── maps：离散映射、蛛网与 Lyapunov ──────────────────────────────
 export logistic_map, henon, cobweb_points, iterate_map_2d
 export prepare_cobweb_data, compute_henon_lyapunov_exponents
+
+# ── ca：细胞自动机（封装 CellularAutomata.jl）─────────────────────
+export DCA, CCA, TCA, Life
+export Periodic, Reflecting, ConstantBoundary
+export Moore, VonNeumann
+export next_state, rollout, rule_lookup_table, neighborhood_offsets, neighborhood_radius
+export ca_evolve, ca_seed, ca_lambda
 
 # ── bifurcations：分岔图工具、根求解与 Lambert W ─────────────────
 export logistic, budworm, hopf, snic, opinion, lac, allee, stability
