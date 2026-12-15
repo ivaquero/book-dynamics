@@ -853,10 +853,10 @@ version = "0.3.3"
 
 [[deps.FLINT_jll]]
 deps = ["Artifacts", "GMP_jll", "JLLWrappers", "Libdl", "MPFR_jll", "OpenBLAS32_jll"]
-git-tree-sha1 = "014a58f25a15fe7f1cde74691e974a76fd41d296"
+git-tree-sha1 = "f2601365b6f4d5053275e58380829117dab64fdc"
 registries = "General"
 uuid = "e134572f-a0d5-539d-bddf-3cad8db41a82"
-version = "301.600.1+0"
+version = "301.600.2+0"
 
 [[deps.FastBroadcast]]
 deps = ["ArrayInterface", "LinearAlgebra", "PrecompileTools"]

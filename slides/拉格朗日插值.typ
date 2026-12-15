@@ -257,11 +257,4 @@ $
     \
   ]
   #colbreak()
-
-  #[
-    #figure(
-      image("../images/slides/py.png", width: 90%),
-      caption: none,
-    )
-  ]
 ]
