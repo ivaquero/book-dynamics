@@ -1,0 +1,111 @@
+$(begin
+    import Pluto
+    "The contents of `<head>` from a Pluto HTML export."
+    const pluto_head = let
+        default = Pluto.generate_html(;
+            pluto_cdn_root=Pluto.PLUTO_VERSION < v"0.19" ? "https://cdn.jsdelivr.net/gh/fonsp/Pluto.jl@9ca70c36/frontend/" : nothing)
+        m = match(r"<head.*?>(.*)</head>"s, default)
+        replace(m[1], r"<title.*?/title>" => "") |> HTML
+    end
+
+    f(x, y) = get(page.output.frontmatter, x, y)
+
+    function section_number(frontmatter)
+        ch = get(frontmatter, "chapter", nothing)
+        se = get(frontmatter, "section", nothing)
+
+        isnothing(ch) || isnothing(se) ? nothing : "$(ch).$(se)"
+    end
+
+    nothing
+end)<html lang="zh-CN">
+<head>
+
+<title>$(f("title", splitext(basename(page.input.relative_path))[1])) — 动力系统交互笔记</title>
+
+<link rel="root" href="$(root_url)" />
+
+<link rel="icon" href="$(root_url)/assets/favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="$(root_url)/assets/styles/index.css" type="text/css" />
+<link rel="stylesheet" href="$(root_url)/assets/styles/layout.css" type="text/css" />
+<script src="$(root_url)/assets/scripts/sidebar.js" type="module"></script>
+
+$(pluto_head)
+
+</head>
+
+<body>
+    <div id="pages-layout">
+        <button id="toggle-nav" title="展开导航"></button>
+        <nav id="pages-sidebar">
+        <div>
+        <ul>
+            <li class="sidebar-about">
+                <div class="course-title">
+                   <h1><a href="$(root_url)">动力系统交互笔记</a></h1>
+                    <h2>《动力系统入门》配套实验</h2>
+                </div>
+            </li>
+            $(let
+                sidebar_data = Base.include(@__MODULE__, joinpath(@__DIR__, "sidebar_data.jl"))
+                sections = sidebar_data["main"]
+
+                [
+                    @htl("""
+                    <li>
+                    <h3>$(section_name)</h3>
+                    <ul>
+                    $([
+                        let
+                            input = other_page.input
+                            output = other_page.output
+
+                            number = section_number(output.frontmatter)
+
+                            name = get(output.frontmatter, "title", basename(input.relative_path))
+                            desc = get(output.frontmatter, "description", nothing)
+                            active = page.url == other_page.url
+
+                            href = root_url * "/" * other_page.url
+                            class = [active ? "active" : nothing, "lecture"]
+
+                            @htl("""<li class=$(class)><a href=$(href) title=$(desc)><span class="entry-number">$(number)</span> $(name)</a></li>""")
+                        end for other_page in pages
+                    ])
+                    </ul>
+                    </li>
+                    """)
+                    for (section_name, pages) in sections
+                ]
+            end)
+            <li><hr></li>
+            <li class="sidebar-about">
+                <div class="semester-details">
+                    <a href="https://github.com/ivaquero/book-dynamics">查看源码</a>
+                </div>
+            </li>
+        </ul>
+        </div>
+        </nav>
+        <div id="pages-content">
+           $(if isempty(f("title", ""))
+                nothing
+            else
+                @htl("""<div class="lecture-header">
+                    $(let ch = f("chapter", ""), se = f("section", "")
+                        isempty(ch) || isempty(se) ? nothing : @htl("""<p class="number">Section $(ch).$(se)</p>""")
+                    end)
+                    <h1>$(f("title", basename(page.input.relative_path)))</h1>
+                </div>""")
+            end)
+        $(content)
+        <div class="page-foot">
+            <div class="copyright">
+                由 <a href="https://github.com/ivaquero/blog-julia">PlutoPages 框架</a>生成。
+            </div>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

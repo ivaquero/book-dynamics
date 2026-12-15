@@ -1,0 +1,27 @@
+# General
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+__pycache__
+*.pyc
+
+
+.workbuddy
+.tmp
+.lintenv
+
+*.pdf
+test.*
+
+# Pluto Notebook
+_site
+_cache
+notebooks/generated_assets/
+notebooks_generation_report.html

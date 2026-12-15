@@ -1,0 +1,33 @@
+---
+title: "课程章节笔记本"
+tags: ["track_comp"]
+layout: "md.jlmd"
+---
+
+# 课程章节笔记本
+
+每个条目对应书中的一个 Typst 源文件；代码取自 `julia/ch*.jl`，按章聚合为一个可交互 Pluto notebook。
+
+- [前言](./00_preface/) — `00-前言.typ`
+- [第 1 章 平面系统](./ch01_plane_systems/) — `01-平面系统.typ`
+- [第 2 章 种群与极限环](./ch02_population_limit_cycles/) — `02-种群与极限环.typ`
+- [第 3 章 哈密顿系统 I](./ch03_hamiltonian_i/) — `03-哈密顿系统I.typ`
+- [第 4 章 哈密顿系统 II](./ch04_hamiltonian_ii/) — `04-哈密顿系统II.typ`
+- [第 5 章 分岔理论](./ch05_bifurcation_theory/) — `05-分岔理论.typ`
+- [第 6 章 局部分岔](./ch06_local_bifurcations/) — `06-局部分岔.typ`
+- [第 7 章 极限环数](./ch07_limit_cycle_count/) — `07-极限环数.typ`
+- [第 8 章 连续型混沌](./ch08_continuous_chaos/) — `08-连续型混沌.typ`
+- [第 9 章 线性离散](./ch09_linear_discrete/) — `09-线性离散.typ`
+- [第 10 章 离散型混沌](./ch10_discrete_chaos/) — `10-离散型混沌.typ`
+- [第 11 章 复数型混沌](./ch11_complex_chaos/) — `11-复数型混沌.typ`
+- [第 12 章 延迟效应](./ch12_delay_effects/) — `12-延迟效应.typ`
+- [第 13 章 二元振荡器](./ch13_coupled_oscillators/) — `13-二元振荡器.typ`
+- [第 14 章 混沌控制](./ch14_chaos_control/) — `14-混沌控制.typ`
+- [第 15 章 非线性系统](./ch15_nonlinear_systems/) — `15-非线性系统.typ`
+- [第 16 章 系统仿真](./ch16_system_simulation/) — `16-系统仿真.typ`
+- [第 17 章 元胞自动机](./ch17_cellular_automata/) — `17-元胞自动机.typ`
+- [第 18 章 多主体建模](./ch18_agent_modeling/) — `18-多主体建模.typ`
+- [附录 A 常微分方程](./extras/A_ode_appendix/) — `A-常微分方程.typ`
+- [附录 B 自指与复杂性观念](./extras/B_self_reference/) — `B-自指与可计算性.typ`
+- [附录 C 博弈论与社会科学建模](./extras/C_social_modeling/) — `C-社会科学建模.typ`
+- [附录 D 主要符号表](./extras/D_symbols/) — `D-符号表.typ`

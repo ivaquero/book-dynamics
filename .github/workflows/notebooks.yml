@@ -1,0 +1,75 @@
+name: notebooks
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - notebooks/**
+      - pluto-deployment-environment/**
+      - notebooks_build.jl
+      - .github/workflows/notebooks.yml
+  pull_request:
+    paths:
+      - notebooks/**
+      - pluto-deployment-environment/**
+      - notebooks_build.jl
+      - .github/workflows/notebooks.yml
+  workflow_dispatch:
+
+concurrency:
+  group: notebooks
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Julia
+        uses: julia-actions/setup-julia@v3
+        with:
+          version: "1.13.5"
+
+      - name: Cache notebook state and Julia packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            _cache
+            ~/.julia/packages
+            ~/.julia/artifacts
+            ~/.julia/compiled
+          key: notebooks-${{ runner.os }}-${{ hashFiles('pluto-deployment-environment/Project.toml', 'pluto-deployment-environment/Manifest.toml') }}
+          restore-keys: |
+            notebooks-${{ runner.os }}-
+
+      - name: Generate notebook site
+        run: julia --project=pluto-deployment-environment notebooks_build.jl
+        env:
+          JULIA_PKG_SERVER: ""
+
+      - name: Upload generation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: notebooks-generation-report
+          path: notebooks_generation_report.html
+          if-no-files-found: ignore
+
+      - name: Upload generated site
+        uses: actions/upload-artifact@v4
+        with:
+          name: notebooks-site
+          path: _site
+
+      - name: Deploy to GitHub Pages (main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: _site
+          target-folder: notebooks
