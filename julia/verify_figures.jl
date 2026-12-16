@@ -48,10 +48,16 @@ function script_outputs()
     outs = Dict{String, Vector{String}}()   # "images/x.png" => ["julia/xxx.jl", ...]
     fmt_re = r"""fmt\s*=\s*\x22(\w+)\x22"""
     jldir = joinpath(ROOT, "julia")
-    for f in sort(filter(e -> endswith(e, ".jl") && e != "verify_figures.jl", readdir(jldir)))
-        txt = read(joinpath(jldir, f), String)
+    script_files = String[]
+    for d in (jldir, joinpath(jldir, "sympy"))
+        for f in sort(filter(e -> endswith(e, ".jl") && e != "verify_figures.jl", readdir(d)))
+            push!(script_files, "julia/" * replace(relpath(joinpath(d, f), jldir), '\\' => '/'))
+        end
+    end
+    for src in script_files
+        txt = read(joinpath(ROOT, src), String)
         declare(name, fmt = "png") =
-            push!(get!(outs, "$IMGDIR/$(strip(name)).$fmt", String[]), "julia/$f")
+            push!(get!(outs, "$IMGDIR/$(strip(name)).$fmt", String[]), src)
         guess_fmt(tail) = tail === nothing ? "png" :
             (fm = match(fmt_re, string(tail)); fm === nothing ? "png" : fm.captures[1])
         # Dynamics.save(fig, "name"; ... fmt="x")（也接受 const NAME = "..." 变量）
@@ -76,7 +82,7 @@ function script_outputs()
         for m in eachmatch(r"""(?:CairoMakie\.)?save\(\s*\x22((?:[^\x22\\]|\\.)+\.(?:svg|png))\x22"""i, txt)
             p = replace(m.captures[1], "\\" => "/")
             p = startswith(p, IMGDIR) ? p : joinpath(IMGDIR, basename(p))
-            push!(get!(outs, p, String[]), "julia/$f")
+            push!(get!(outs, p, String[]), src)
         end
     end
     return outs

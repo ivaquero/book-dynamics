@@ -27,7 +27,7 @@ typst compile --root . slides/lagrange.typ slides/lagrange.pdf
 
 ## 配套代码
 
-`julia/chXX_*.jl` 是各章绘图与数值实验脚本（共 97 个），`julia/Dynamics/` 是跨章共享的模型、积分器与绘图工具（含 `systems.jl`、`integrators.jl`、`plotting.jl`、`style.jl`、`ca.jl`、`sections.jl` 等模块；元胞自动机的演化核复用 `CellularAutomata.jl`，`ca.jl` 只做输出形状与记号封装；第 18 章的多主体仿真复用 `Agents.jl`，空间、邻居索引、调度与迁移都由该包承担）。依赖声明在 `Project.toml`（CairoMakie、DifferentialEquations、DynamicPolynomials、Groebner、Agents 等），要求 Julia 1.10+（CI 使用 1.13.5，三份 `Manifest.toml` 均锁定 1.13.5）。
+`julia/chXX_*.jl` 是各章绘图与数值实验脚本（共 97 个），`julia/Dynamics/` 是跨章共享的模型、积分器与绘图工具（含 `systems.jl`、`integrators.jl`、`plotting.jl`、`style.jl`、`ca.jl`、`sections.jl` 等模块；元胞自动机的演化核复用 `CellularAutomata.jl`，`ca.jl` 只做输出形状与记号封装；第 18 章的多主体仿真复用 `Agents.jl`，空间、邻居索引、调度与迁移都由该包承担）。依赖声明统一在根目录 `Project.toml`（CairoMakie、DifferentialEquations、DynamicPolynomials、Groebner、Agents 等，以及 PlutoPages 等笔记站依赖），要求 Julia 1.10+（CI 使用 1.13.5，两份 `Manifest.toml` 均锁定 1.13.5）。
 
 从仓库根目录运行单个脚本：
 
@@ -37,7 +37,7 @@ julia --project julia/ch02_logistic_eq.jl
 
 脚本默认按 `julia/Dynamics/src/style.jl` 的成书样式绘图，并把 SVG 写到 `images/`。章末「配套代码」清单列出该章实际使用的脚本；`chNN` 前缀指主要服务的章节，并非严格一一对应，个别脚本被前后两章共用，以清单为准。
 
-全书 74 幅在用插图中，70 幅可由这些脚本溯源再生，其余 4 幅为历史遗留（图风与成书样式不一致，重制列入后续计划）。`julia/verify_figures.jl` 逐幅核对正文引用与脚本声明：引用了不存在的文件判为致命，在用无源、声明无引用、产物冗余只作提示列出，不阻断：
+全书 80 幅在用插图中，76 幅可由这些脚本溯源再生，其余 4 幅为历史遗留（图风与成书样式不一致，重制列入后续计划）。`julia/verify_figures.jl` 逐幅核对正文引用与脚本声明：引用了不存在的文件判为致命，在用无源、声明无引用、产物冗余只作提示列出，不阻断：
 
 ```bash
 julia --project=julia/Dynamics julia/verify_figures.jl
@@ -47,10 +47,10 @@ julia --project=julia/Dynamics julia/verify_figures.jl
 
 `notebooks/course/` 收录 19 个 Pluto 笔记本（前言、第 1–18 章），附录 A–D 的 4 个笔记本位于同级的 `notebooks/extras/`；两者与仓库根目录的每个 Typst 源文件一一对应。`ch01`–`ch18` 的 95 个 `julia/ch*.jl` 绘图脚本按章聚合：每章一个 notebook，每个源脚本占一个 `let` 单元格以避免全局变量冲突，末尾以 `_show_result(main())` 内联显示图形；`Dynamics.figure_path` 在 notebook 中被重定向到临时目录，运行章节代码不会覆盖 `images/` 中的成书插图。`00`、`B`–`D` 没有对应脚本，只保留导航占位页。
 
-发布沿用 `blog-julia/pluto-deployment-environment` 的 PlutoPages 体系：独立的环境目录含 `Project.toml`、`Manifest.toml` 与 `PlutoDeployment.toml`，与图书的 Julia 环境隔离。直接依赖按用途限定为：数学笔记使用的 `Colors`、`ForwardDiff`、`QuadGK`、`ReverseDiff`、`PlutoUI`，课程脚本与 `Dynamics` 包使用的 `Agents`、`CairoMakie`、`CellularAutomata`、`DynamicPolynomials`、`Groebner`、`DifferentialEquations`，框架所需的 `HypertextLiteral`、`Pluto`、`PlutoPages`、`PlutoSliderServer`，以及以本地路径接入的 `Dynamics`。没有引入 `Turing`、`Tidier`、`RDatasets`、`GLM` 等无关包，`Manifest.toml` 只保留必要传递依赖。本地生成：
+发布沿用 `blog-julia/pluto-deployment-environment` 的 PlutoPages 体系：书籍脚本与笔记站共用根目录的 `Project.toml`、`Manifest.toml`，部署配置位于根目录的 `PlutoDeployment.toml`。直接依赖按用途限定为：数学笔记使用的 `Colors`、`ForwardDiff`、`QuadGK`、`ReverseDiff`、`PlutoUI`，课程脚本与 `Dynamics` 包使用的 `Agents`、`CairoMakie`、`CellularAutomata`、`DynamicPolynomials`、`Groebner`、`DifferentialEquations`，框架所需的 `HypertextLiteral`、`Pluto`、`PlutoPages`、`PlutoSliderServer`，以及以本地路径接入的 `Dynamics`。没有引入 `Turing`、`Tidier`、`RDatasets`、`GLM` 等无关包，`Manifest.toml` 只保留必要传递依赖。本地生成：
 
 ```bash
-julia --project=config notebooks_build.jl
+julia --project=. notebooks_build.jl
 ```
 
 `PlutoDeployment.toml` 有两处 Windows 稳定性设置：`Export.number_of_parallel_tasks = 1` 让 notebook 串行导出；`Pluto.evaluation.workspace_use_distributed = false` 关闭 Malt 子进程，避免模板渲染阶段的 `Malt.TerminatedWorkerException` 及其级联 `TaskFailedException`。两者都牺牲少量速度换取可重复的生成结果。产物写入 `_site/`，生成报告写入 `notebooks_generation_report.html`，两者均已 gitignore；缓存位于 `_cache/`。`.github/workflows/notebooks.yml` 在相关文件变更时生成站点，并在 main 分支推送后部署到 `gh-pages` 分支的 `notebooks/` 目录。需要在仓库设置中把 GitHub Pages 的来源设为 `gh-pages` 分支根路径，站点页面才会在 `<用户>.github.io/book-dynamics/notebooks/` 下可见。
@@ -82,7 +82,7 @@ julia/verify_figures.jl  图文溯源预检脚本
 notebooks/course/       前言与第 1–18 章的 notebook（含并入的数学交互小节）
 notebooks/extras/       附录 A–D 的 notebook（附录 A 含并入的数学交互小节）
 notebooks/_includes/    站点布局与精简后的侧栏数据
-config/  笔记站独立的 Julia 环境（含本地路径 Dynamics）
+PlutoDeployment.toml     PlutoPages 部署配置（串行导出、单进程求值）
 notebooks_build.jl      PlutoPages 静态站点生成入口
 data/                  正文表格数据（CSV，可导入编辑）
 julia/Dynamics/test/  契约测试与数值基线
