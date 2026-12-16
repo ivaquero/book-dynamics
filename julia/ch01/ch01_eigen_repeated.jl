@@ -6,7 +6,7 @@
 using CairoMakie
 using Dynamics
 
-include(joinpath(@__DIR__, "..", "bif_eigen_common.jl"))
+include(joinpath(@__DIR__, "bif_eigen_common.jl"))
 
 function create_plot()
     return _be_figure(:repeated)

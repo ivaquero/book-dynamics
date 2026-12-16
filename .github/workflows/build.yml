@@ -56,7 +56,7 @@ jobs:
 
       - name: Smoke test chapter scripts
         run: |
-          for s in ch11_cantor_koch ch18_schelling ch11_general_dim ch17_ising_wolff; do
+          for s in ch11/ch11_cantor_koch ch18/ch18_schelling ch11/ch11_general_dim ch17/ch17_ising_wolff; do
             echo "Running $s.jl"
             julia --project=julia/Dynamics "julia/$s.jl" > /dev/null
           done
