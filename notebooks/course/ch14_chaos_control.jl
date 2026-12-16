@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`14-混沌控制.typ`。
 
-代码来源：`julia/ch14_*.jl`（共 3 个脚本）。
+代码来源：`julia/ch14/ch14_*.jl`（共 3 个脚本）。
 """
 
 # ╔═╡ ce9789b8-6b99-5d09-9309-4687ed9babdb
@@ -69,7 +69,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 第 14 章：OGY 参数微扰控制 Logistic 映射（等待捕获）
-    # 运行（仓库根目录）：julia --project julia/ch14_ogy_logistic.jl
+    # 运行（仓库根目录）：julia --project julia/ch14/ch14_ogy_logistic.jl
     # 输出：images/ogy-logistic.png
 
 
@@ -139,7 +139,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 第 14 章：Pyragas 时滞反馈控制 Lorenz 不稳平衡点
-    # 运行（仓库根目录）：julia --project julia/ch14_pyragas_lorenz.jl
+    # 运行（仓库根目录）：julia --project julia/ch14/ch14_pyragas_lorenz.jl
     # 输出：images/pyragas-lorenz.png，并打印表 14 前的增益扫描
 
 
@@ -233,7 +233,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 第 14 章：时滞反馈抑制 Mackey–Glass 振荡（打印表 14.1）
-    # 运行（仓库根目录）：julia --project julia/ch14_pyragas_mackey_glass.jl
+    # 运行（仓库根目录）：julia --project julia/ch14/ch14_pyragas_mackey_glass.jl
     # 输出：images/pyragas-mackey-glass.png
     # 延迟语义：受控方程中的延迟严格取正文的 τ = 2（旧版逐字复刻 python 索引，
     # 有效延迟实为 2τ，已修正）；历史函数覆盖 [−(τ+τ_fb), 0]，使 x(t−τ_fb) 在 t ≥ 0 全程有定义。

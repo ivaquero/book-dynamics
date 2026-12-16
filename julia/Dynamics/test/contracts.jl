@@ -374,7 +374,7 @@ end
             return (lo + hi) / 2
         end
         @test contract_eq([mg_equilibrium()], CH14.mg_equilibrium; rtol=1e-10)
-        # 镜像 julia/ch14_pyragas_mackey_glass.jl：延迟严格取 τ=2，历史窗口前补 fl 拍
+        # 镜像 julia/ch14/ch14_pyragas_mackey_glass.jl：延迟严格取 τ=2，历史窗口前补 fl 拍
         # （旧镜像逐字复刻 python 索引，有效延迟实为 2τ，已随脚本一并修正）
         function mg_end(gain=8.0, tau_fb=2.14; t_end=50.0, dt=5e-4)
             lag = round(Int, 2.0 / dt)

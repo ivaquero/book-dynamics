@@ -377,13 +377,13 @@ $ bold(J) = mat(delim: "[", - 2 α x, 1; β, 0) $
 本章帐篷映射、逻辑映射、Feigenbaum 常数与 Lyapunov 指数的数值图示由以下脚本生成：
 
 #companion(
-  "julia/ch10_map_tent_plot.jl",
-  "julia/ch10_map_logistic.jl",
-  "julia/ch10_feigenbaum.jl",
-  "julia/ch10_cobweb.jl",
-  "julia/ch10_ind_lyapunov.jl",
-  "julia/ch10_map_henon.jl",
-  "julia/ch10_map_henon_lyapunov.jl",
-  "julia/ch10_gauss_map.jl",
+  "julia/ch10/ch10_map_tent_plot.jl",
+  "julia/ch10/ch10_map_logistic.jl",
+  "julia/ch10/ch10_feigenbaum.jl",
+  "julia/ch10/ch10_cobweb.jl",
+  "julia/ch10/ch10_ind_lyapunov.jl",
+  "julia/ch10/ch10_map_henon.jl",
+  "julia/ch10/ch10_map_henon_lyapunov.jl",
+  "julia/ch10/ch10_gauss_map.jl",
   "julia/sympy/map_tent.jl",
 )

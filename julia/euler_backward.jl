@@ -11,7 +11,7 @@ function euler_backward(f, t, y₀; iters = 50, tol = 1e-12)
     y = zeros(length(t))
     y[1] = y₀
 
-    for ii ∈ 1:length(t)-1
+    for ii in firstindex(t):(lastindex(t) - 1)
         z = y[ii] + h * f(t[ii], y[ii])
         for _ ∈ 1:iters
             z_new = y[ii] + h * f(t[ii+1], z)

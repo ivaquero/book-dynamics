@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`13-二元振荡器.typ`。
 
-代码来源：`julia/ch13_*.jl`（共 5 个脚本）。
+代码来源：`julia/ch13/ch13_*.jl`（共 5 个脚本）。
 """
 
 # ╔═╡ 7fd05be5-65d4-549f-bf7c-b228cb980b4b
@@ -69,7 +69,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 第 13 章：FHN 神经元对短脉冲电流的响应（0.01 与 0.03）
-    # 运行（仓库根目录）：julia --project julia/ch13_fhn.jl
+    # 运行（仓库根目录）：julia --project julia/ch13/ch13_fhn.jl
     # 输出：images/fhn-pulse.png
 
 
@@ -110,7 +110,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 第 13 章：恒定外加电流下的 FHN 神经元（0.01 与 0.2）
-    # 运行（仓库根目录）：julia --project julia/ch13_fhn2.jl
+    # 运行（仓库根目录）：julia --project julia/ch13/ch13_fhn2.jl
     # 输出：images/fhn-constant.png
 
 
@@ -150,7 +150,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 第 13 章：两个电阻耦合的 FHN 神经元，短脉冲只加在第一个上
-    # 运行（仓库根目录）：julia --project julia/ch13_fhn_coupled.jl
+    # 运行（仓库根目录）：julia --project julia/ch13/ch13_fhn_coupled.jl
     # 输出：images/fhn-coupled.png
 
 
@@ -184,7 +184,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 第 13 章：FHN 极限环与两条零倾斜线
-    # 运行（仓库根目录）：julia --project julia/ch13_fhn_lim.jl
+    # 运行（仓库根目录）：julia --project julia/ch13/ch13_fhn_lim.jl
     # 输出：images/fhn-phase.png
     # RK4 用细步长积分后抽样，避免 ε=0.01 快尺度下的数值失稳。
 
@@ -220,7 +220,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 第 13 章：FHN 零倾斜线 V(1−V)(V−θ) 与 γV
-    # 运行（仓库根目录）：julia --project julia/ch13_fhn_nullclines.jl
+    # 运行（仓库根目录）：julia --project julia/ch13/ch13_fhn_nullclines.jl
     # 输出：images/fhn-nullclines.png
 
 

@@ -326,13 +326,13 @@ $ bold(x)(t) = C_1 exp(t)(1, - 1)^⊤ + C_2 exp(3 t)(1, 1)^⊤ $
 本章的相图与流形示意图由以下脚本生成：
 
 #companion(
-  "julia/ch01_critical.jl",
-  "julia/ch01_spiral.jl",
-  "julia/ch01_eigen_real_distinct.jl",
-  "julia/ch01_eigen_complex.jl",
-  "julia/ch01_eigen_repeated.jl",
-  "julia/ch01_orthogonalization.jl",
-  "julia/ch01_switch_collins.jl",
-  "julia/ch01_td_plane.jl",
+  "julia/ch01/ch01_critical.jl",
+  "julia/ch01/ch01_spiral.jl",
+  "julia/ch01/ch01_eigen_real_distinct.jl",
+  "julia/ch01/ch01_eigen_complex.jl",
+  "julia/ch01/ch01_eigen_repeated.jl",
+  "julia/ch01/ch01_orthogonalization.jl",
+  "julia/ch01/ch01_switch_collins.jl",
+  "julia/ch01/ch01_td_plane.jl",
   "julia/sympy/eq_lotka_fixed.jl",
 )

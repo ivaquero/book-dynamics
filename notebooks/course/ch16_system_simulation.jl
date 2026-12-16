@@ -30,7 +30,7 @@ md"""
 
 对应 Typst 源文件：`16-系统仿真.typ`。
 
-代码来源：`julia/ch16_*.jl`（共 1 个脚本）。
+代码来源：`julia/ch16/ch16_*.jl`（共 1 个脚本）。
 """
 
 # ╔═╡ d1835eb0-4991-51fc-8965-fee773bc819d
@@ -87,7 +87,7 @@ let
     # 第 16 章 Monte Carlo 积分算例
     # 估计 ∫₀¹ x² dx，对比梯形法，并扫描 N 验证误差按 O(1/√N) 收敛。
     # 随机数由 Julia 的 MersenneTwister(2024) 生成
-    # 运行（仓库根目录）：julia --project julia/ch16_monte_carlo.jl
+    # 运行（仓库根目录）：julia --project julia/ch16/ch16_monte_carlo.jl
     # 输出：images/mc-convergence.png
 
 

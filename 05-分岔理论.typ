@@ -364,16 +364,16 @@ $ bold(J) = mat(1 - 3 r^2, 0; cos θ, - r sin θ) $
 本章各类型分岔图与双稳态图示由以下脚本生成：
 
 #companion(
-  "julia/ch05_bif_saddle.jl",
-  "julia/ch05_bif_saddle_lac.jl",
-  "julia/ch05_bif_saddle_budworm_3d.jl",
-  "julia/ch05_bif_logistic.jl",
-  "julia/ch05_bif_snic.jl",
-  "julia/ch05_bif_trans_allee.jl",
-  "julia/ch05_bif_pitchfork_logistic.jl",
-  "julia/ch05_bif_pitchfork_opinion.jl",
-  "julia/ch05_bif_opinion.jl",
-  "julia/ch05_bif_hopf.jl",
-  "julia/ch05_bistability1.jl",
-  "julia/ch05_bistability2.jl",
+  "julia/ch05/ch05_bif_saddle.jl",
+  "julia/ch05/ch05_bif_saddle_lac.jl",
+  "julia/ch05/ch05_bif_saddle_budworm_3d.jl",
+  "julia/ch05/ch05_bif_logistic.jl",
+  "julia/ch05/ch05_bif_snic.jl",
+  "julia/ch05/ch05_bif_trans_allee.jl",
+  "julia/ch05/ch05_bif_pitchfork_logistic.jl",
+  "julia/ch05/ch05_bif_pitchfork_opinion.jl",
+  "julia/ch05/ch05_bif_opinion.jl",
+  "julia/ch05/ch05_bif_hopf.jl",
+  "julia/ch05/ch05_bistability1.jl",
+  "julia/ch05/ch05_bistability2.jl",
 )

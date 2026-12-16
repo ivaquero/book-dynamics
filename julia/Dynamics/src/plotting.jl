@@ -43,10 +43,10 @@ end
 function pillars!(ax, x, y, v; color=:blue)
     xs, ys, t = pillar(x, y, v)
     lines!(ax, x, y; color)
-    n = length(xs)
-    for i in 1:(n-1)
+    for i in eachindex(xs, ys, t)
+        i == lastindex(t) && break
         arrows2d!(ax, [xs[i]], [ys[i]], [xs[i+1] - xs[i]], [ys[i+1] - ys[i]];
-            normalize=false, color, shaftwidth=0.2 + 2.3 * t[i] / t[n])
+            normalize=false, color, shaftwidth=0.2 + 2.3 * t[i] / t[end])
     end
     return ax
 end
@@ -94,9 +94,8 @@ end
 """在轨迹线的 `at` 分位处放置沿时间增大方向的切向小箭头（数据坐标）。"""
 function trajectory_arrows!(ax, xs, ys; at=(0.35, 0.7), color=:black,
         len=0.85, shaftwidth=1.2, tipwidth=3.2, tiplength=5.0)
-    n = length(xs)
     for f in at
-        i = clamp(Int(round(f * n)), 2, n - 1)
+        i = clamp(Int(round(f * length(xs))), 2, length(xs) - 1)
         dx, dy = xs[i+1] - xs[i-1], ys[i+1] - ys[i-1]
         l = max(hypot(dx, dy), 1e-12)
         arrows2d!(ax, [xs[i]], [ys[i]], [dx / l * len], [dy / l * len];

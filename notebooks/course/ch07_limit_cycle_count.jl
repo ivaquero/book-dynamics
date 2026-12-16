@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`07-极限环数.typ`。
 
-代码来源：`julia/ch07_*.jl`（共 1 个脚本）。
+代码来源：`julia/ch07/ch07_*.jl`（共 1 个脚本）。
 """
 
 # ╔═╡ 048f3b9b-309a-55a5-bbdc-69151d791986
@@ -69,7 +69,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Liénard 系统：μ 变化时极限环的诞生
-    # 运行（仓库根目录）：julia --project julia/ch07_lienard.jl
+    # 运行（仓库根目录）：julia --project julia/ch07/ch07_lienard.jl
     # 输出：images/lienard.png
 
 

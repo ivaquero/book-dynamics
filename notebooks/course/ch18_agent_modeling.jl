@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`18-多主体建模.typ`。
 
-代码来源：`julia/ch18_*.jl`（共 3 个脚本）。
+代码来源：`julia/ch18/ch18_*.jl`（共 3 个脚本）。
 """
 
 # ╔═╡ 9cef7654-76fd-5909-a88a-49ba7671df6c
@@ -74,7 +74,7 @@ let
     # abmplot! 的主体绘制。脚本只写 Reynolds 三力本身，以及周期边界下的最短映像位移。
     # 三个模型问题：三力各向的贡献（关掉某条力看秩序是否还成立）、极化度随时间的增长、
     # 以及把转向噪声当控制参量时出现的有序—无序突变（与第 17 章的临界现象对照）。
-    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch18_boids.jl
+    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch18/ch18_boids.jl
     # 输出：images/abm-boids.png
 
 
@@ -269,7 +269,7 @@ let
     # 随机空位迁移 move_agent_single!、邻居查询 nearby_agents、逐步数据导出 run!(; mdata, adata)。
     # 脚本只写属于模型本身的两件事：满意度判据（agent_step!）与事后统计量。
     # 把 metric 换成 :manhattan，r=1 的邻域自动退化为 von Neumann 四邻居，用作「邻域即模型」对照。
-    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch18_schelling.jl
+    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch18/ch18_schelling.jl
     # 输出：images/abm-schelling.png
 
 
@@ -466,7 +466,7 @@ let
     # run!(; mdata) 的逐步人口轨迹。脚本只写糖域自己的规则：罗盘四向视野搜索、收获、代谢、再生。
     # 资源场（容量与含糖量两个矩阵）作为模型属性挂在 model 上，因此模型状态完整保存在模型内。
     # 三条实测线：能量收支与种群平台、洛伦兹曲线与基尼系数、财富互补分布对帕累托参考线的偏离。
-    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch18_sugarscape.jl
+    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch18/ch18_sugarscape.jl
     # 输出：images/abm-sugarscape.png
 
 

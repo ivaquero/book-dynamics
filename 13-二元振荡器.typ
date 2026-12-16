@@ -243,19 +243,19 @@ $
 + 【进阶】说明$ɛ → 0$时 FitzHugh-Nagumo 的轨线为什么呈"两段平缓、两段陡峭"的形状；再用慢流形折点的语言解释跳跃发生在哪里。
 + 【进阶】讨论$ω$的作用：说明它如何把三次曲线上下平移，从而改变临界点个数；并指出这一变化对应哪一类分岔。
 + 【进阶】把 Brusselator 与 FitzHugh-Nagumo 放在一起比较：前者靠化学反应的反馈产生振荡，后者靠膜电位的快慢分离产生振荡。指出两者在"振荡的物理来源"上的差别，以及它们在数学模型上的共同点。
-+ 【进阶】数值实验：对遗传开关固定$β = 4$，令$α$从$1.5$逐渐增大，用脚本`julia/ch01_switch_collins.jl`的做法记录临界点个数随$α$的变化，找出双稳出现的临界$α$，并与本节判据$x^β > 1 / (β - 1)$的预测比较。
++ 【进阶】数值实验：对遗传开关固定$β = 4$，令$α$从$1.5$逐渐增大，用脚本`julia/ch01/ch01_switch_collins.jl`的做法记录临界点个数随$α$的变化，找出双稳出现的临界$α$，并与本节判据$x^β > 1 / (β - 1)$的预测比较。
 + 【挑战】耦合 FHN 神经元中，$R$是唯一的耦合强度。数值扫描$R$，找出两个神经元从各自独立发放过渡到完全同步的$R$区间，并说明这个区间为什么随$I_(e x t)$变化。
 
 = 配套代码
 <配套代码>
 
-FHN 振荡器的相图、零倾线、极限环与耦合神经元模拟由以下脚本生成；`julia/ch01_switch_collins.jl`给出本章末遗传开关的相图：
+FHN 振荡器的相图、零倾线、极限环与耦合神经元模拟由以下脚本生成；`julia/ch01/ch01_switch_collins.jl`给出本章末遗传开关的相图：
 
 #companion(
-  "julia/ch13_fhn.jl",
-  "julia/ch13_fhn2.jl",
-  "julia/ch13_fhn_coupled.jl",
-  "julia/ch13_fhn_lim.jl",
-  "julia/ch13_fhn_nullclines.jl",
-  "julia/ch01_switch_collins.jl",
+  "julia/ch13/ch13_fhn.jl",
+  "julia/ch13/ch13_fhn2.jl",
+  "julia/ch13/ch13_fhn_coupled.jl",
+  "julia/ch13/ch13_fhn_lim.jl",
+  "julia/ch13/ch13_fhn_nullclines.jl",
+  "julia/ch01/ch01_switch_collins.jl",
 )

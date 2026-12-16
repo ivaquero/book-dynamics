@@ -10,7 +10,7 @@ end
 """原地翻转一个 Wolff 簇；同向键以 `1 - exp(-2/T)` 的概率纳入簇。"""
 function wolff_step!(grid::AbstractMatrix{<:Integer}, temperature::Real, rng::AbstractRNG)
     L = size(grid, 1)
-    i, j = rand(rng, 1:L, 2)
+    i, j = rand(rng, axes(grid, 1)), rand(rng, axes(grid, 2))
     cluster = Set([(i, j)])
     stack = [(i, j)]
     accept = 1 - exp(-2 / temperature)

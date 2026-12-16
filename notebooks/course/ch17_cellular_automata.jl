@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`17-元胞自动机.typ`。
 
-代码来源：`julia/ch17_*.jl`（共 8 个脚本）。
+代码来源：`julia/ch17/ch17_*.jl`（共 8 个脚本）。
 """
 
 # ╔═╡ 4558bbc7-3286-5852-ac31-68851b72970a
@@ -74,7 +74,7 @@ let
     # 周期、固定、反射三面板的虚拟格状态不手写，而由 CellularAutomata 单步结果反推：
     # 规则 240 的输出等于左邻居、规则 170 的输出等于右邻居，故第 1 格（第 N 格）
     # 的下一状态就是其左（右）虚拟邻居的取值。绝热边界包内未提供，按定义直接取边界态。
-    # 运行（仓库根目录）：julia --project julia/ch17_ca_boundary.jl
+    # 运行（仓库根目录）：julia --project julia/ch17/ch17_ca_boundary.jl
     # 输出：images/ca-boundary.png
 
 
@@ -194,7 +194,7 @@ let
     # 先渲染 PNG，再以 base64 内嵌进一层 SVG 外壳。
     # 成图之外，脚本末尾还打印题注用到的全部统计量（逐格周期分布、末 30 步密度、
     # 整环首次全活与整环严格周期，以及规则 90 的两条恒等式），供正文数字溯源。
-    # 运行（仓库根目录）：julia --project julia/ch17_ca_classes.jl
+    # 运行（仓库根目录）：julia --project julia/ch17/ch17_ca_classes.jl
     # 输出：images/ca-four-classes.png + stdout 统计表
 
 
@@ -325,7 +325,7 @@ let
     # 初等元胞自动机的邻域类型示意：一维半径 1、半径 2，二维 von Neumann 与 Moore 邻域。
     # 中心细胞染深红，半径 1 的邻居浅蓝，半径 2 的外环更淡；被更新细胞只读这些格。
     # 二维面板的染色格直接取自 CellularAutomata.neighborhood_offsets，与演化核同一来源。
-    # 运行（仓库根目录）：julia --project julia/ch17_ca_neighborhood.jl
+    # 运行（仓库根目录）：julia --project julia/ch17/ch17_ca_neighborhood.jl
     # 输出：images/ca-neighborhood.png
 
 
@@ -433,7 +433,7 @@ let
     #   m*(T) = (1 - sinh^(-4)(2/T))^(1/8)   (T < T_c)
     # 逐点对比，T_c = 2/ln(1+√2)。临界点附近的偏离是有限尺寸圆化与临界减速所致，
     # 正文按脚本打印值引用。
-    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch17_ising.jl
+    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch17/ch17_ising.jl
     # 输出：images/ising-critical.png
 
 
@@ -546,7 +546,7 @@ let
     # 横轴蒙特卡洛步、纵轴总磁化强度的蓝色散点。
     # 与 ch17_ising.jl 互补：那支脚本用 Metropolis 单自旋翻转扫温度求临界指数，
     # 本脚本只画 Wolff 簇更新单温度下的磁化强度涨落。
-    # 运行（仓库根目录）：julia --project julia/ch17_ising_wolff.jl
+    # 运行（仓库根目录）：julia --project julia/ch17/ch17_ising_wolff.jl
     # 输出：images/ising-wolff.png
 
 
@@ -588,7 +588,7 @@ let
     # 脚本打印：该段的起始步、周期长度、每周期净位移、连续周期数，以及
     # 自起始步起到末步按周期计共多少拍。
     #
-    # 运行（仓库根目录）：julia --project julia/ch17_langton_ant.jl
+    # 运行（仓库根目录）：julia --project julia/ch17/ch17_langton_ant.jl
 
 
     DIRS = ((1, 0), (0, 1), (-1, 0), (0, -1))   # 右、上、左、下
@@ -667,7 +667,7 @@ let
     # 逐拍取交；取 von Neumann 而非 Moore 邻域是为了让湿化簇与 4 连通（最近邻）的
     # 标准格点渗流一致——脚本内用 BFS 独立复算并逐一核对两者给出同一个簇。
     # 同时扫描 L=64/128 的左右穿越概率定出实测 p_c，并对临界大簇做盒计数。
-    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch17_percolation.jl
+    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch17/ch17_percolation.jl
     # 输出：images/ca-percolation.png
 
 
@@ -885,7 +885,7 @@ let
     # 注意：沙堆是守恒＋耗散、事件驱动的模型，倒落只在"越过阈值"的格点上发生，
     # 不属于胞自动机，故本脚本不借用 CellularAutomata.jl（同 Langton 蚂蚁一节）。
     # 三个尺寸 L=16/32/64 各跑一遍，图上只画 L=64；正文引用的数值来自本脚本的打印输出。
-    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch17_sandpile.jl
+    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch17/ch17_sandpile.jl
     # 输出：images/sandpile-avalanche.png
 
 

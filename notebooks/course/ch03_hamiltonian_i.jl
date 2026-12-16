@@ -30,7 +30,7 @@ md"""
 
 对应 Typst 源文件：`03-哈密顿系统I.typ`。
 
-代码来源：`julia/ch03_*.jl`（共 2 个脚本）。
+代码来源：`julia/ch03/ch03_*.jl`（共 2 个脚本）。
 """
 
 # ╔═╡ 050199d6-4d2f-5a65-9fd5-529d5d778665
@@ -81,7 +81,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Duffing 微扰：eps*x³ 项相对简谐振子的累积偏差
-    # 运行（仓库根目录）：julia --project julia/ch03_duffing.jl
+    # 运行（仓库根目录）：julia --project julia/ch03/ch03_duffing.jl
     # 输出：images/duffing-perturbation.png
 
 
@@ -121,7 +121,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 哈密顿量 H(θ, ϕ) = ϕ²/2 − 5cos(θ) 的等高线与曲面
-    # 运行（仓库根目录）：julia --project julia/ch03_hamiltonian.jl
+    # 运行（仓库根目录）：julia --project julia/ch03/ch03_hamiltonian.jl
     # 输出：images/hamiltonian.png
 
 

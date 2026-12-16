@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`10-离散型混沌.typ`。
 
-代码来源：`julia/ch10_*.jl`（共 8 个脚本）。
+代码来源：`julia/ch10/ch10_*.jl`（共 8 个脚本）。
 """
 
 # ╔═╡ d31be435-2211-59d8-9130-3976be1b632f
@@ -69,7 +69,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Logistic 映射蛛网图 + 时间序列
-    # 运行（仓库根目录）：julia --project julia/ch10_cobweb.jl
+    # 运行（仓库根目录）：julia --project julia/ch10/ch10_cobweb.jl
     # 输出：images/cobweb.png
 
 
@@ -108,7 +108,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Feigenbaum 分岔图：对 μ 扫描 Logistic 映射的 attractor 点
-    # 运行（仓库根目录）：julia --project julia/ch10_feigenbaum.jl
+    # 运行（仓库根目录）：julia --project julia/ch10/ch10_feigenbaum.jl
     # 输出：images/feigenbaum.png
 
 
@@ -149,7 +149,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Gauss 映射分岔图：x_{n+1} = exp(-α·x_n²) + β，β ∈ [-1, 1]，α = 4
-    # 运行（仓库根目录）：julia --project julia/ch10_gauss_map.jl
+    # 运行（仓库根目录）：julia --project julia/ch10/ch10_gauss_map.jl
     # 输出：images/gaussian-map.png
     #
     # α = 4 时结构逐项吻合——
@@ -215,7 +215,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Logistic 映射吸引子带与 Lyapunov 指数 λ(μ) 对照（μ ∈ [3, 4]）
-    # 运行（仓库根目录）：julia --project julia/ch10_ind_lyapunov.jl
+    # 运行（仓库根目录）：julia --project julia/ch10/ch10_ind_lyapunov.jl
     # 输出：images/logistic-lyapunov.png（散点多，PNG+base64 壳，同 gaussian-map）
     # 注：更早版本 μs 误扫到 23（步距 20/n 而非 1/n），λ 曲线与横轴错位，本版本数据已修正
 
@@ -285,7 +285,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Hénon 映射吸引子散点图
-    # 运行（仓库根目录）：julia --project julia/ch10_map_henon.jl
+    # 运行（仓库根目录）：julia --project julia/ch10/ch10_map_henon.jl
     # 输出：images/henon-map.png
 
 
@@ -315,7 +315,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Hénon 映射的 Lyapunov 指数（QR 法）
-    # 运行（仓库根目录）：julia --project julia/ch10_map_henon_lyapunov.jl
+    # 运行（仓库根目录）：julia --project julia/ch10/ch10_map_henon_lyapunov.jl
     # 输出：终端打印 h1, h2
     # 注：有限 490 步的混沌轨道对浮点舍入敏感，数值与原书注释可能有 1% 量级差异。
 
@@ -339,7 +339,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Logistic 映射 f(x)=μx(1-x) 示意：纯抛物线（按 μ=4 画，顶点即 μ/4），L 形轴框
-    # 运行（仓库根目录）：julia --project julia/ch10_map_logistic.jl
+    # 运行（仓库根目录）：julia --project julia/ch10/ch10_map_logistic.jl
     # 输出：images/logistic.png
 
 
@@ -380,7 +380,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 帐篷映射 f_t(x) 示意图（μ=2 满幅帐篷）：折线 + 无框轴 + μ/2 顶标
-    # 运行（仓库根目录）：julia --project julia/ch10_map_tent_plot.jl
+    # 运行（仓库根目录）：julia --project julia/ch10/ch10_map_tent_plot.jl
     # 输出：images/tent.png
 
 

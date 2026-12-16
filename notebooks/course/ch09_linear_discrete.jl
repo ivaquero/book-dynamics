@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`09-线性离散.typ`。
 
-代码来源：`julia/ch09_*.jl`（共 2 个脚本）。
+代码来源：`julia/ch09/ch09_*.jl`（共 2 个脚本）。
 """
 
 # ╔═╡ ce72b5ea-6ad8-54d2-bb93-a086b538989e
@@ -69,7 +69,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Leslie 种群矩阵：计算 50 步后的种群向量，并绘制第 9 章算例的收敛图
-    # 运行（仓库根目录）：julia --project julia/ch09_leslie.jl
+    # 运行（仓库根目录）：julia --project julia/ch09/ch09_leslie.jl
     # 输出：终端打印 X(50)；图片 images/leslie.png
 
 
@@ -119,7 +119,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Leslie 种群矩阵：特征值与特征向量
-    # 运行（仓库根目录）：julia --project julia/ch09_leslie_eig.jl
+    # 运行（仓库根目录）：julia --project julia/ch09/ch09_leslie_eig.jl
     # 输出：终端打印特征值与特征向量（列向量顺序与 numpy 可能不同）
 
 

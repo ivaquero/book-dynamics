@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`05-分岔理论.typ`。
 
-代码来源：`julia/ch05_*.jl`（共 13 个脚本）。
+代码来源：`julia/ch05/ch05_*.jl`（共 20 个脚本）。
 """
 
 # ╔═╡ 02775b6d-cf19-5816-81c8-03fb57b8500e
@@ -87,7 +87,7 @@ let
     _FIGURE_TMP_READY
     # Hopf 分岔示意图双面板：左（超临界）r=0 先实后虚 + 实线 sqrt 分支；
     # 右 r=0 先虚后实 + 虚线 sqrt 分支
-    # 运行（仓库根目录）：julia --project julia/ch05_bif_hopf.jl
+    # 运行（仓库根目录）：julia --project julia/ch05/ch05_bif_hopf.jl
     # 输出：images/bif-hopf.png
 
 
@@ -145,7 +145,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 带捕获 Logistic 模型的实根个数分布（鞍结分岔）
-    # 运行（仓库根目录）：julia --project julia/ch05_bif_logistic.jl
+    # 运行（仓库根目录）：julia --project julia/ch05/ch05_bif_logistic.jl
     # 输出：images/bif-logistic.png
 
 
@@ -180,7 +180,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 舆论模型：a=1.3 时的三个平衡点
-    # 运行（仓库根目录）：julia --project julia/ch05_bif_opinion.jl
+    # 运行（仓库根目录）：julia --project julia/ch05/ch05_bif_opinion.jl
     # 输出：images/bif-opinion.png
 
 
@@ -218,7 +218,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 带捕获 Logistic 模型的平衡点随参数 a 的分支（跨临界分岔）
-    # 运行（仓库根目录）：julia --project julia/ch05_bif_pitchfork_logistic.jl
+    # 运行（仓库根目录）：julia --project julia/ch05/ch05_bif_pitchfork_logistic.jl
     # 输出：images/bif-pitchfork-logistic.png
 
 
@@ -279,7 +279,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 舆论模型的平衡点分支（音叉分岔）
-    # 运行（仓库根目录）：julia --project julia/ch05_bif_pitchfork_opinion.jl
+    # 运行（仓库根目录）：julia --project julia/ch05/ch05_bif_pitchfork_opinion.jl
     # 输出：images/bif-pitchfork-opinion.png
 
 
@@ -334,7 +334,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 鞍结分岔示意图：x = ±√μ 上实下虚、箭头轴 L 形版式
-    # 运行（仓库根目录）：julia --project julia/ch05_bif_saddle.jl
+    # 运行（仓库根目录）：julia --project julia/ch05/ch05_bif_saddle.jl
     # 输出：images/bif-saddle.png
 
 
@@ -378,7 +378,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Budworm 模型稳定/不稳定平衡点的三维分布
-    # 运行（仓库根目录）：julia --project julia/ch05_bif_saddle_budworm_3d.jl
+    # 运行（仓库根目录）：julia --project julia/ch05/ch05_bif_saddle_budworm_3d.jl
     # 输出：images/bif-budworm-3d.png
 
 
@@ -413,7 +413,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Lac 操纵子模型的平衡曲线与流箭头（鞍结分岔）
-    # 运行（仓库根目录）：julia --project julia/ch05_bif_saddle_lac.jl
+    # 运行（仓库根目录）：julia --project julia/ch05/ch05_bif_saddle_lac.jl
     # 输出：images/bif-lac.png
 
 
@@ -465,7 +465,7 @@ let
     _FIGURE_TMP_READY
     # SNIC 示意图（θ-γ 平面）：θ=0 红色虚线平凡分支、θ=±θ* 蓝色点线周期分支（中段断开）、
     # 红色实/虚 S 形连接弧
-    # 运行（仓库根目录）：julia --project julia/ch05_bif_snic.jl
+    # 运行（仓库根目录）：julia --project julia/ch05/ch05_bif_snic.jl
     # 输出：images/bif-snic.png
 
 
@@ -536,7 +536,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Allee 效应模型的稳定性分支与流箭头（跨临界分岔）
-    # 运行（仓库根目录）：julia --project julia/ch05_bif_trans_allee.jl
+    # 运行（仓库根目录）：julia --project julia/ch05/ch05_bif_trans_allee.jl
     # 输出：images/bif-transcritical-allee.png
 
 
@@ -601,7 +601,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 双稳态（一）：亚临界 Hopf 规范形 dot(r) = r(μ + r² - r⁴) 的分岔图
-    # 运行（仓库根目录）：julia --project julia/ch05_bistability1.jl
+    # 运行（仓库根目录）：julia --project julia/ch05/ch05_bistability1.jl
     # 输出：images/bistability1.png
     #
     # 非零分支即 μ = r⁴ - r²（s = r² 的两支），鞍结点在 μ_S = -1/4（r ≈ 0.71）；
@@ -649,7 +649,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 双稳态（二）：dot(r) = r(μ - r² + r⁴ - 0.28r⁶) 的 S 形分岔图与磁滞回线
-    # 运行（仓库根目录）：julia --project julia/ch05_bistability2.jl
+    # 运行（仓库根目录）：julia --project julia/ch05/ch05_bistability2.jl
     # 输出：images/bistability2.png
     #
     # 非零分支按 s = r² 参数化：μ(s) = s - s² + 0.28s³。

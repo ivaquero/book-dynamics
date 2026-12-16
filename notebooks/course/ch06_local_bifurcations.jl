@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`06-局部分岔.typ`。
 
-代码来源：`julia/ch06_*.jl`（共 1 个脚本）。
+代码来源：`julia/ch06/ch06_*.jl`（共 1 个脚本）。
 """
 
 # ╔═╡ fb340169-ac7b-5d74-988c-6f600d234048
@@ -69,7 +69,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 同宿分岔：C 从负到正扫过时轨迹形态的变化
-    # 运行（仓库根目录）：julia --project julia/ch06_bif_homoclinic.jl
+    # 运行（仓库根目录）：julia --project julia/ch06/ch06_bif_homoclinic.jl
     # 输出：images/bif-homoclinic.png
 
 

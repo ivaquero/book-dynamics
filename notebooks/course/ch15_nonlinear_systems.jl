@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`15-非线性系统.typ`。
 
-代码来源：`julia/ch15_*.jl`（共 1 个脚本）。
+代码来源：`julia/ch15/ch15_*.jl`（共 1 个脚本）。
 """
 
 # ╔═╡ 8d230312-286a-518e-ac65-f4464e5965c2
@@ -74,7 +74,7 @@ let
     # 原图为 MATLAB 风格：淡紫灰 #EAEAF2 底、密集红色轨线、左右贴边蓝色虚线
     # 长轨线、稀疏淡蓝小箭头底纹、框外黑色刻度 -3..3、粗体 x/y 轴标。
     # 数百条轨线存纯矢量 SVG 过大，沿用 gaussian-map 的 PNG + base64 外壳。
-    # 运行（仓库根目录）：julia --project julia/ch15_linearization.jl
+    # 运行（仓库根目录）：julia --project julia/ch15/ch15_linearization.jl
     # 输出：images/linearization.png
 
 

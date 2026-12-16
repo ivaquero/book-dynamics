@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`04-哈密顿系统II.typ`。
 
-代码来源：`julia/ch04_*.jl`（共 7 个脚本）。
+代码来源：`julia/ch04/ch04_*.jl`（共 7 个脚本）。
 """
 
 # ╔═╡ 5521300f-59c9-5683-a34a-79c320c90263
@@ -69,7 +69,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 受迫 Duffing 振子的幅频响应：γ 先升后扫，记录稳态振幅 r
-    # 运行（仓库根目录）：julia --project julia/ch04_bif_duffing.jl
+    # 运行（仓库根目录）：julia --project julia/ch04/ch04_bif_duffing.jl
     # 输出：images/bif-duffing.png
 
 
@@ -140,7 +140,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 受迫 Duffing 方程的相图与庞加莱截面
-    # 运行（仓库根目录）：julia --project julia/ch04_duffing.jl
+    # 运行（仓库根目录）：julia --project julia/ch04/ch04_duffing.jl
     # 输出：images/eq-duffing.png
 
 
@@ -203,7 +203,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Duffing 方程（Γ = 0，阻尼 k = 0.3）的相图：双阱、鞍点与分界线
-    # 运行（仓库根目录）：julia --project julia/ch04_duffing_phase.jl
+    # 运行（仓库根目录）：julia --project julia/ch04/ch04_duffing_phase.jl
     # 输出：images/duffing-phase.png
     #
     # 系统（正文第 4 章例，α = 1, β = -1, k = 0.3, Γ = 0）：
@@ -282,7 +282,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 四维哈密顿系统的三维轨道投影 (p1, q1, q2)
-    # 运行（仓库根目录）：julia --project julia/ch04_hamiltonian2.jl
+    # 运行（仓库根目录）：julia --project julia/ch04/ch04_hamiltonian2.jl
     # 输出：images/hamiltonian2.png
 
 
@@ -319,7 +319,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 庞加莱截面概念图：螺旋轨线自 Σ（正 x 轴）出发绕行，每圈交回截面一次
-    # 运行（仓库根目录）：julia --project julia/ch04_map_poincare.jl
+    # 运行（仓库根目录）：julia --project julia/ch04/ch04_map_poincare.jl
     # 输出：images/poincare-sec.png
 
 
@@ -374,7 +374,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 庞加莱截面的逐周期半径：打印 9 个采样值
-    # 运行（仓库根目录）：julia --project julia/ch04_map_poincare_pts.jl
+    # 运行（仓库根目录）：julia --project julia/ch04/ch04_map_poincare_pts.jl
     # 无输出图片；stdout 打印 i = x_i。
 
 
@@ -400,7 +400,7 @@ let
     _FIGURE_TMP_READY
     # 案例系统 r(θ)=r0/(1+r0·θ) 的庞加莱截面验证图：
     # (a) 相平面螺旋轨线 + 截面射线 Σ + 返回点；(b) 返回映射 P(r)=r/(1+2πr) 的蛛网下降
-    # 运行（仓库根目录）：julia --project julia/ch04_poincare_sec2.jl
+    # 运行（仓库根目录）：julia --project julia/ch04/ch04_poincare_sec2.jl
     # 输出：images/poincare-sec2.png
 
 

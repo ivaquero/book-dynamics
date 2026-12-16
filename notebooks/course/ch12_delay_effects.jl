@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`12-延迟效应.typ`。
 
-代码来源：`julia/ch12_*.jl`（共 5 个脚本）。
+代码来源：`julia/ch12/ch12_*.jl`（共 5 个脚本）。
 """
 
 # ╔═╡ d597f5a2-b0a0-553b-8c49-d94e0820019d
@@ -69,7 +69,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 第 12 章：延迟方程 x' = -x(t-τ) 的稳定性切换
-    # 运行（仓库根目录）：julia --project julia/ch12_dde_switch.jl
+    # 运行（仓库根目录）：julia --project julia/ch12/ch12_dde_switch.jl
     # 输出：images/dde-switch.png
 
 
@@ -123,7 +123,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 时滞 Lotka–Volterra 捕食者妊娠期的分岔级联：τ = 1, 1.2, 1.25, 1.5 的相平面
-    # 运行（仓库根目录）：julia --project julia/ch12_lv_delay.jl
+    # 运行（仓库根目录）：julia --project julia/ch12/ch12_lv_delay.jl
     # 输出：images/lv-delay.png
     #
     # 模型（正文第 12 章，r₁ = r₂ = 1, a₁₁ = a₁₂ = 1, a₂₁ = 2, a₂₂ = 1）：
@@ -198,8 +198,8 @@ md"""
 let
     _FIGURE_TMP_READY
     # 时滞 Lotka–Volterra 妊娠模型的周期判据：截面最小时移（正文 12:155–160）
-    # 运行（仓库根目录）：julia --project julia/ch12_lv_section.jl
-    # 输出：stdout（无配图；成图见 julia/ch12_lv_delay.jl）
+    # 运行（仓库根目录）：julia --project julia/ch12/ch12_lv_section.jl
+    # 输出：stdout（无配图；成图见 julia/ch12/ch12_lv_delay.jl）
     #
     # 正文的判据：对每个 τ，积分到 t_end 后丢弃前段暂态，取 y 上穿平衡值 y* = 1/3 时
     # 记录的 x 序列 s，令周期 p = 满足 max|s[i+p] - s[i]| 足够小的最小正整数 p；
@@ -271,7 +271,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 第 12 章：Mackey–Glass 方程随 Hill 指数 n 的失稳（动画改静态快照）
-    # 运行（仓库根目录）：julia --project julia/ch12_mckey.jl
+    # 运行（仓库根目录）：julia --project julia/ch12/ch12_mckey.jl
     # 输出：images/mckey-glass-n.png
 
 
@@ -305,7 +305,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 第 12 章：Mackey–Glass 在 (τ, n) 平面上的振荡/收敛分区
-    # 运行（仓库根目录）：julia --project julia/ch12_mckey_.jl
+    # 运行（仓库根目录）：julia --project julia/ch12/ch12_mckey_.jl
     # 输出：images/mckey-stability.png
     # 与正文 12.x 的解析门槛 τ_c(n) 对应：数值分区（灰度）+ 理论边界（红线）+
     # ch12_mckey.jl 所用切线 τ = 0.2（蓝虚线），三线互证。

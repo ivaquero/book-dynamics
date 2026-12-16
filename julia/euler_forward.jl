@@ -8,7 +8,7 @@ function euler_forward(f, t, y₀)
     y = zeros(length(t))
     y[1] = y₀
 
-    for ii ∈ 1:length(t)-1
+    for ii in firstindex(t):(lastindex(t) - 1)
         y[ii+1] = y[ii] + h * f(t[ii], y[ii])
     end
 

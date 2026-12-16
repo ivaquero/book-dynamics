@@ -271,6 +271,6 @@ $
 本章哈密顿系统与 Duffing 方程的图示由以下脚本生成：
 
 #companion(
-  "julia/ch03_hamiltonian.jl",
-  "julia/ch03_duffing.jl",
+  "julia/ch03/ch03_hamiltonian.jl",
+  "julia/ch03/ch03_duffing.jl",
 )

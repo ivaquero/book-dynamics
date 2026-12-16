@@ -15,7 +15,7 @@ function runge_kutta(f, t, y₀)
     y = zeros(n_steps + 1)
     y[1] = y₀
 
-    for ii ∈ 1:n_steps
+    for ii in eachindex(k₁)
         k₁[ii] = f(t[ii], y[ii])
         k₂[ii] = f(t[ii] + h / 2, y[ii] + h * k₁[ii] / 2)
         k₃[ii] = f(t[ii] + h / 2, y[ii] + h * k₂[ii] / 2)

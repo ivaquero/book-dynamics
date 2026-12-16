@@ -27,12 +27,12 @@ typst compile --root . slides/lagrange.typ slides/lagrange.pdf
 
 ## 配套代码
 
-`julia/chXX_*.jl` 是各章绘图与数值实验脚本（共 97 个），`julia/Dynamics/` 是跨章共享的模型、积分器与绘图工具（含 `systems.jl`、`integrators.jl`、`plotting.jl`、`style.jl`、`ca.jl`、`sections.jl` 等模块；元胞自动机的演化核复用 `CellularAutomata.jl`，`ca.jl` 只做输出形状与记号封装；第 18 章的多主体仿真复用 `Agents.jl`，空间、邻居索引、调度与迁移都由该包承担）。依赖声明统一在根目录 `Project.toml`（CairoMakie、DifferentialEquations、DynamicPolynomials、Groebner、Agents 等，以及 PlutoPages 等笔记站依赖），要求 Julia 1.10+（CI 使用 1.13.5，两份 `Manifest.toml` 均锁定 1.13.5）。
+`julia/chNN/chNN_*.jl` 是各章绘图与数值实验脚本（共 106 个，按章分置于 `julia/ch01/`–`julia/ch18/` 子目录），`julia/` 顶层保留跨章共用工具与通用示例，`julia/Dynamics/` 是跨章共享的模型、积分器与绘图工具（含 `systems.jl`、`integrators.jl`、`plotting.jl`、`style.jl`、`ca.jl`、`sections.jl` 等模块；元胞自动机的演化核复用 `CellularAutomata.jl`，`ca.jl` 只做输出形状与记号封装；第 18 章的多主体仿真复用 `Agents.jl`，空间、邻居索引、调度与迁移都由该包承担）。依赖声明统一在根目录 `Project.toml`（CairoMakie、DifferentialEquations、DynamicPolynomials、Groebner、Agents 等，以及 PlutoPages 等笔记站依赖），要求 Julia 1.10+（CI 使用 1.13.5，两份 `Manifest.toml` 均锁定 1.13.5）。
 
 从仓库根目录运行单个脚本：
 
 ```bash
-julia --project julia/ch02_logistic_eq.jl
+julia --project julia/ch02/ch02_logistic_eq.jl
 ```
 
 脚本默认按 `julia/Dynamics/src/style.jl` 的成书样式绘图，并把 SVG 写到 `images/`。章末「配套代码」清单列出该章实际使用的脚本；`chNN` 前缀指主要服务的章节，并非严格一一对应，个别脚本被前后两章共用，以清单为准。
@@ -45,7 +45,7 @@ julia --project=julia/Dynamics julia/verify_figures.jl
 
 ## 交互笔记
 
-`notebooks/course/` 收录 19 个 Pluto 笔记本（前言、第 1–18 章），附录 A–D 的 4 个笔记本位于同级的 `notebooks/extras/`；两者与仓库根目录的每个 Typst 源文件一一对应。`ch01`–`ch18` 的 95 个 `julia/ch*.jl` 绘图脚本按章聚合：每章一个 notebook，每个源脚本占一个 `let` 单元格以避免全局变量冲突，末尾以 `_show_result(main())` 内联显示图形；`Dynamics.figure_path` 在 notebook 中被重定向到临时目录，运行章节代码不会覆盖 `images/` 中的成书插图。`00`、`B`–`D` 没有对应脚本，只保留导航占位页。
+`notebooks/course/` 收录 19 个 Pluto 笔记本（前言、第 1–18 章），附录 A–D 的 4 个笔记本位于同级的 `notebooks/extras/`；两者与仓库根目录的每个 Typst 源文件一一对应。`ch01`–`ch18` 的 106 个 `julia/chNN/chNN_*.jl` 绘图脚本按章聚合：每章一个 notebook，每个源脚本占一个 `let` 单元格以避免全局变量冲突，末尾以 `_show_result(main())` 内联显示图形；`Dynamics.figure_path` 在 notebook 中被重定向到临时目录，运行章节代码不会覆盖 `images/` 中的成书插图。`00`、`B`–`D` 没有对应脚本，只保留导航占位页。
 
 发布沿用 `blog-julia/pluto-deployment-environment` 的 PlutoPages 体系：书籍脚本与笔记站共用根目录的 `Project.toml`、`Manifest.toml`，部署配置位于根目录的 `PlutoDeployment.toml`。直接依赖按用途限定为：数学笔记使用的 `Colors`、`ForwardDiff`、`QuadGK`、`ReverseDiff`、`PlutoUI`，课程脚本与 `Dynamics` 包使用的 `Agents`、`CairoMakie`、`CellularAutomata`、`DynamicPolynomials`、`Groebner`、`DifferentialEquations`，框架所需的 `HypertextLiteral`、`Pluto`、`PlutoPages`、`PlutoSliderServer`，以及以本地路径接入的 `Dynamics`。没有引入 `Turing`、`Tidier`、`RDatasets`、`GLM` 等无关包，`Manifest.toml` 只保留必要传递依赖。本地生成：
 
@@ -61,7 +61,7 @@ julia --project=. notebooks_build.jl
 julia --project=julia/Dynamics -e 'using Pkg; Pkg.test()'
 ```
 
-`julia/Dynamics/test/` 的契约测试比对右端函数、积分终态与符号计算结果，基线以 Julia 字面量固化在 `julia/Dynamics/test/baselines/`。基线覆盖第 1–4、6–14 章及符号计算。第 8、12 两章除右端函数与积分终态外，还固化了 Poincaré 截面周期判据（`dde_rk4`、`crossings`、`section_period`、`cluster_means`、`local_maxima`）：时滞 LV 在 τ = 1、1.2、1.25、1.5 处给出周期 1、2、4、5，Lorenz 在 ρ = 100.0 与 99.96 处的「截面点数 / 每周期绕瓣圈数 / 周期长度」分别为 1/3/1.098 与 2/6/2.197；第 6 章的 Gröbner 基线进一步回代出七个实临界点。逐档数值可用 `julia/ch12_lv_section.jl` 与 `julia/ch08_lorenz_window.jl` 复现。
+`julia/Dynamics/test/` 的契约测试比对右端函数、积分终态与符号计算结果，基线以 Julia 字面量固化在 `julia/Dynamics/test/baselines/`。基线覆盖第 1–4、6–14 章及符号计算。第 8、12 两章除右端函数与积分终态外，还固化了 Poincaré 截面周期判据（`dde_rk4`、`crossings`、`section_period`、`cluster_means`、`local_maxima`）：时滞 LV 在 τ = 1、1.2、1.25、1.5 处给出周期 1、2、4、5，Lorenz 在 ρ = 100.0 与 99.96 处的「截面点数 / 每周期绕瓣圈数 / 周期长度」分别为 1/3/1.098 与 2/6/2.197；第 6 章的 Gröbner 基线进一步回代出七个实临界点。逐档数值可用 `julia/ch12/ch12_lv_section.jl` 与 `julia/ch08/ch08_lorenz_window.jl` 复现。
 
 `.github/workflows/build.yml` 在 push、pull_request 与手动触发时依次安装中文字体、运行图文溯源预检、执行 Julia 测试、编译全书与讲义并上传 PDF artifact。`.github/workflows/notebooks.yml` 独立负责 Pluto 笔记站的生成与 Pages 部署。
 
@@ -77,7 +77,7 @@ lib/lib.typ           版式、编号环境与章末参考文献
 lib/dynam.bib         参考文献
 lib/info.toml         书名、作者、页眉页脚
 lib/qooklet-styles.toml  楷体字体链的样式覆盖（见「构建」一节）
-julia/                绘图与数值实验脚本（julia/Dynamics/ 为共享包）
+julia/                绘图与数值实验脚本：ch01/–ch18/ 按章存放 ch*.jl，顶层为通用工具，Dynamics/ 为共享包
 julia/verify_figures.jl  图文溯源预检脚本
 notebooks/course/       前言与第 1–18 章的 notebook（含并入的数学交互小节）
 notebooks/extras/       附录 A–D 的 notebook（附录 A 含并入的数学交互小节）

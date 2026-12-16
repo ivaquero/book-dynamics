@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`02-种群与极限环.typ`。
 
-代码来源：`julia/ch02_*.jl`（共 6 个脚本）。
+代码来源：`julia/ch02/ch02_*.jl`（共 10 个脚本）。
 """
 
 # ╔═╡ f4ed2082-5d28-5500-8f79-b408004aacf9
@@ -86,7 +86,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 步长对 Euler 轨迹的影响（Lotka-Volterra 默认系数）
-    # 运行（仓库根目录）：julia --project julia/ch02_growth_rate.jl
+    # 运行（仓库根目录）：julia --project julia/ch02/ch02_growth_rate.jl
     # 输出：images/growth-rate.png
 
 
@@ -130,7 +130,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Holling-Tanner 捕食-被捕食系统：时间序列与相图
-    # 运行（仓库根目录）：julia --project julia/ch02_holling_tanner.jl
+    # 运行（仓库根目录）：julia --project julia/ch02/ch02_holling_tanner.jl
     # 输出：images/holling-tanner.png
 
 
@@ -171,7 +171,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Logistic 方程：不同初值的增长曲线
-    # 运行（仓库根目录）：julia --project julia/ch02_logistic_eq.jl
+    # 运行（仓库根目录）：julia --project julia/ch02/ch02_logistic_eq.jl
     # 输出：images/logistic-eq.png
 
 
@@ -212,7 +212,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # SEIR 传染病模型：不同传播倍率 ϱ 下的感染曲线
-    # 运行（仓库根目录）：julia --project julia/ch02_mod_seir.jl
+    # 运行（仓库根目录）：julia --project julia/ch02/ch02_mod_seir.jl
     # 输出：images/mod-seir.png
 
 
@@ -255,7 +255,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # SIR 传染病模型：三种初始感染规模下的 S/I/R 时间演化
-    # 运行（仓库根目录）：julia --project julia/ch02_mod_sir.jl
+    # 运行（仓库根目录）：julia --project julia/ch02/ch02_mod_sir.jl
     # 输出：images/mod-sir.png
 
 
@@ -301,7 +301,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 复制子方程：从收益表到向量场
-    # 运行（仓库根目录）：julia --project julia/ch02_replicator.jl
+    # 运行（仓库根目录）：julia --project julia/ch02/ch02_replicator.jl
     # 输出：终端打印 X(400)；images/replicator-eq.png
 
 

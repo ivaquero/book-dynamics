@@ -408,7 +408,7 @@ $ (C, frac(1, 20 C) ± sqrt((frac(1, 20 C))^2 + 0.1)) $
 本章同宿分岔的图示与 Gröbner 基、多项式约化、S-多项式的符号计算由以下脚本生成：
 
 #companion(
-  "julia/ch06_bif_homoclinic.jl",
+  "julia/ch06/ch06_bif_homoclinic.jl",
   "julia/sympy/groebner.jl",
   "julia/sympy/polynomial.jl",
   "julia/sympy/s_polynomial.jl",

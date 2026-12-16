@@ -409,7 +409,7 @@ Boids 之所以活到今天，是因为它*便宜*：配合空间索引后每个
 本章三幅图全部由脚本生成，且都是矢量 SVG 直接落盘（无像素图，故不需要第 11 章那套 base64 内嵌步骤）。空间、邻居索引、随机调度、主体迁移与逐拍数据导出由 `Agents.jl`（v7）提供：`GridSpaceSingle` 配 `metric = :chebyshev` 与 `metric = :manhattan` 给出谢林的两种邻域，`ContinuousSpace` 给出鸟群的周期连续场地，`StandardABM` 的 `agent_step!` 与 `model_step!` 分别承担主体动作与世界级更新，`run!(; mdata, when)` 负责统计量采集。脚本只定义主体类型、一条规则函数与若干序参量函数；糖域的糖地图、帕累托恒等式一节的全部数值，以及三幅图的绘制走 `Dynamics` 的既有约定（`book_theme!`、`Dynamics.save`）：
 
 #companion(
-  "julia/ch18_schelling.jl",
-  "julia/ch18_sugarscape.jl",
-  "julia/ch18_boids.jl",
+  "julia/ch18/ch18_schelling.jl",
+  "julia/ch18/ch18_sugarscape.jl",
+  "julia/ch18/ch18_boids.jl",
 )

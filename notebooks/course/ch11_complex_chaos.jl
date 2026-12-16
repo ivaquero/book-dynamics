@@ -18,7 +18,7 @@ md"""
 
 对应 Typst 源文件：`11-复数型混沌.typ`。
 
-代码来源：`julia/ch11_*.jl`（共 12 个脚本）。
+代码来源：`julia/ch11/ch11_*.jl`（共 12 个脚本）。
 """
 
 # ╔═╡ 08b6edba-90ad-52ca-8c38-675552cd4a0c
@@ -72,7 +72,7 @@ let
     # 重点是最后一格——用可闭合多边形的 shoelace 公式实测 Koch 岛的面积与周长，
     # 验证"周长趋于无穷而面积趋于 2"这对反直觉的闭式结果（正文给出推导）；
     # 再用框格计数在有限阶 Koch 曲线上证维数，并显示它在小尺度上如何崩溃。
-    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch11_cantor_koch.jl
+    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch11/ch11_cantor_koch.jl
     # 输出：images/fractal-cantor-koch.png
 
 
@@ -266,7 +266,7 @@ let
     # 第三张是"开集条件失效"的反例——同样的三个不动点但压缩比改成 2/3，
     # 三张副本彼此重叠，吸引子被填满成整个三角形（实测 D → 2），
     # 而相似维公式 3·(2/3)^D = 1 却给出 D = 2.709 > 2，从而说明该公式必须有无重叠前提。
-    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch11_chaos_game.jl
+    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch11/ch11_chaos_game.jl
     # 输出：images/fractal-chaos-game.png
 
 
@@ -462,7 +462,7 @@ let
     # 第 11 章「迭代函数系统」配图：Barnsley 蕨的概率版 IFS。
     # 忠实复刻 book-probability/python/fractals.py 的 fractals/fern：四条仿射映射按
     # 0.85 / 0.07 / 0.07 / 0.01 抽取，5 万点，绿色散点，figsize 6×9。
-    # 运行（仓库根目录）：julia --project julia/ch11_fern_ifs.jl
+    # 运行（仓库根目录）：julia --project julia/ch11/ch11_fern_ifs.jl
     # 输出：images/fern-ifs.png
 
 
@@ -503,7 +503,7 @@ let
     # 分形三谱以 ch11_multifractal.jl 与书中数值表为准，本图仅作另一套约定的独立
     # 实现对照。
     #
-    # 运行（仓库根目录）：julia --project julia/ch11_general_dim.jl
+    # 运行（仓库根目录）：julia --project julia/ch11/ch11_general_dim.jl
     # 输出：images/general-dim.png
 
 
@@ -545,7 +545,7 @@ let
     # 第 11 章「分形曲线」配图：三阶 Koch 曲线。
     # 忠实复刻 book-probability/python/fractals.py 的 fractals/koch_curve：
     # 海龟命令 0°/60°/−120°/60°，size=600、n=3、起点 (−300,−50)，蓝色实线。
-    # 运行（仓库根目录）：julia --project julia/ch11_koch_curve.jl
+    # 运行（仓库根目录）：julia --project julia/ch11/ch11_koch_curve.jl
     # 输出：images/koch-curve.png
 
 
@@ -581,7 +581,7 @@ let
     # 第 11 章「分形曲线」配图：三阶 Koch 雪花。
     # 忠实复刻 book-probability/python/fractals.py 的 fractals/koch_flake：
     # 三条 Koch 边首尾相接，size=400、n=3、起点 (−200,100)，蓝色实线。
-    # 运行（仓库根目录）：julia --project julia/ch11_koch_flake.jl
+    # 运行（仓库根目录）：julia --project julia/ch11/ch11_koch_flake.jl
     # 输出：images/koch-flake.png
 
 
@@ -617,7 +617,7 @@ let
     # Mandelbrot 集边界结构示意图（对照原图 images/mandelbrot-boundary.png 复现）
     # 解析线稿：主心形（周期 1  bulb，c(θ) = e^{iθ}/2 − e^{2iθ}/4）+ 周期 2 圆盘
     # |c+1| = 1/4 + Re/Im 参考线；两叶在 c = −0.75 外切（正文 L215 的推导对象）。
-    # 运行（仓库根目录）：julia --project julia/ch11_mandelbrot_boundary.jl
+    # 运行（仓库根目录）：julia --project julia/ch11/ch11_mandelbrot_boundary.jl
     # 输出：images/mandelbrot-boundary.png
 
 
@@ -677,7 +677,7 @@ let
     #   D_q  = τ(q)/(q−1)，  D_1 = −Σ p_i log2 p_i（q=1 取极限）
     #   α(q) = dτ/dq，       f(α) = q α − τ(q)             （Legendre 变换）
     # 脚本同时用真实测度向量做数值计算，并与解析值逐点比对，打印最大偏差。
-    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch11_multifractal.jl
+    # 运行（仓库根目录）：julia --project=julia/Dynamics julia/ch11/ch11_multifractal.jl
     # 输出：images/fractal-multifractal.png
 
 
@@ -816,7 +816,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Julia 集：z → z² + (0.9+0.5i) 的逃逸时间图
-    # 运行（仓库根目录）：julia --project julia/ch11_set_julia.jl
+    # 运行（仓库根目录）：julia --project julia/ch11/ch11_set_julia.jl
     # 输出：images/julia-set.png
 
 
@@ -843,7 +843,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Mandelbrot 集：生成书稿引用的 images/mandelbrot-set.png
-    # 运行（仓库根目录）：julia --project julia/ch11_set_mandelbrot.jl
+    # 运行（仓库根目录）：julia --project julia/ch11/ch11_set_mandelbrot.jl
     # 输出：images/mandelbrot-set.png（覆盖同名参考图，使书稿直接引用生成结果）
     #
     # 参考图的关键约定：
@@ -952,7 +952,7 @@ let
     # 第 11 章「IFS 与自相似」配图：递归四分方格。
     # 忠实复刻 book-probability/python/fractals.py 的 fractals/sierpinski_square：
     # 起点 (−100,−100)、边长 100、递归 3 层，最小方格蓝色、祖先方格浅灰。
-    # 运行（仓库根目录）：julia --project julia/ch11_sierpinski_square.jl
+    # 运行（仓库根目录）：julia --project julia/ch11/ch11_sierpinski_square.jl
     # 输出：images/sierpinski-square.png
 
 
@@ -993,7 +993,7 @@ let
     # 第 11 章「IFS 与自相似」配图：递归填充三角形。
     # 忠实复刻 book-probability/python/fractals.py 的 fractals/sierpinski_triangle：
     # 顶点 (−100,−50)/(0,100)/(100,−50)、递归 3 层，每一深度用一种颜色填充。
-    # 运行（仓库根目录）：julia --project julia/ch11_sierpinski_triangle.jl
+    # 运行（仓库根目录）：julia --project julia/ch11/ch11_sierpinski_triangle.jl
     # 输出：images/sierpinski-triangle.png
 
 

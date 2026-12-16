@@ -8,7 +8,7 @@ function euler_improved(f, t, y₀)
     y = zeros(length(t))
     y[1] = y₀
 
-    for ii ∈ 1:length(t)-1
+    for ii in firstindex(t):(lastindex(t) - 1)
         k₁ = f(t[ii], y[ii])
         k₂ = f(t[ii] + h, y[ii] + h * k₁)
         y[ii+1] = y[ii] + h * (k₁ + k₂) / 2

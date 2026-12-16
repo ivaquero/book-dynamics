@@ -111,7 +111,7 @@ $ dot(X) = frac(dot(A)(A + B) - A (dot(A) + dot(B)), (A + B)^2) = (r_A - r_B) X 
 $ dot(X) = 0.5 (X + 1) X (X - 1). $
 
 #example[
-  *稳定性（把上面这条流线读完）。*在区间 $[0, 1]$ 上只有两个平衡点：$X = 0$（全是背叛者）与 $X = 1$（全是合作者），$X = -1$ 落在定义域外。记右端为 $f(X)$，则 $f'(X) = 0.5 (3X^2 - 1)$，于是 $f'(0) = -0.5 < 0$ 而 $f'(1) = +1 > 0$：$X = 0$ 渐近稳定，$X = 1$ 不稳定。也可以不看导数，直接读符号——$0 < X < 1$ 时 $(X+1) > 0$、$X > 0$、$(X - 1) < 0$，故 $dot(X) < 0$ 恒成立，合作者的比例单调下降。结论：在这组收益下合作者必然被清除，不论初始多占优势。用 RK4 从 $X_0 = 0.6$ 积分 $400$ 个时间单位，终点为 $0.00000$；脚本 `julia/ch02_replicator.jl` 可复现这条轨迹。
+  *稳定性（把上面这条流线读完）。*在区间 $[0, 1]$ 上只有两个平衡点：$X = 0$（全是背叛者）与 $X = 1$（全是合作者），$X = -1$ 落在定义域外。记右端为 $f(X)$，则 $f'(X) = 0.5 (3X^2 - 1)$，于是 $f'(0) = -0.5 < 0$ 而 $f'(1) = +1 > 0$：$X = 0$ 渐近稳定，$X = 1$ 不稳定。也可以不看导数，直接读符号——$0 < X < 1$ 时 $(X+1) > 0$、$X > 0$、$(X - 1) < 0$，故 $dot(X) < 0$ 恒成立，合作者的比例单调下降。结论：在这组收益下合作者必然被清除，不论初始多占优势。用 RK4 从 $X_0 = 0.6$ 积分 $400$ 个时间单位，终点为 $0.00000$；脚本 `julia/ch02/ch02_replicator.jl` 可复现这条轨迹。
 ]
 
 #figure(
@@ -452,12 +452,12 @@ $ I_bold(X) (J) = frac(Δ Θ, 2pi) $
 本章种群动力学模型的数值模拟由以下脚本生成：
 
 #companion(
-  "julia/ch02_logistic_eq.jl",
-  "julia/ch02_growth_rate.jl",
-  "julia/ch02_holling_tanner.jl",
-  "julia/ch02_mod_sir.jl",
-  "julia/ch02_mod_seir.jl",
-  "julia/ch02_replicator.jl",
+  "julia/ch02/ch02_logistic_eq.jl",
+  "julia/ch02/ch02_growth_rate.jl",
+  "julia/ch02/ch02_holling_tanner.jl",
+  "julia/ch02/ch02_mod_sir.jl",
+  "julia/ch02/ch02_mod_seir.jl",
+  "julia/ch02/ch02_replicator.jl",
   "julia/sympy/eq_logistic.jl",
   "julia/sympy/eq_holling_tanner_jac.jl",
 )

@@ -31,7 +31,7 @@ end
 
 二维（或一般维）延迟方程 `du/dt = f(u(t), u(t - lag*dt), p)` 的定步长 RK4 步段法。
 历史段取常向量 `history`；延迟量在 RK 的半步处取相邻两个历史网格点的均值（线性插值），
-与 `julia/ch12_lv_delay.jl` 的做法逐字一致，故本函数与成图脚本同源。
+与 `julia/ch12/ch12_lv_delay.jl` 的做法逐字一致，故本函数与成图脚本同源。
 
 返回 `dim × (n_steps + lag + 1)` 矩阵，第 `j` 列对应时刻 `t_j = (j - lag - 1) * dt`；
 前 `lag + 1` 列为历史段。要求 `lag` 为整数，即 `τ` 是 `dt` 的整数倍。
@@ -69,7 +69,8 @@ end
 function crossings(times, carrier, tracked, level)
     t_cross = Float64[]
     vals = Float64[]
-    @inbounds for i in 1:length(carrier)-1
+    @inbounds for i in eachindex(carrier)
+        i == lastindex(carrier) && break
         c1, c2 = carrier[i], carrier[i + 1]
         if c1 < level <= c2
             th = (level - c1) / (c2 - c1)
@@ -93,7 +94,7 @@ function section_period(s; tol = 1e-4, max_period = 64)
     n = length(s)
     for p in 1:min(max_period, div(n, 6))
         ok = true
-        @inbounds for i in 1:n-p
+        @inbounds for i in firstindex(s):(lastindex(s) - p)
             if abs(s[i + p] - s[i]) > tt
                 ok = false
                 break
@@ -138,7 +139,7 @@ end
 function local_maxima(times, v)
     tm = Float64[]
     vm = Float64[]
-    @inbounds for i in 2:length(v)-1
+    @inbounds for i in (firstindex(v) + 1):(lastindex(v) - 1)
         if v[i] > v[i - 1] && v[i] >= v[i + 1]
             push!(tm, times[i])
             push!(vm, v[i])

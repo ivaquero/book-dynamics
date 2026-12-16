@@ -1,4 +1,5 @@
-# 图文溯源预检：校验正文 image() 引用与 julia/*.jl 输出之间的双向映射。
+# 图文溯源预检：校验正文 image() 引用与 julia 脚本输出的双向映射。
+# 扫描 julia/ 顶层脚本以及 julia/chNN/、julia/sympy/ 子目录（跳过 julia/Dynamics/ 包源码）。
 # 运行（仓库根目录）：julia --project=julia/Dynamics julia/verify_figures.jl
 # 退出码：存在 FAIL 级问题时为 1，否则 0（WARN 不影响）。
 #
@@ -48,8 +49,14 @@ function script_outputs()
     outs = Dict{String, Vector{String}}()   # "images/x.png" => ["julia/xxx.jl", ...]
     fmt_re = r"""fmt\s*=\s*\x22(\w+)\x22"""
     jldir = joinpath(ROOT, "julia")
+    dirs = String[jldir]
+    for sub in sort(readdir(jldir))
+        sub == "Dynamics" && continue
+        d = joinpath(jldir, sub)
+        isdir(d) && push!(dirs, d)
+    end
     script_files = String[]
-    for d in (jldir, joinpath(jldir, "sympy"))
+    for d in dirs
         for f in sort(filter(e -> endswith(e, ".jl") && e != "verify_figures.jl", readdir(d)))
             push!(script_files, "julia/" * replace(relpath(joinpath(d, f), jldir), '\\' => '/'))
         end

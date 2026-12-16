@@ -30,7 +30,7 @@ md"""
 
 对应 Typst 源文件：`01-平面系统.typ`。
 
-代码来源：`julia/ch01_*.jl`（共 8 个脚本）。
+代码来源：`julia/ch01/ch01_*.jl`（共 8 个脚本）。
 """
 
 # ╔═╡ dba57b99-7de7-54ac-ba2b-a266025c8922
@@ -81,7 +81,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 临界点分类图
-    # 运行（仓库根目录）：julia --project julia/ch01_critical.jl
+    # 运行（仓库根目录）：julia --project julia/ch01/ch01_critical.jl
 
 
     function prepare_system_data(coefs=(9 / 7, -4 / 7, 8 / 7, -9 / 7); xy_range=(0, 100, 0, 100), n_points=15)
@@ -148,7 +148,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 分岔课件线性相图（复特征值）：面板 a 不稳定螺点、b 稳定螺点、c 中心。
-    # 运行（仓库根目录）：julia --project julia/ch01_eigen_complex.jl
+    # 运行（仓库根目录）：julia --project julia/ch01/ch01_eigen_complex.jl
     # 输出：images/eigen-complex.png
 
     function create_plot()
@@ -172,7 +172,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 分岔课件线性相图（相异实特征值）：面板 a 不稳定结点、b 稳定结点、c 鞍点。
-    # 运行（仓库根目录）：julia --project julia/ch01_eigen_real_distinct.jl
+    # 运行（仓库根目录）：julia --project julia/ch01/ch01_eigen_real_distinct.jl
     # 输出：images/eigen-real-distinct.png
 
     function create_plot()
@@ -197,7 +197,7 @@ let
     _FIGURE_TMP_READY
     # 重特征值两情形相图
     # 面板：a 星形结点（λ=1，可对角化 A=I）、b 退化结点（λ=1，亏损 J=[[1,0],[1,1]]）。
-    # 运行（仓库根目录）：julia --project julia/ch01_eigen_repeated.jl
+    # 运行（仓库根目录）：julia --project julia/ch01/ch01_eigen_repeated.jl
     # 输出：images/eigen-repeated.png
 
     function create_plot()
@@ -221,7 +221,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 对称矩阵正交对角化示意（第 1/15 章；对应已删除的 python/ch01_orthogonalization.py）。
-    # 运行（仓库根目录）：julia --project julia/ch01_orthogonalization.jl
+    # 运行（仓库根目录）：julia --project julia/ch01/ch01_orthogonalization.jl
 
 
     function prepare_system_matrix(a=2, b=1, c=1, d=2)
@@ -283,7 +283,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # clarinet 螺旋焦点轨迹
-    # 运行（仓库根目录）：julia --project julia/ch01_spiral.jl
+    # 运行（仓库根目录）：julia --project julia/ch01/ch01_spiral.jl
 
 
     function create_spiral_plot()
@@ -317,7 +317,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Collins 遗传开关相图
-    # 运行（仓库根目录）：julia --project julia/ch01_switch_collins.jl
+    # 运行（仓库根目录）：julia --project julia/ch01/ch01_switch_collins.jl
 
 
     function prepare_vector_field_data(xy_range=(0, 5, 0, 5), n_points=10)
@@ -365,7 +365,7 @@ let
     _FIGURE_TMP_READY
     # 迹-行列式平面临界点分类图
     # 输出：images/td-plane.png。
-    # 运行（仓库根目录）：julia --project julia/ch01_td_plane.jl
+    # 运行（仓库根目录）：julia --project julia/ch01/ch01_td_plane.jl
 
 
     COLORS = (

@@ -344,5 +344,5 @@ Poincaré 紧化把无穷远当作普通临界点处理，否则从无穷远进�
 本章 Liénard 系统的数值图示由以下脚本生成：
 
 #companion(
-  "julia/ch07_lienard.jl",
+  "julia/ch07/ch07_lienard.jl",
 )

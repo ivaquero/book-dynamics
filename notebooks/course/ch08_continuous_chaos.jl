@@ -30,7 +30,7 @@ md"""
 
 对应 Typst 源文件：`08-连续型混沌.typ`。
 
-代码来源：`julia/ch08_*.jl`（共 9 个脚本）。
+代码来源：`julia/ch08/ch08_*.jl`（共 9 个脚本）。
 """
 
 # ╔═╡ 26f9221b-b884-5243-b357-b7b9a4a1ca8b
@@ -99,7 +99,7 @@ let
     _FIGURE_TMP_READY
     # 单簧管哨片吸引子：多初值轨迹随参数 a 变化
     # python 原脚本为动画，此处取 4 个代表性 a 的静态快照
-    # 运行（仓库根目录）：julia --project julia/ch08_att_clarinet.jl
+    # 运行（仓库根目录）：julia --project julia/ch08/ch08_att_clarinet.jl
     # 输出：images/attr-clarinet.png
 
 
@@ -145,7 +145,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Hindmarsh–Rose 系统：3D 极限环 + 向量场箭头，以及 2D 子系统相图
-    # 运行（仓库根目录）：julia --project julia/ch08_att_hpg.jl
+    # 运行（仓库根目录）：julia --project julia/ch08/ch08_att_hpg.jl
     # 输出：images/attr-hpg.png
 
 
@@ -192,7 +192,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Lorenz 吸引子三维轨迹
-    # 运行（仓库根目录）：julia --project julia/ch08_att_lorenz.jl
+    # 运行（仓库根目录）：julia --project julia/ch08/ch08_att_lorenz.jl
     # 输出：images/attr-lorenz.png
 
 
@@ -219,7 +219,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Rössler 吸引子：固定步长 Euler 积分（对应 python euler_fixed）
-    # 运行（仓库根目录）：julia --project julia/ch08_att_rossler.jl
+    # 运行（仓库根目录）：julia --project julia/ch08/ch08_att_rossler.jl
     # 输出：images/attr-rossler.png
 
 
@@ -247,7 +247,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Lorenz 吸引子上的盒维数 D0、信息维数 D1、关联维数 D2
-    # 运行（仓库根目录）：julia --project julia/ch08_attractor_dimensions.jl
+    # 运行（仓库根目录）：julia --project julia/ch08/ch08_attractor_dimensions.jl
     # 输出：images/lorenz-dimensions.png
 
 
@@ -453,7 +453,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # BZ 振荡反应（一）：二维约化 Oregonator 的弛豫振荡极限环
-    # 运行（仓库根目录）：julia --project julia/ch08_bz_relaxation.jl
+    # 运行（仓库根目录）：julia --project julia/ch08/ch08_bz_relaxation.jl
     # 输出：images/bz-relaxation.png
     #
     # 模型（正文第 8 章，ɛ₁ = 0.05, q = 0.01, C = 1）：
@@ -512,7 +512,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 三级食物链：时间序列 + 三维相图
-    # 运行（仓库根目录）：julia --project julia/ch08_food_chain.jl
+    # 运行（仓库根目录）：julia --project julia/ch08/ch08_food_chain.jl
     # 输出：images/food-chain.png
 
 
@@ -545,7 +545,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Lorenz 周期窗口的结构判据：截面点数、每周期绕瓣圈数、极大值簇数（正文 08:450）
-    # 运行（仓库根目录）：julia --project julia/ch08_lorenz_window.jl
+    # 运行（仓库根目录）：julia --project julia/ch08/ch08_lorenz_window.jl
     # 输出：stdout（无配图）
     #
     # 习题问 ρ ≈ 99.96 处"每周期绕三个叶瓣"的那条环。可用判据有两条：
@@ -631,7 +631,7 @@ let
     # 均匀短箭头方向场、粗黑闭轨（D 形：左缘快跳近竖直、上下支慢漂近水平）。
     # 系统：dX/dτ = (X(1−X) − Z(X−q)/(X+q))/ɛ₁，dZ/dτ = X − Z，ɛ₁=0.05, q=0.01。
     # 闭轨范围数值校验：X ∈ [0.011, 0.778]，Z ∈ [0.048, 0.332]，与原图逐项吻合。
-    # 运行（仓库根目录）：julia --project julia/ch08_osl_bz.jl
+    # 运行（仓库根目录）：julia --project julia/ch08/ch08_osl_bz.jl
     # 输出：images/reaction-bz.png
 
 
