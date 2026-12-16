@@ -45,7 +45,7 @@ julia --project=julia/Dynamics julia/verify_figures.jl
 
 ## 交互笔记
 
-`notebooks/course/` 收录 19 个 Pluto 笔记本（前言、第 1–18 章），附录 A–D 的 4 个笔记本位于同级的 `notebooks/extras/`；两者与仓库根目录的每个 Typst 源文件一一对应。`ch01`–`ch18` 的 106 个 `julia/chNN/chNN_*.jl` 绘图脚本按章聚合：每章一个 notebook，每个源脚本占一个 `let` 单元格以避免全局变量冲突，末尾以 `_show_result(main())` 内联显示图形；`Dynamics.figure_path` 在 notebook 中被重定向到临时目录，运行章节代码不会覆盖 `images/` 中的成书插图。`00`、`B`–`D` 没有对应脚本，只保留导航占位页。
+`notebooks/course/` 收录 19 个 Pluto 笔记本（前言、第 1–18 章），附录 A–D 的 4 个笔记本位于同级的 `notebooks/extras/`；两者与仓库根目录的每个 Typst 源文件一一对应。`ch01`–`ch18` 的 106 个 `julia/chNN/chNN_*.jl` 绘图脚本按章聚合：每章一个 notebook，正文各脚本占一个 `let` 单元格以避免全局变量冲突，末尾以 `_show_result(main())` 内联显示图形；各章「补充小节」中超过 20 行的示例代码不再内联，只在 notebook 中标注脚本路径与输出图，源码统一存放在对应 `julia/chNN/` 脚本中。`Dynamics.figure_path` 在 notebook 中被重定向到临时目录，运行章节代码不会覆盖 `images/` 中的成书插图。`00`、`B`–`D` 没有对应脚本，只保留导航占位页。
 
 发布沿用 `blog-julia/pluto-deployment-environment` 的 PlutoPages 体系：书籍脚本与笔记站共用根目录的 `Project.toml`、`Manifest.toml`，部署配置位于根目录的 `PlutoDeployment.toml`。直接依赖按用途限定为：数学笔记使用的 `Colors`、`ForwardDiff`、`QuadGK`、`ReverseDiff`、`PlutoUI`，课程脚本与 `Dynamics` 包使用的 `Agents`、`CairoMakie`、`CellularAutomata`、`DynamicPolynomials`、`Groebner`、`DifferentialEquations`，框架所需的 `HypertextLiteral`、`Pluto`、`PlutoPages`、`PlutoSliderServer`，以及以本地路径接入的 `Dynamics`。没有引入 `Turing`、`Tidier`、`RDatasets`、`GLM` 等无关包，`Manifest.toml` 只保留必要传递依赖。本地生成：
 
