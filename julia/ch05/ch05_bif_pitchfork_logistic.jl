@@ -5,7 +5,7 @@
 using CairoMakie
 using Dynamics
 
-"""二分法求根，替代 python scipy.optimize.brentq。"""
+"""二分法求根"""
 function bifurcation()
     a_vals = collect(range(1.0, 0.1; length=10))
     h_vals = collect(range(1.0, 0.01; length=100))
@@ -14,9 +14,9 @@ function bifurcation()
 
     for a in a_vals, h in h_vals
         values = logistic.(x_vals, h, a)
-        crossings = [x_vals[i + 1] for i in firstindex(values):(lastindex(values) - 1)
-                     if (values[i] <= 0 && values[i + 1] >= 0) ||
-                        (values[i] >= 0 && values[i + 1] <= 0)]
+        crossings = [x_vals[i+1] for i in firstindex(values):(lastindex(values)-1)
+                                     if (values[i] <= 0 && values[i+1] >= 0) ||
+            (values[i] >= 0 && values[i+1] <= 0)]
         for x in crossings
             root = if sign(logistic(x - 0.02, h, a)) != sign(logistic(x + 0.02, h, a))
                 bisect(logistic, x - 0.02, x + 0.02, h, a)
@@ -24,9 +24,11 @@ function bifurcation()
                 x
             end
             if stability(root, logistic, h, a)
-                push!(stable_x, h); push!(stable_y, root)
+                push!(stable_x, h)
+                push!(stable_y, root)
             else
-                push!(unstable_x, h); push!(unstable_y, root)
+                push!(unstable_x, h)
+                push!(unstable_y, root)
             end
         end
     end

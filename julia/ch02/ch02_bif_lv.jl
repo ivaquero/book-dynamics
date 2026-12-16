@@ -1,6 +1,5 @@
 # 左面板方向场 + 5 条轨线（v·(c/d, a/b)，v = 1..5），右面板 (10, 5) 时间序列。
 # 坐标按原图像素布置（透明画布 1000×500）。
-# ---------- scipy solve_ivp 默认 RK45 的逐位移植：Dormand–Prince 5(4)、简单步长控制、四次稠密输出 ----------
 # 运行（仓库根目录）：julia --project julia/ch02/ch02_bif_lv.jl
 # 输出：images/bif-lv.png
 
@@ -154,7 +153,7 @@ end
 # ---------- 颜色映射（分段线性插值） ----------
 function _pw_col(x, ctrl)
     x = clamp(x, 0.0, 1.0)
-    for k in firstindex(ctrl):(lastindex(ctrl) - 1)
+    for k in firstindex(ctrl):(lastindex(ctrl)-1)
         x0, y0 = ctrl[k]
         x1, y1 = ctrl[k+1]
         if x <= x1
@@ -288,7 +287,7 @@ function create_bif_lv_plot()
         base = length(verts)
         append!(verts, poly)
         append!(vcols, fill(col, length(poly)))
-        for i in (firstindex(poly) + 1):(lastindex(poly) - 1)
+        for i in (firstindex(poly)+1):(lastindex(poly)-1)
             push!(faces, CairoMakie.GeometryBasics.TriangleFace{Int}(base + 1, base + i, base + i + 1))
         end
     end

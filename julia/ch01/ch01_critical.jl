@@ -11,7 +11,7 @@ function prepare_system_data(coefs=(9 / 7, -4 / 7, 8 / 7, -9 / 7); xy_range=(0, 
     u, v = derivatives((A, B), p)
     M = [coefs[1] coefs[2]; coefs[3] coefs[4]]
     F = eigen(M)
-    vecs = F.vectors[:, sortperm(F.values; rev=true)]  # 与 scipy 列序一致（+1 在前）
+    vecs = F.vectors[:, sortperm(F.values; rev=true)]
     X, Y = (v -> ifelse(isless(v[argmax(abs.(v))], 0), -v, v)).(eachcol(vecs))
     return A, B, u, v, X, Y
 end
@@ -24,7 +24,7 @@ end
 
 function plot_eigenvectors!(ax, X, Y; colors=(:blue, :green))
     arrows2d!(ax, [0, 0], [0, 0], [100X[1], 100X[2]], [100Y[1], 100Y[2]];
-              normalize=false, color=collect(colors))
+        normalize=false, color=collect(colors))
     return ax
 end
 
