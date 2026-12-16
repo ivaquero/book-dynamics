@@ -719,8 +719,9 @@ let
         x, y, z = traj[1, :], traj[2, :], traj[3, :]
 
         # 透明背景：Figure 与 Axis3 均不绘制背景色块
-        fig = Figure(size=(400, 400); backgroundcolor=:transparent, figure_padding=0)
+        fig = Figure(size=(500, 500); backgroundcolor=:transparent, figure_padding=0)
         ax = Axis3(fig[1, 1]; title=_ZH ? "Lorenz 吸引子" : "Lorenz attractor",
+            titlegap=-105,  # 三维内容在画布内居中留白较大，负间距把标题下移到轨迹上方
             backgroundcolor=:transparent,
             xlabel="X Axis", ylabel="Y Axis", zlabel="Z Axis",
             azimuth=-0.3π, elevation=0.3)
@@ -731,8 +732,8 @@ let
         return fig, ax
     end
 
-    # 按透明像素的实际内容范围裁剪 SVG 视框，去掉四周留白
-    function crop_svg_whitespace!(path, fig; pad::Int=6)
+    # 按透明像素的实际内容范围裁剪 PNG，去掉四周留白
+    function crop_png_whitespace!(path, fig; pad::Int=6)
         fig_buf = Makie.colorbuffer(fig; px_per_unit=1)
         H, W = size(fig_buf)  # 行 = y，列 = x
         xm0, xm1, ym0, ym1 = W, 1, H, 1
@@ -744,15 +745,11 @@ let
                 ym1 = max(ym1, y)
             end
         end
-        x0 = max(0, xm0 - 1 - pad)
-        y0 = max(0, ym0 - 1 - pad)
+        x0 = max(1, xm0 - pad)
+        y0 = max(1, ym0 - pad)
         x1 = min(W, xm1 + pad)
         y1 = min(H, ym1 + pad)
-        s = read(path, String)
-        s = replace(s,
-            r"width=\"\d+\" height=\"\d+\" viewBox=\"0 0 \d+ \d+\"" => "width=\"$(x1 - x0)\" height=\"$(y1 - y0)\" viewBox=\"$x0 $y0 $(x1 - x0) $(y1 - y0)\"";
-            count=1)
-        write(path, s)
+        CairoMakie.FileIO.save(path, fig_buf[y0:y1, x0:x1])
         return path
     end
 
@@ -760,7 +757,7 @@ let
         book_theme!()
         fig, _ = create_lorenz_gradient_plot()
         path = _save_png(fig, "attr-lorenz2.png")
-        out = crop_svg_whitespace!(path, fig)
+        out = crop_png_whitespace!(path, fig)
         return fig, out
     end
 
