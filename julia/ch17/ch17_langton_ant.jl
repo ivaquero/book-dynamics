@@ -42,7 +42,7 @@ function longest_highway(states::Vector, p::Int; t0min::Int = 3_000)
     run = 0
     seg_t0 = 0
     best = (0, 0, (0, 0))
-    for t in t0min:(length(states) - p)
+    for t in t0min:(lastindex(states) - p)
         a = states[t]
         b = states[t + p]
         vv = (b[1] - a[1], b[2] - a[2])

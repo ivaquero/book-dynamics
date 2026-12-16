@@ -379,7 +379,7 @@ function heat_equation(du, u, p, t)
     du[1] = α * (-u[1] + u[2]) / dx^2
 
     # Interior Points
-    for i in 2:(length(u)-1)
+    for i in (firstindex(u) + 1):(lastindex(u) - 1)
         du[i] = α * (u[i-1] - 2 * u[i] + u[i+1]) / dx^2
     end
 

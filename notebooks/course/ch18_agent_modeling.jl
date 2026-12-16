@@ -237,7 +237,7 @@ let
         ax3 = Axis(fig[1, 3]; title="polarization vs time", xlabel="step", ylabel=L"P")
         for nm in ("full", "align only", "no alignment")   # 只画决定性的三条，其余数值见打印
             c = curves[nm]
-            lines!(ax3, 0:(length(c)-1), c; label=nm, linewidth=1.3)
+            lines!(ax3, eachindex(c) .- 1, c; label=nm, linewidth=1.3)
         end
         axislegend(ax3; position=:lt, labelsize=8, patchcolor=(colorant"#ffffff", 0.9))
         ylims!(ax3, 0, 1.55)
@@ -410,7 +410,7 @@ let
         println("── 收敛最后几步（m=3）：每步都重算全体情绪，满意者单调上升到满 ──")
         mod3 = initialize(min_to_be_happy=3)
         _, hv3, happy3, _ = evolve(mod3)
-        for k in max(1, length(happy3)-5):length(happy3)
+        for k in max(firstindex(happy3), lastindex(happy3)-5):lastindex(happy3)
             @printf "  第 %3d 步：满意 %5d / %d，h = %.4f\n" k-1 happy3[k] NAG hv3[k]
         end
 
@@ -595,7 +595,7 @@ let
     "洛伦兹曲线：横轴按财富升序累积的人口比例，纵轴为累积财富比例"
     function lorenz(x::Vector{<:Real})
         s = sort(float.(x))
-        return collect(1:length(s)) ./ length(s), cumsum(s) / sum(s)
+        return collect(eachindex(s)) ./ length(s), cumsum(s) / sum(s)
     end
 
     safemean(itr) = isempty(itr) ? NaN : mean(itr)

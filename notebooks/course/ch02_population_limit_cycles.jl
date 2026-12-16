@@ -650,7 +650,7 @@ let
                 end
             end
             Q = zeros(n * 4)
-            for i in 1:n, j in 1:4
+            for i in eachindex(K[1]), j in 1:4
                 s = 0.0
                 for r in 1:7
                     RK_P[r][j] == 0 && continue
@@ -682,7 +682,7 @@ let
             p = (x, x^2, x^3, x^4)
             y0 = seg_y0[seg]
             Q = seg_Q[seg]
-            for i in 1:n
+            for i in eachindex(y0)
                 s = 0.0
                 for j in 1:4
                     s += Q[(i-1)*4+j] * p[j]
@@ -702,7 +702,7 @@ let
     # ---------- 颜色映射（分段线性插值） ----------
     function _pw_col(x, ctrl)
         x = clamp(x, 0.0, 1.0)
-        for k in 1:(length(ctrl)-1)
+        for k in firstindex(ctrl):(lastindex(ctrl)-1)
             x0, y0 = ctrl[k]
             x1, y1 = ctrl[k+1]
             if x <= x1
@@ -836,12 +836,12 @@ let
             base = length(verts)
             append!(verts, poly)
             append!(vcols, fill(col, length(poly)))
-            for i in 2:(length(poly)-1)
+            for i in (firstindex(poly) + 1):(lastindex(poly) - 1)
                 push!(faces, CairoMakie.GeometryBasics.TriangleFace{Int}(base + 1, base + i, base + i + 1))
             end
         end
         clipx0, clipx1, clipy0, clipy1 = L_X0, L_X1, L_Y0, L_Y1
-        for k in 1:N
+        for k in eachindex(X)
             a = abs(complex(Un[k], Vn[k]))
             L = a * (1.0 / (scale * width))
             if L < 1.0
@@ -862,7 +862,7 @@ let
             dyy = (xv .* st .+ yv .* ct) .* width
             px = _lpx(X[k]) .+ 429.0 .* dxx
             py = _lpy(Y[k]) .- 429.0 .* dyy
-            poly = Point2f[P(px[j], py[j]) for j in 1:length(px)]
+            poly = Point2f[P(px[j], py[j]) for j in eachindex(px, py)]
             _emit!(_clip_rect(poly, clipx0, clipx1, LV_H - clipy1, LV_H - clipy0),
                 _jet((M[k] - mmin) / (mmax - mmin)))
         end
@@ -870,7 +870,7 @@ let
 
         # ---------------- 轨线与时间序列 ----------------
         for orb in orbits
-            lines!(ax, [_lpx(orb[1, k]) for k in 1:size(orb, 2)], [LV_H - _lpy(orb[2, k]) for k in 1:size(orb, 2)]
+            lines!(ax, [_lpx(orb[1, k]) for k in axes(orb, 2)], [LV_H - _lpy(orb[2, k]) for k in axes(orb, 2)]
                 ; color=RGBf(1, 0, 0), linewidth=1.5 * 100 / 72, joinstyle=:round, linecap=:square)
         end
         lines!(ax, _rpx.(t_eval), [LV_H - _rpy(v) for v in ts_sol[1, :]]

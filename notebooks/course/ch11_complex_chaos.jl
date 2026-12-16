@@ -86,7 +86,7 @@ let
         rot(v) = Point2d(c * v[1] - s * sn * v[2], s * sn * v[1] + c * v[2])
         for _ in 1:depth
             out = Point2d[seg[1]]
-            for i in 1:(length(seg)-1)
+            for i in firstindex(seg):(lastindex(seg)-1)
                 a, b = seg[i], seg[i+1]
                 v = (b - a) / 3
                 append!(out, [a + v, a + v + rot(v), a + v + v, b])
@@ -100,7 +100,7 @@ let
     function mink!(seg::Vector{Point2d}, depth::Int, s::Real)
         for _ in 1:depth
             out = Point2d[seg[1]]
-            for i in 1:(length(seg)-1)
+            for i in firstindex(seg):(lastindex(seg)-1)
                 a, b = seg[i], seg[i+1]
                 v = (b - a) / 3
                 n = Point2d(s * (-v[2]), s * v[1])
@@ -112,12 +112,12 @@ let
     end
 
     "折线长度（欧氏逐段求和）"
-    polylength(seg) = sum(norm(seg[i+1] - seg[i]) for i in 1:(length(seg)-1))
+    polylength(seg) = sum(norm(seg[i+1] - seg[i]) for i in firstindex(seg):(lastindex(seg)-1))
 
     "简单多边形面积：shoelace 公式，取绝对值"
     function polyarea(poly)
         a = 0.0
-        for i in 1:(length(poly)-1)
+        for i in firstindex(poly):(lastindex(poly)-1)
             j = i + 1
             a += poly[i][1] * poly[j][2] - poly[j][1] * poly[i][2]
         end
@@ -141,7 +141,7 @@ let
     "对折线做框格计数：沿曲线按不超过格子 1/3 的步长采样，统计被击中的格子数"
     function boxcount(seg::Vector{Point2d}, n::Integer)
         hit = falses(n, n)
-        for i in 1:(length(seg)-1)
+        for i in firstindex(seg):(lastindex(seg)-1)
             a, b = seg[i], seg[i+1]
             len = norm(b - a)
             m = max(2, ceil(Int, len * 3n))
@@ -162,9 +162,9 @@ let
         n = length(u)
         mu = sum(u) / n
         mv = sum(v) / n
-        suu = sum((u[i] - mu)^2 for i in 1:n)
-        svv = sum((v[i] - mv)^2 for i in 1:n)
-        suv = sum((u[i] - mu) * (v[i] - mv) for i in 1:n)
+        suu = sum(x -> (x - mu)^2, u)
+        svv = sum(y -> (y - mv)^2, v)
+        suv = sum((x - mu) * (y - mv) for (x, y) in zip(u, v))
         slope = suv / suu
         r = suv / sqrt(suu * svv)
         return slope, mv - slope * mu, r
@@ -293,7 +293,7 @@ let
         ys = Vector{Float64}(undef, n)
         p = (0.3, 0.4)
         k = 1.0 - r
-        for i in 1:n
+        for i in eachindex(xs, ys)
             v = VTX[rand(RNG, 1:3)]
             p = (r * p[1] + k * v[1], r * p[2] + k * v[2])   # k = 1 - r
             xs[i], ys[i] = p
@@ -307,7 +307,7 @@ let
         ys = Vector{Float64}(undef, n)
         x, y = 0.0, 0.0
         cum = cumsum([m[7] for m in FERN])
-        for i in 1:n
+        for i in eachindex(xs, ys)
             u = rand(RNG)
             j = searchsortedfirst(cum, u)
             a, b, c, d, e, f = FERN[j][1:6]
@@ -350,9 +350,9 @@ let
         v = log.(Float64.(ys))
         n = length(u)
         mu, mv = sum(u) / n, sum(v) / n
-        suu = sum((u[i] - mu)^2 for i in 1:n)
-        svv = sum((v[i] - mv)^2 for i in 1:n)
-        suv = sum((u[i] - mu) * (v[i] - mv) for i in 1:n)
+        suu = sum(x -> (x - mu)^2, u)
+        svv = sum(y -> (y - mv)^2, v)
+        suv = sum((x - mu) * (y - mv) for (x, y) in zip(u, v))
         return suv / suu, mv - suv / suu * mu, suv / sqrt(suu * svv)
     end
 
@@ -783,7 +783,7 @@ let
         fig = Figure(size=FIGSIZE)
         ax1 = Axis(fig[1, 1]; title=L"\mathrm{binomial\ measure},\ k = 9",
             xlabel=L"\mathrm{cell\ index}", ylabel=L"\log_2 \mu_i")
-        lines!(ax1, 1:length(μ), log2.(μ); linewidth=0.8)
+        lines!(ax1, eachindex(μ), log2.(μ); linewidth=0.8)
         ax2 = Axis(fig[1, 2]; title=L"\tau(q)", xlabel=L"q", ylabel=L"\tau")
         lines!(ax2, qs, tau_a; linewidth=1.4)
         scatter!(ax2, qs[1:4:end], tau_n[1:4:end]; markersize=7, marker=:circle,

@@ -132,7 +132,7 @@ let
         fig = Figure(size=(680, 460))
         ax = Axis(fig[1, 1]; xlabel="μ", ylabel="x")
         # SVG 散点抽样：每 10 点取 1 点，保持分岔结构同时控制文件体积
-        idx = 1:10:length(xs)
+        idx = firstindex(xs):10:lastindex(xs)
         scatter!(ax, xs[idx], ys[idx]; color=:red, markersize=1.0)
         return fig, Dynamics.save(fig, "feigenbaum")
     end
@@ -298,7 +298,7 @@ let
 
         fig = Figure(size=(620, 480))
         ax = Axis(fig[1, 1]; xlabel="x", ylabel="y")
-        idx = 1:3:length(X)
+        idx = firstindex(X):3:lastindex(X)
         scatter!(ax, X[idx], Y[idx]; color=:blue, markersize=1)
         return fig, Dynamics.save(fig, "henon-map")
     end

@@ -1094,7 +1094,7 @@ begin
             length(poly) < 3 && return
             base = length(verts)
             append!(verts, poly)
-            for i in 2:(length(poly)-1)
+            for i in (firstindex(poly) + 1):(lastindex(poly) - 1)
                 push!(faces, CairoMakie.GeometryBasics.TriangleFace{Int}(
                     base + 1, base + i, base + i + 1))
             end
@@ -1134,7 +1134,7 @@ begin
         ymin, ymax = (cy - y1) / s, (cy - y0) / s
         pieces = Vector{Vector{Point2f}}()
         cur = Point2f[]
-        for i in 1:(length(pts)-1)
+        for i in firstindex(pts):(lastindex(pts)-1)
             p, q = pts[i], pts[i+1]
             r = _be_clip_segment(p, q, xmin, xmax, ymin, ymax)
             if r === nothing

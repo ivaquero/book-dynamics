@@ -231,7 +231,7 @@ let
 
         for a in a_vals, h in h_vals
             values = logistic.(x_vals, h, a)
-            crossings = [x_vals[i+1] for i in 1:(length(values)-1)
+            crossings = [x_vals[i+1] for i in firstindex(values):(lastindex(values)-1)
                                          if (values[i] <= 0 && values[i+1] >= 0) ||
                 (values[i] >= 0 && values[i+1] <= 0)]
             for x in crossings
@@ -287,7 +287,7 @@ let
         stable_x, stable_y, unstable_x, unstable_y = Float64[], Float64[], Float64[], Float64[]
         for a in a_vals
             values = opinion.(x_vals, a)
-            crossings = [x_vals[i+1] for i in 1:(length(values)-1)
+            crossings = [x_vals[i+1] for i in firstindex(values):(lastindex(values)-1)
                                          if (values[i] <= 0 && values[i+1] >= 0) ||
                 (values[i] >= 0 && values[i+1] <= 0)]
             for x in crossings

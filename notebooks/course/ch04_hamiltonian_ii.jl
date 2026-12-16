@@ -341,7 +341,7 @@ let
 
         # 数值求返回点：逆时针流在正 x 轴上 y 由负穿正（截面方向约定）
         hits = Float64[1.0]   # 起点 (1,0) 本身即 r0
-        for i in 1:(length(xs)-1)
+        for i in firstindex(xs):(lastindex(xs)-1)
             if ys[i] < 0 <= ys[i+1] && xs[i] > 0
                 w = -ys[i] / (ys[i+1] - ys[i])
                 push!(hits, xs[i] + w * (xs[i+1] - xs[i]))

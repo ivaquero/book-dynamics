@@ -94,8 +94,8 @@ let
 
     """包内边界语义下，第 1 格的左虚拟邻居与第 N 格的右虚拟邻居。"""
     function ghosts(boundary)
-        left = next_state(DCA(COPY_LEFT), S; boundary)[1]
-        right = next_state(DCA(COPY_RIGHT), S; boundary)[N]
+        left = next_state(DCA(COPY_LEFT), S; boundary)[begin]
+        right = next_state(DCA(COPY_RIGHT), S; boundary)[end]
         return Int(left), Int(right)
     end
 
@@ -110,7 +110,7 @@ let
 
     function strip!(ax, gl, gr)
         cell!(ax, 0; color=paint(gl), ghost=true)
-        for i in 1:N
+        for i in eachindex(S)
             cell!(ax, i; color=paint(S[i]))
         end
         cell!(ax, N + 1; color=paint(gr), ghost=true)
@@ -161,7 +161,7 @@ let
 
         # c：绝热边界——虚拟邻居复制最近的边界格（包内无此取法，按定义给出）
         axc = frame!(grid, 2, 1)
-        strip!(axc, S[1], S[N])
+        strip!(axc, S[begin], S[end])
         link!(axc, 1, 0)
         link!(axc, N, N + 1)
 
@@ -294,18 +294,20 @@ let
 
     # 逐格最小周期：末 2p 步内 s[j] == s[j+p] 全部成立，则判为该格已进入周期 p
     function first_period(s::AbstractVector; maxp::Int=60)
-        t = length(s)
-        for p in 1:min(maxp, t÷2)
-            all(s[j] == s[j+p] for j in (t-2p+1):(t-p)) && return p
+        ax = axes(s, 1)
+        half = (last(ax) - first(ax) + 1) ÷ 2
+        for p in 1:min(maxp, half)
+            all(s[j] == s[j+p] for j in (last(ax)-2p+1):(last(ax)-p)) && return p
         end
         return nothing
     end
 
     # 整环最小重复周期：最后 2p 步逐拍重现
     function ring_period(M::AbstractMatrix; cap::Int=70)
-        n, t = size(M)
-        for p in 1:min(cap, t÷2)
-            all(all(M[i, j] == M[i, j+p] for i in 1:n) for j in (t-2p+1):(t-p)) && return p
+        ax1, ax2 = axes(M)
+        half = (last(ax2) - first(ax2) + 1) ÷ 2
+        for p in 1:min(cap, half)
+            all(all(M[i, j] == M[i, j+p] for i in ax1) for j in (last(ax2)-2p+1):(last(ax2)-p)) && return p
         end
         return nothing
     end
@@ -622,7 +624,7 @@ let
         run = 0
         seg_t0 = 0
         best = (0, 0, (0, 0))
-        for t in t0min:(length(states)-p)
+        for t in t0min:(lastindex(states)-p)
             a = states[t]
             b = states[t+p]
             vv = (b[1] - a[1], b[2] - a[2])
@@ -692,38 +694,41 @@ let
     （非多孔格永不湿）。返回 (湿格掩膜, 收敛拍数, 是否左右贯通)。
     """
     function wetify(porous::AbstractMatrix{Int}; maxsteps=20_000)
-        n, m = size(porous)
-        wet = zeros(Int, n, m)
-        for i in 1:n
-            porous[i, 1] == 1 && (wet[i, 1] = 1)
+        ax1, ax2 = axes(porous)
+        left, right = first(ax2), last(ax2)
+        wet = zeros(Int, size(porous))
+        for i in ax1
+            porous[i, left] == 1 && (wet[i, left] = 1)
         end
         steps = 0
         while true
             grown = next_state(DILATE, wet; boundary=ConstantBoundary(0))
-            nxt = [grown[i, j] == 1 && porous[i, j] == 1 ? 1 : 0 for i in 1:n, j in 1:m]
+            nxt = [grown[i, j] == 1 && porous[i, j] == 1 ? 1 : 0 for i in ax1, j in ax2]
             steps += 1
             nxt == wet && break
             wet = nxt
             steps ≥ maxsteps && break
         end
-        crosses = any(wet[i, m] == 1 for i in 1:n)
+        crosses = any(wet[i, right] == 1 for i in ax1)
         return wet, steps, crosses
     end
 
     "独立算法（4 邻域 BFS）复算与左列相连的开格集合，用于校验 CA 湿化"
     function bfs_cluster(porous::AbstractMatrix{Int})
-        n, m = size(porous)
-        seen = falses(n, m)
+        ax1, ax2 = axes(porous)
+        left, right = first(ax2), last(ax2)
+        n, m = last(ax1), last(ax2)
+        seen = falses(size(porous))
         stack = Int[]
-        for i in 1:n
-            porous[i, 1] == 1 && !seen[i, 1] && (seen[i, 1]=true; push!(stack, i))
+        for i in ax1
+            porous[i, left] == 1 && !seen[i, left] && (seen[i, left]=true; push!(stack, i))
         end
         while !isempty(stack)
             k = pop!(stack)
             i, j = (k - 1) % n + 1, (k - 1) ÷ m + 1
             for (di, dj) in ((1, 0), (-1, 0), (0, 1), (0, -1))
                 ii, jj = i + di, j + dj
-                (1 ≤ ii ≤ n && 1 ≤ jj ≤ m) || continue
+                (first(ax1) ≤ ii ≤ last(ax1) && left ≤ jj ≤ right) || continue
                 (seen[ii, jj] || porous[ii, jj] != 1) && continue
                 seen[ii, jj] = true
                 push!(stack, ii + (jj - 1) * n)
@@ -821,13 +826,13 @@ let
 
     "边长 l 的盒子中，至少碰到一个湿格者计数"
     function boxcount(mask::AbstractMatrix{Int}, l::Integer)
-        n, m = size(mask)
+        ax1, ax2 = axes(mask)
         nb = 0
-        for i0 in 1:l:n
-            for j0 in 1:l:m
+        for i0 in first(ax1):l:last(ax1)
+            for j0 in first(ax2):l:last(ax2)
                 hit = false
-                for i in i0:min(i0+l-1, n)
-                    for j in j0:min(j0+l-1, m)
+                for i in i0:min(i0 + l - 1, last(ax1))
+                    for j in j0:min(j0 + l - 1, last(ax2))
                         if mask[i, j] == 1
                             hit = true
                             break
@@ -964,8 +969,11 @@ let
             τ, lo, hi = tau_size(sizes, L)
             s = sort(sizes)
             ns = length(s)
+            i50, i90, i99 = firstindex(s) + (lastindex(s) - firstindex(s)) ÷ 2,
+                           firstindex(s) + (lastindex(s) - firstindex(s)) * 9 ÷ 10,
+                           firstindex(s) + (lastindex(s) - firstindex(s)) * 99 ÷ 100
             @printf "L=%-3d 投沙 %6d：雪崩 %6d 场，ρ = %.4f，⟨S⟩ = %6.2f，最大 S = %5d\n" L grains ns rho (sum(sizes)/ns) maximum(sizes)
-            @printf "      P(S=1) = %.4f，P(S≥50) = %.4f，中位数 = %d，0.9 分位 = %d，0.99 分位 = %d\n" (count(==(1), sizes)/ns) (count(≥(50), sizes)/ns) s[ns÷2] s[ns*9÷10] s[ns*99÷100]
+            @printf "      P(S=1) = %.4f，P(S≥50) = %.4f，中位数 = %d，0.9 分位 = %d，0.99 分位 = %d\n" (count(==(1), sizes)/ns) (count(≥(50), sizes)/ns) s[i50] s[i90] s[i99]
             @printf "      拟合区间 s ∈ [4, %.0f] → τ_size = %.3f\n" (L^2 / 6) τ
             if L == 64
                 sizes64 = sizes

@@ -177,7 +177,8 @@ let
         fig = Figure(size=(660, 560))
         for (tau, lab, (r, c)) in zip(taus, panels, pos)
             M = orbit(tau)
-            M = M[:, 1:8:size(M, 2)]              # 作图抽稀（积分仍用全分辨率）
+            colax = axes(M, 2)
+            M = M[:, first(colax):8:last(colax)]  # 作图抽稀（积分仍用全分辨率）
             ax = Axis(fig[r, c]; title=lab, titlealign=:left,
                 xlabel="x(t)", ylabel="y(t)", limits=(0, 2, 0, 5))
             lines!(ax, M[1, :], M[2, :]; color=:steelblue4, linewidth=0.8)

@@ -151,7 +151,7 @@ function main()
     println("── 收敛最后几步（m=3）：每步都重算全体情绪，满意者单调上升到满 ──")
     mod3 = initialize(min_to_be_happy=3)
     _, hv3, happy3, _ = evolve(mod3)
-    for k in max(1, length(happy3)-5):length(happy3)
+    for k in max(firstindex(happy3), lastindex(happy3) - 5):lastindex(happy3)
         @printf "  第 %3d 步：满意 %5d / %d，h = %.4f\n" k-1 happy3[k] NAG hv3[k]
     end
 

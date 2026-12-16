@@ -110,7 +110,7 @@ let
         for θ in range(0, 2π; length=n_angles)
             push!(pts, outer * cos(θ), outer * sin(θ), inner * cos(θ), inner * sin(θ))
         end
-        return [(pts[i], pts[i+1]) for i in 1:2:length(pts)]
+        return [(pts[i], pts[i+1]) for i in firstindex(pts):2:(lastindex(pts)-1)]
     end
 
     function create_clarinet_plot()
@@ -172,7 +172,7 @@ let
         end
 
         ax2 = Axis(fig[1, 2]; xlabel="H", ylabel="G")
-        for k in 1:2:length(coords)
+        for k in firstindex(coords):2:(lastindex(coords)-1)
             t2, = solve_traj(HPG2, [coords[k], coords[k+1]], NamedTuple(),
                 (0.0, 100.0), 1000)
             lines!(ax2, t2[1, :], t2[2, :]; linewidth=0.5)
@@ -228,7 +228,8 @@ let
         traj, = euler_fixed(rossler, [1.0, 1.0, 1.0], (a=0.2, b=0.2, c=6.3),
             0.01, 50000)
         # SVG 抽样以控制文件体积（每隔 5 点取一点）
-        idx = 1:5:size(traj, 2)
+        colax = axes(traj, 2)
+        idx = first(colax):5:last(colax)
         fig = Figure(size=(620, 520))
         ax = Axis3(fig[1, 1]; xlabel="x", ylabel="y", zlabel="z", title="Rossler Attractor")
         lines!(ax, traj[1, idx], traj[2, idx], traj[3, idx]; linewidth=0.5)
