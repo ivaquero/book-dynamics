@@ -682,8 +682,9 @@ let
                 Point2f(0.021a / n, 0.021b / n)
             end for x in gx, z in gz
         ]
-        arrows!(ax, [Point2f(x, z) for x in gx, z in gz], dirs;
-            color=:black, linecolor=:black, linewidth=1.0, arrowsize=4.5)
+        arrows2d!(ax, [Point2f(x, z) for x in gx, z in gz], dirs;
+            color=:black, shaftcolor=:black, shaftwidth=0.5,
+            tipwidth=3.375, tiplength=3.375)
 
         # 极限环：先跑 45 时间单位瞬态收敛，再记录尾段整周闭轨
         pts = rk4((0.7, 0.2), 30000)
@@ -832,7 +833,7 @@ du[3] = u[1] u[2] - p[3] u[3]
 md"#### Define Julia Function"
 
 # ╔═╡ 5343f767-3bfd-4936-949b-319e9c2561bc
-function lorenz(du, u, p, t)
+function lorenz_ode(du, u, p, t)
     x, y, z = u
     σ, ρ, β = p
     du[1] = dx = σ * (y - x)
@@ -923,7 +924,7 @@ end
 lp = [lσ, lρ, lβ]
 
 # ╔═╡ ea0e26ad-ea66-4966-98ad-0ab925f0e046
-lprob = ODEProblem(lorenz, lu_begin, ltspan, lp)
+lprob = ODEProblem(lorenz_ode, lu_begin, ltspan, lp)
 
 # ╔═╡ ead343bb-95b6-478c-88c6-5df93dbd4df4
 soll = solve(lprob, reltol=1e-8, abstol=1e-8)

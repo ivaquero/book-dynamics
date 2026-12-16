@@ -365,11 +365,13 @@ function _be_figure(kind)
         end
         return fig
     elseif kind == :complex
-        W, H = 1182, 403
+        # 统一版式：内容四边留白 40 px（按 2× 栅格计，即 20 设计单位），
+        # 三块边框外沿间距均为 112 px（56 设计单位），面板尺寸 333×334 设计单位不变。
+        W, H = 1196, 434
         panels = [
-            (38.0, 371.0, 37.0, 371.0, 204.5, 204.0, 49.92),
-            (428.0, 761.0, 37.0, 371.0, 594.5, 204.0, 49.92),
-            (817.0, 1150.0, 37.0, 371.0, 983.5, 204.0, 49.92),
+            (45.0, 378.0, 58.0, 392.0, 211.5, 225.0, 49.92),
+            (435.0, 768.0, 58.0, 392.0, 601.5, 225.0, 49.92),
+            (825.0, 1158.0, 58.0, 392.0, 991.5, 225.0, 49.92),
         ]
         mats = [(1.0, 1.0, -1.0, 1.0), (-1.0, 1.0, -1.0, -1.0), (0.0, 1.0, -1.0, 0.0)]
         fig, ax = _be_canvas(W, H)
@@ -377,7 +379,7 @@ function _be_figure(kind)
             _be_quiver!(ax, pn, mats[i], H)
             _be_draw_axes!(ax, pn, H; complex=true)
             _be_draw_curves!(ax, pn, H, _be_complex_curves(i))
-            _be_draw_frame!(ax, pn, H; panel=("a", "b", "c")[i], label_dx=9.0)
+            _be_draw_frame!(ax, pn, H; panel=("a", "b", "c")[i], label_dx=8.5)
         end
         return fig
     elseif kind == :repeated

@@ -78,6 +78,8 @@ md"""
 # ╔═╡ c3cb3454-6408-407c-aabb-23872698f10b
 begin
     using ForwardDiff, ReverseDiff, QuadGK
+    using PlutoUI
+    using PlutoUI: Slider
 end
 
 

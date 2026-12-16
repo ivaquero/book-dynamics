@@ -128,9 +128,9 @@ let
                 Point2f(0.09u / n, 0.09v / n)
             end for x in g, y in g
         ]
-        arrows!(ax, [Point2f(x, y) for x in g, y in g], qs;
-            color=RGBf(0.66, 0.66, 0.96), linewidth=0.6,
-            arrowsize=2.2, linecolor=RGBf(0.66, 0.66, 0.96))
+        arrows2d!(ax, [Point2f(x, y) for x in g, y in g], qs;
+            color=RGBf(0.66, 0.66, 0.96), shaftcolor=RGBf(0.66, 0.66, 0.96),
+            shaftwidth=0.3, tipwidth=1.65, tiplength=1.65)
 
         # 红色轨线族：四边 + 内部网格布种子，前向积分 T = 28（原图红线密集充满方框）
         red = RGBf(1.0, 0.0, 0.0)

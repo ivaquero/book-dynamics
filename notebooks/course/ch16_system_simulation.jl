@@ -56,7 +56,9 @@ begin
     using Agents
     using CellularAutomata
     using PlutoUI
+    using PlutoUI: Button, Slider
     using DifferentialEquations
+    using StochasticDiffEq
     const DE = DifferentialEquations
 end
 
@@ -468,10 +470,10 @@ p = [α, dx]
 prob = ODEProblem(heat_equation, u_begin, tspan, p)
 
 # ╔═╡ f51c0c16-849f-4daa-9acb-38f4151d1d0f
-sol = solve(prob)
+sol = t_end > 0 ? solve(prob) : nothing
 
 # ╔═╡ 9abb06ca-ec2b-4991-987b-396a385d56eb
-T = sol[end]
+T = t_end > 0 ? sol.u[end] : u_begin
 
 # ╔═╡ d539ad36-5cd8-4883-8115-152edcbb1a09
 Tleft = T[1]
