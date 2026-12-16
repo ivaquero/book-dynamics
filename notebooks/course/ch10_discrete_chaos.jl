@@ -215,7 +215,6 @@ md"""
 let
     _FIGURE_TMP_READY
     # Logistic 映射吸引子带与 Lyapunov 指数 λ(μ) 对照（μ ∈ [3, 4]）
-    # 复现 images/logistic-lyapunov.png 原图版式：标题 + 红散点 + 黑色实线 λ=0 + 蓝曲线 + 右下 legend
     # 运行（仓库根目录）：julia --project julia/ch10_ind_lyapunov.jl
     # 输出：images/logistic-lyapunov.png（散点多，PNG+base64 壳，同 gaussian-map）
     # 注：更早版本 μs 误扫到 23（步距 20/n 而非 1/n），λ 曲线与横轴错位，本版本数据已修正
@@ -340,7 +339,6 @@ md"""
 let
     _FIGURE_TMP_READY
     # Logistic 映射 f(x)=μx(1-x) 示意：纯抛物线（按 μ=4 画，顶点即 μ/4），L 形轴框
-    # 复现 images/logistic.png 原图版式
     # 运行（仓库根目录）：julia --project julia/ch10_map_logistic.jl
     # 输出：images/logistic.png
 

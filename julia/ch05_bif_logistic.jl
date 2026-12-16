@@ -1,7 +1,7 @@
-# Logistic 方程初值解族六面板图：复现 images/bif-logistic.png（1152×552，透明底）。
+# Logistic 方程初值解族六面板图。
 # 2×3 六个面板分别取增长率 r = -1.0, -0.5, 0.0, 0.5, 1.0, 1.5，
 # 每面板绘出 dx/dt = r x (1 - x) 在初值 x0 = 0, 0.05, …, 1 下的 21 条解析解
-# x(t) = 1 / (1 + (1/x0 - 1) e^{-rt})，颜色按 matplotlib hsv 色图等分。
+# x(t) = 1 / (1 + (1/x0 - 1) e^{-rt})。
 # 坐标轴、刻度、字符格与线宽均按原图逐像素重建。
 # 运行（仓库根目录）：julia --project julia/ch05_bif_logistic.jl
 # 输出：images/bif-logistic.png
@@ -40,7 +40,7 @@ const TICK_LEN = 2.4
 const LINE_W = 1.42                  # 解曲线线宽（px）
 const ROWS_R = (-1.0, -0.5, 0.0, 0.5, 1.0, 1.5)
 
-# ---------- 颜色：matplotlib hsv 色图 21 等分 ----------
+# ---------- 颜色：21 等分 ----------
 function hsv2rgb(h)
     h = mod(h, 1.0) * 6
     i = floor(Int, h)

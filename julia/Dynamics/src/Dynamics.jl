@@ -7,7 +7,7 @@ Dynamics —— 《动力系统入门》配套 Julia 包。
 - 右端函数一律 out-of-place：`f(u, p, t)`，`p::NamedTuple` 携参数；
 - 延迟系统右端为 `f(u, u_lag, p)`（`u_lag` 是 `t - lag*dt` 的状态，见 sections.jl）；
 - 教学性积分器（euler 系列）手写保留，不代理给微分方程库；
-- 绘图原语基于 CairoMakie，`book_theme!()` 复刻 matplotlib 侧的成书样式。
+- 绘图原语基于 CairoMakie，`book_theme!()` 。
 
 模块状态：systems / integrators / plotting / style / maps / ca / bifurcations / fractals / physics / symbolic / sections 均已就位。
 

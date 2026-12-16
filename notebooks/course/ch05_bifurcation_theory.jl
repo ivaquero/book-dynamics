@@ -87,7 +87,6 @@ let
     _FIGURE_TMP_READY
     # Hopf 分岔示意图双面板：左（超临界）r=0 先实后虚 + 实线 sqrt 分支；
     # 右 r=0 先虚后实 + 虚线 sqrt 分支
-    # 复现 images/bif-hopf.png 原图（黑白线稿，箭头轴）
     # 运行（仓库根目录）：julia --project julia/ch05_bif_hopf.jl
     # 输出：images/bif-hopf.png
 
@@ -335,7 +334,6 @@ md"""
 let
     _FIGURE_TMP_READY
     # 鞍结分岔示意图：x = ±√μ 上实下虚、箭头轴 L 形版式
-    # 复现 images/bif-saddle.png 原图（黑白线稿，无外框无网格）
     # 运行（仓库根目录）：julia --project julia/ch05_bif_saddle.jl
     # 输出：images/bif-saddle.png
 
@@ -467,7 +465,6 @@ let
     _FIGURE_TMP_READY
     # SNIC 示意图（θ-γ 平面）：θ=0 红色虚线平凡分支、θ=±θ* 蓝色点线周期分支（中段断开）、
     # 红色实/虚 S 形连接弧
-    # 复现 images/bif-snic.png 原图版式
     # 运行（仓库根目录）：julia --project julia/ch05_bif_snic.jl
     # 输出：images/bif-snic.png
 
@@ -694,8 +691,6 @@ end
 # ╔═╡ 47dbad06-ee73-4693-93ef-b40cdd858eff
 md"""
 ## 补充小节：势阱与 Logistic 映射
-
-转写自 `pop.ipynb`：双阱势能曲线与 Logistic 映射的倍周期分岔、典型参数时间序列。复现 `images/bif-potential.png`、`bif-map-logistic.png`、`bif-logistic-map.png`。
 """
 
 # ╔═╡ 0db4a433-fbba-4101-8cf4-b746d6a931af
@@ -866,8 +861,6 @@ end
 # ╔═╡ e8fecbfb-28e8-4c30-a153-1f559367d608
 md"""
 ## 补充小节：不动点稳定性与 Allee 效应
-
-复现 `images/bif-fixed-logistic.png`、`bif-fixed-stability.png`、`bif-fixed-allee.png`（透明背景，坐标系按原图比例直接放置示意元素）。
 """
 
 # ╔═╡ fc1e17cb-aa3a-42c4-af51-861a001facd2
@@ -879,9 +872,6 @@ md"""
 let
     _FIGURE_TMP_READY
     # 逻辑斯蒂增长的不动点：f(X) = 4h u(1-u) 过零点 0（不稳定）与 k（稳定），
-    # 各零点处画切线，数轴上用箭头标出流向。复现 images/bif-fixed-logistic.png
-
-    # 与原图等大的示意画布：像素坐标（y 向下）映射为绘图坐标（y 向上）
     function schematic_axis(W, H)
         fig = Figure(size=(W, H); backgroundcolor=:transparent, figure_padding=0)
         ax = Axis(fig[1, 1]; backgroundcolor=:transparent,
@@ -975,9 +965,6 @@ md"""
 let
     _FIGURE_TMP_READY
     # 势能图像类比：山顶（不稳定）小球被推离，谷底（稳定）小球被吸引回来
-    # 复现 images/bif-fixed-stability.png
-
-    # 与原图等大的示意画布
     function schematic_axis(W, H)
         fig = Figure(size=(W, H); backgroundcolor=:transparent, figure_padding=0)
         ax = Axis(fig[1, 1]; backgroundcolor=:transparent,
@@ -1060,9 +1047,6 @@ md"""
 let
     _FIGURE_TMP_READY
     # Allee 效应 f(X) = r X (1 - X/K)(X/a - 1) 的不动点：0、a（不稳定）、K（稳定）
-    # 上图零点处画切线，下方数轴用箭头标出流向；复现 images/bif-fixed-allee.png
-
-    # 与原图等大的示意画布
     function schematic_axis(W, H)
         fig = Figure(size=(W, H); backgroundcolor=:transparent, figure_padding=0)
         ax = Axis(fig[1, 1]; backgroundcolor=:transparent,
@@ -1166,12 +1150,6 @@ end
 # ╔═╡ 00ab41a1-c9b9-4b4d-9ba2-6beec6a579fe
 md"""
 ## 补充小节：分岔课件中的叉式分岔示意图
-
-复现 `images/bif-pitchfork.png`（850×566，白底黑白线稿）：横轴为参数 \$a\$，
-中央水平线在 \$a < 0\$ 段为实线、\$a > 0\$ 段为点线，\$a = 0\$ 处（叉点）向右分出对称的上下两支曲线——
-上半支对应“Good / Collaborative / Behavior / The Stag”（合作），下半支对应“Bad / Selfish / Behavior / The Rabbit”（自私）。
-六个粗竖箭头指示各区域流向，叉点下方用点划线小箭头指向横轴上的 \$a = 0\$ 刻度。
-原图为 Arial 正体与斜体排版（字距略宽于默认），各元素均按原图像素位置、线宽与箭头轮廓重建。
 """
 
 # ╔═╡ c7732267-e89f-4646-9d12-4810f3ce0c94
@@ -1182,7 +1160,6 @@ md"""
 # ╔═╡ 6ba5b8c8-f453-4bc3-b346-1659046a60a1
 let
     _FIGURE_TMP_READY
-    # 复现 images/bif-pitchfork.png：叉式分岔示意图（850×566，白底）。
     # 坐标按原图像素布置（y 向下，经 Y(y) = H - y 映射到 Makie 坐标）；
     # 线宽、箭头轮廓、文字逐字间距均由原图量取。原图文字为 Arial 正体/斜体。
 
@@ -1351,9 +1328,6 @@ end
 # ╔═╡ 15eb9d08-1222-47a4-a610-addba334ad24
 md"""
 ## 补充小节：Logistic 方程的初值解族六面板图
-
-复现 `images/bif-logistic.png`（1152×552，透明底）：2×3 六个面板分别取增长率 \$r=-1.0,-0.5,0.0,0.5,1.0,1.5\$，每面板绘出 Logistic 方程 \$dx/dt = r x (1 - x)\$ 在初值 \$x_0 = 0, 0.05, …, 1\$ 下的 21 条解析解 \$x(t)=1/(1+(1/x_0-1)e^{-rt})\$，颜色按 matplotlib `hsv` 色图等分。\$r<0\$ 时解从初值衰减到 0，\$r>0\$ 时趋近于 1，\$r=0\$ 为水平直线族。
-坐标轴、刻度、字符格与线宽均按原图逐像素重建：刻度数字用 Source Sans 3 Regular（数字子集），标题与轴末 \$t\$ 用 STIX General 正体/斜体。
 """
 
 # ╔═╡ 369363c4-347c-4079-aef8-ec052bcbd83c
@@ -1364,8 +1338,7 @@ md"""
 # ╔═╡ 97c06244-fb10-44c2-a115-6283b2b172d7
 let
     _FIGURE_TMP_READY
-    # 复现 images/bif-logistic.png：Logistic 方程 dx/dt = r x (1 - x) 的初值解族（6 面板，2×3，透明底）。
-    # 每面板绘解析解 x(t) = 1 / (1 + (1/x0 - 1) e^{-rt})，x0 = 0, 0.05, …, 1（21 条，matplotlib hsv 色图）；
+    # 每面板绘解析解 x(t) = 1 / (1 + (1/x0 - 1) e^{-rt})，x0 = 0, 0.05, …, 1（21 条）；
     # 六个面板的 r 依次为 -1.0、-0.5、0.0、0.5、1.0、1.5。
     # 面板原点、刻度（向内 2.4 px）、线宽、字符格（17.25 px）与字形位置均按原图像素量取；
     # 刻度数字用 Source Sans 3 Regular（数字子集），标题与轴末 t 用 STIX General 正体/斜体。
@@ -1401,7 +1374,7 @@ let
     LINE_W = 1.42                  # 解曲线线宽（px）
     ROWS_R = (-1.0, -0.5, 0.0, 0.5, 1.0, 1.5)
 
-    # ---------- 颜色：matplotlib hsv 色图 21 等分 ----------
+    # ---------- 颜色：21 等分 ----------
     function hsv2rgb(h)
         h = mod(h, 1.0) * 6
         i = floor(Int, h)
@@ -1608,9 +1581,6 @@ end
 # ╔═╡ fe27cfca-277c-42d5-a3f3-9eb52edc717f
 md"""
 ## 补充小节：鞍结分岔的三个相线子图
-
-复现 `images/bif-saddle-node.png`（615×488，透明底）：对标量方程 \$\dot x = r + x^2\$，在 \$r<0\$、\$r=0\$、\$r>0\$ 三种参数下分别画出 \$\dot x\$ 关于 \$x\$ 的抛物线、\$x\$ 轴流向箭头与不动点。\$r<0\$ 时抛物线与横轴相交两次，左交点为稳定平衡点（实心），右交点为不稳定平衡点（空心）；\$r=0\$ 时两交点在原点合并为半实半空的鞍结；\$r>0\$ 时无不动点。
-图中蓝色坐标轴、红色解曲线与不动点、STIX 数学符号及标题/公式框均按原图像素位置与线宽重建。
 """
 
 # ╔═╡ 4416f9c8-7312-4cda-a3f3-a5c84f80cc69

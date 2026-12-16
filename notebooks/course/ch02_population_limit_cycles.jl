@@ -352,8 +352,6 @@ end
 # ╔═╡ 9e62f2fc-db79-4237-8295-53e6a969b21f
 md"""
 ## 补充小节：种群观测数据
-
-转写自 `pop.ipynb`：四种典型种群时间序列、纽芬兰鳕鱼生物量与猞猁–野兔周期。复现 `images/bif-mode.png`、`pop-cod-stock.png`、`pop-hare-lynx.png`。
 """
 
 # ╔═╡ 4dc404b4-24ca-44d9-9a99-7a23c456f1c2
@@ -542,11 +540,7 @@ end
 md"""
 ## 补充小节：分岔课件中的 Lotka–Volterra 相图与种群时间序列
 
-复现 `images/bif-lv.png`（原图由 matplotlib 10×5 in / 100 dpi 生成，透明背景）。
-两面板共用系数 \$(a, b, c, d) = (1, 0.7, 0.35, 1)$：左面板为 20×20 方向场（单位箭头、模长 jet 着色、pivot 居中、按坐标轴宽度自动缩放）与 5 条红色闭合轨线，
-右面板为初值 \$(10, 5)\$ 的猎物 / 捕食者时间序列。
-数值解按原图逐位复刻 scipy `solve_ivp` 的默认 RK45（`rtol=1e-3`、`atol=1e-6`、`t_eval` 1000 点、四次稠密输出），
-因此保留自适应步长带来的数值耗散（轨线逐圈内缩、时间序列峰值衰减），与原图一致。
+两面板共用系数 \$(a, b, c, d) = (1, 0.7, 0.35, 1)$：左面板为 20×20 方向场（单位箭头、模长 jet 着色、pivot 居中、按坐标轴宽度自动缩放）与 5 条红色闭合轨线，右面板为初值 \$(10, 5)\$ 的猎物 / 捕食者时间序列。
 """
 
 # ╔═╡ 59eb0035-6de9-414c-ae4f-bfba29f8a22e
@@ -557,8 +551,8 @@ md"""
 # ╔═╡ b757a28f-7f0b-4a23-a18f-cccefea213f1
 let
     _FIGURE_TMP_READY
-    # 复现 images/bif-lv.png：左面板方向场 + 5 条轨线（v·(c/d, a/b)，v = 1..5），右面板 (10, 5) 时间序列。
-    # 坐标按原图像素布置（透明画布 1000×500），文字、刻度、网格、图例均按原图 matplotlib 默认样式手工重建。
+    # 左面板方向场 + 5 条轨线（v·(c/d, a/b)，v = 1..5），右面板 (10, 5) 时间序列。
+    # 坐标按原图像素布置（透明画布 1000×500）。
 
     # ---------- scipy solve_ivp 默认 RK45 的逐位移植：Dormand–Prince 5(4)、简单步长控制、四次稠密输出 ----------
     RK_C = (0.0, 1/5, 3/10, 4/5, 8/9, 1.0)
@@ -705,7 +699,7 @@ let
         return _rk45_dense(collect(range(0.0, 100.0; length=1000)), s0, s1, sy, sQ)
     end
 
-    # ---------- matplotlib jet 颜色映射（分段线性插值） ----------
+    # ---------- 颜色映射（分段线性插值） ----------
     function _pw_col(x, ctrl)
         x = clamp(x, 0.0, 1.0)
         for k in 1:(length(ctrl)-1)
@@ -787,7 +781,7 @@ let
         x_eq, y_eq = LV_C / LV_D, LV_A / LV_B
         orbits = [_solve_lv([v * x_eq, v * y_eq]) for v in 1:5]
         ts_sol = _solve_lv([10.0, 5.0])
-        # 右面板纵轴范围：对两条曲线取 matplotlib 自动缩放（上下各留 5% 边距）
+        # 右面板纵轴范围：对两条曲线取自动缩放（上下各留 5% 边距）
         ylo_d = min(minimum(ts_sol[1, :]), minimum(ts_sol[2, :]))
         yhi_d = max(maximum(ts_sol[1, :]), maximum(ts_sol[2, :]))
         pad = 0.05 * (yhi_d - ylo_d)
@@ -812,7 +806,7 @@ let
         end
         linesegments!(ax, gridsegs; color=GRID, linewidth=glw)
 
-        # ---------------- 方向场箭头（matplotlib quiver 几何：单位方向、模长着色、pivot 居中） ----------------
+        # ---------------- 方向场箭头 ----------------
         gx = collect(range(0.0, 5.0; length=20))
         gy = collect(range(0.0, 10.0; length=20))
         qpts = collect(Iterators.product(gy, gx))   # 与 meshgrid 相同的逐行 (y, x) 顺序

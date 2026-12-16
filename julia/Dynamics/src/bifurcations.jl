@@ -67,8 +67,7 @@ function cubic_real_roots(a3, a2, a1, a0; tol=1e-9)
     return sort!(out)
 end
 
-"""`X(1-X)-hX/(a+X)=0` 的不同实根个数，复现 sympy(real=True) 的计数。
-注意 a=0 时 sympy 化简会消去因子 X，故 X=0 不再是解。"""
+"""`X(1-X)-hX/(a+X)=0` 的不同实根个数"""
 function count_logistic_roots(h, a)
     h == 0 && return 2
     n = a == 0 ? 0 : 1  # X=0 是否为解
