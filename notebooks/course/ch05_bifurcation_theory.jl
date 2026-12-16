@@ -43,7 +43,8 @@ begin
     using Statistics
     using Agents
     using CellularAutomata
-    import DifferentialEquations as DE
+    using DifferentialEquations
+    const DE = DifferentialEquations
 end
 
 # ╔═╡ 70dbc694-64cf-5289-88e1-7c372fe0941a
@@ -694,7 +695,7 @@ end
 md"""
 ## 补充小节：势阱与 Logistic 映射
 
-转写自 `pop.ipynb`：双阱势能曲线与 Logistic 映射的倍周期分岔、典型参数时间序列。复现 `images/bifurcation-potential.png`、`bifurcation-map-logistic.png`、`bifurcation-logistic-map.png`。
+转写自 `pop.ipynb`：双阱势能曲线与 Logistic 映射的倍周期分岔、典型参数时间序列。复现 `images/bif-potential.png`、`bif-map-logistic.png`、`bif-logistic-map.png`。
 """
 
 # ╔═╡ 0db4a433-fbba-4101-8cf4-b746d6a931af
@@ -706,7 +707,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 势能 V(x, c) = x⁴/4 - x² - c x 随控制参数 c 的曲线与局部极小点
-    # 转写自 pop.ipynb「Potential Well」；输出：images/bifurcation-potential.png
+    # 转写自 pop.ipynb「Potential Well」；输出：images/bif-potential.png
 
     V(x, c) = x^4 / 4 - x^2 - c * x
 
@@ -757,11 +758,12 @@ let
     function main()
         book_theme!()
         fig, _ = create_potential_plot()
-        return fig, _save_png(fig, "bifurcation-potential.png")
+        return fig, _save_png(fig, "bif-potential.png")
     end
 
     _show_result(main())
 end
+
 # ╔═╡ aee99414-7148-43de-b09b-f149b2e786ef
 md"""
 ### Logistic 映射：倍周期分岔图（`pop.ipynb`）
@@ -771,7 +773,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # Logistic 映射 x_{n+1} = r x_n (1 - x_n) 在 r ∈ [2, 4] 的吸引子分岔图
-    # 转写自 pop.ipynb「Logistic Map」；输出：images/bifurcation-map-logistic.png
+    # 转写自 pop.ipynb「Logistic Map」；输出：images/bif-map-logistic.png
 
     function logistic_series(r, x0=0.2, n=200, burn_in=100)
         x = Vector{Float64}(undef, n)
@@ -803,11 +805,12 @@ let
     function main()
         book_theme!()
         fig, _ = create_logistic_bifurcation_plot()
-        return fig, _save_png(fig, "bifurcation-map-logistic.png")
+        return fig, _save_png(fig, "bif-map-logistic.png")
     end
 
     _show_result(main())
 end
+
 # ╔═╡ 7c741f0c-4866-47a5-bad3-5a1e12ea6b04
 md"""
 ### Logistic 映射：典型参数时间序列（`pop.ipynb`）
@@ -817,7 +820,7 @@ md"""
 let
     _FIGURE_TMP_READY
     # 四个参数 r = 2.0 / 3.1 / 3.5 / 3.9：固定点、2 周期、4 周期、混沌
-    # 转写自 pop.ipynb「Logistic Map」；输出：images/bifurcation-logistic-map.png
+    # 转写自 pop.ipynb「Logistic Map」；输出：images/bif-logistic-map.png
 
     function logistic_series(r, x0=0.2, n=200, burn_in=100)
         x = Vector{Float64}(undef, n)
@@ -854,7 +857,7 @@ let
     function main()
         book_theme!()
         fig, _ = create_logistic_series_plot()
-        return fig, _save_png(fig, "bifurcation-logistic-map.png")
+        return fig, _save_png(fig, "bif-logistic-map.png")
     end
 
     _show_result(main())
@@ -1628,11 +1631,11 @@ let
     Xc(x) = x + 0.5
 
     FD = let
-            cands = (normpath(joinpath(@__DIR__, "..", "..", "fonts")),
-                normpath(joinpath(pwd(), "fonts")))
-            idx = findfirst(isdir, cands)
-            idx === nothing ? "" : cands[idx]
-        end
+        cands = (normpath(joinpath(@__DIR__, "..", "..", "fonts")),
+            normpath(joinpath(pwd(), "fonts")))
+        idx = findfirst(isdir, cands)
+        idx === nothing ? "" : cands[idx]
+    end
     # 像素级复刻例外：字形沿 advance 宽度定位，字体文件即布局参数，不继承统一主题字体。
     # 4 个原字体已合并为单一 book-unified.ttf（重叠字符保留 STIX 字形），度量表见下方。
     F_BOOK = joinpath(FD, "book-unified.ttf")
@@ -1651,109 +1654,109 @@ let
         'r' => (0.389, 0.045, 0.367, 0.0, 0.441),
     )
 
-    function gcenter!(ax, cx, cy, ch, font; em, color = RGBf(0, 0, 0))
+    function gcenter!(ax, cx, cy, ch, font; em, color=RGBf(0, 0, 0))
         m = haskey(MITA, ch) ? MITA[ch] : MREG[ch]
         pen = cx - (m[2] + m[3] / 2) * em
         base = cy + (m[5] + m[4]) / 2 * em
-        text!(ax, Xc(pen), Y(base); text = string(ch), font, fontsize = em,
-            align = (:left, :baseline), color)
+        text!(ax, Xc(pen), Y(base); text=string(ch), font, fontsize=em,
+            align=(:left, :baseline), color)
         return nothing
     end
 
-    function gbaseline!(ax, pen, base, ch, font; em, color = RGBf(0, 0, 0))
-        text!(ax, Xc(pen), Y(base); text = string(ch), font, fontsize = em,
-            align = (:left, :baseline), color)
+    function gbaseline!(ax, pen, base, ch, font; em, color=RGBf(0, 0, 0))
+        text!(ax, Xc(pen), Y(base); text=string(ch), font, fontsize=em,
+            align=(:left, :baseline), color)
         return nothing
     end
 
-    function dot!(ax, cx, cy; r = 2.0, color = RGBf(0, 0, 0))
-        scatter!(ax, [Xc(cx)], [Y(cy)]; marker = :circle, markersize = 2r,
-            color, strokewidth = 0)
+    function dot!(ax, cx, cy; r=2.0, color=RGBf(0, 0, 0))
+        scatter!(ax, [Xc(cx)], [Y(cy)]; marker=:circle, markersize=2r,
+            color, strokewidth=0)
     end
 
-    function arrow!(ax, tip, base, cy; half = 6.0)
+    function arrow!(ax, tip, base, cy; half=6.0)
         poly!(ax, Point2f[(Xc(tip), Y(cy)), (Xc(base), Y(cy - half)),
-            (Xc(base), Y(cy + half))]; color = BLUE, strokewidth = 0)
+            (Xc(base), Y(cy + half))]; color=BLUE, strokewidth=0)
     end
 
-    function curve_branch!(ax, cx, cy, coef, dmax; n = 220, lw = 3.0)
-        ds = range(0.0, dmax; length = n)
+    function curve_branch!(ax, cx, cy, coef, dmax; n=220, lw=3.0)
+        ds = range(0.0, dmax; length=n)
         pts = Point2f[]
         for d in ds
             x = cx + coef[1] * sqrt(d) + coef[2] * d + coef[3] * d^1.5 + coef[4] * d^2
             push!(pts, (Xc(x), Y(cy - d)))
         end
-        lines!(ax, pts; color = CURVE_RED, linewidth = lw, linecap = :butt)
+        lines!(ax, pts; color=CURVE_RED, linewidth=lw, linecap=:butt)
     end
 
-    function circle_outline!(ax, cx, cy, r; color = RED, lw = 2.0, n = 80)
-        ts = range(0, 2π; length = n + 1)
+    function circle_outline!(ax, cx, cy, r; color=RED, lw=2.0, n=80)
+        ts = range(0, 2π; length=n + 1)
         lines!(ax, [Xc(cx + r * cos(t)) for t in ts], [Y(cy + r * sin(t)) for t in ts];
-            color, linewidth = lw)
+            color, linewidth=lw)
     end
 
     function split_dot!(ax, cx, cy, r)
         # 红/白各半的合并平衡点：先红圆盘，再覆盖右半白，最后描红边
-        scatter!(ax, [Xc(cx)], [Y(cy)]; marker = :circle, markersize = 2r,
-            color = RED, strokewidth = 0)
-        scatter!(ax, [Xc(cx)], [Y(cy)]; marker = :circle, markersize = 2(r - 0.9),
-            color = WHITE, strokewidth = 0)
+        scatter!(ax, [Xc(cx)], [Y(cy)]; marker=:circle, markersize=2r,
+            color=RED, strokewidth=0)
+        scatter!(ax, [Xc(cx)], [Y(cy)]; marker=:circle, markersize=2(r - 0.9),
+            color=WHITE, strokewidth=0)
         rin = r - 0.9
-        for dy in -rin:0.45:rin
+        for dy in (-rin):0.45:rin
             hw = sqrt(max(0.0, rin^2 - dy^2))
             lines!(ax, [Xc(cx - hw), Xc(cx)], [Y(cy + dy), Y(cy + dy)];
-                color = RED, linewidth = 1.1)
+                color=RED, linewidth=1.1)
         end
-        circle_outline!(ax, cx, cy, r; lw = 2.0)
+        circle_outline!(ax, cx, cy, r; lw=2.0)
     end
 
-    function rounded_box!(ax, x0, x1, y0, y1, rad; color = PURPLE, lw = 3.0)
+    function rounded_box!(ax, x0, x1, y0, y1, rad; color=PURPLE, lw=3.0)
         pts = Point2f[]
         corners = ((x1 - rad, y0 + rad, -π/2, 0.0),
-                   (x1 - rad, y1 - rad, 0.0, π/2),
-                   (x0 + rad, y1 - rad, π/2, π),
-                   (x0 + rad, y0 + rad, π, 3π/2))
+            (x1 - rad, y1 - rad, 0.0, π/2),
+            (x0 + rad, y1 - rad, π/2, π),
+            (x0 + rad, y0 + rad, π, 3π/2))
         for (cx, cy, a0, a1) in corners
-            for t in range(a0, a1; length = 15)
+            for t in range(a0, a1; length=15)
                 push!(pts, (Xc(cx + rad * cos(t)), Y(cy + rad * sin(t))))
             end
         end
         push!(pts, pts[1])
-        lines!(ax, pts; color, linewidth = lw)
+        lines!(ax, pts; color, linewidth=lw)
     end
 
-    function tracked_line!(ax, pen, baseline, str, font; em, tracking = 0.0, color = PURPLE)
+    function tracked_line!(ax, pen, baseline, str, font; em, tracking=0.0, color=PURPLE)
         f = Makie.to_font(font)
         for ch in str
             adv = Makie.FreeTypeAbstraction.get_extent(f, ch).advance[1] * em
-            text!(ax, Xc(pen), Y(baseline); text = string(ch), font, fontsize = em,
-                align = (:left, :baseline), color)
+            text!(ax, Xc(pen), Y(baseline); text=string(ch), font, fontsize=em,
+                align=(:left, :baseline), color)
             pen += adv + tracking
         end
         return nothing
     end
 
     function create_plot()
-        fig = Figure(size = (W, H); backgroundcolor = :transparent, figure_padding = 0)
-        ax = Axis(fig[1, 1]; backgroundcolor = :transparent, limits = (0, W, 0, H),
-            aspect = DataAspect(), xgridvisible = false, ygridvisible = false,
-            xticksvisible = false, yticksvisible = false,
-            xticklabelsvisible = false, yticklabelsvisible = false,
-            leftspinevisible = false, rightspinevisible = false,
-            topspinevisible = false, bottomspinevisible = false)
+        fig = Figure(size=(W, H); backgroundcolor=:transparent, figure_padding=0)
+        ax = Axis(fig[1, 1]; backgroundcolor=:transparent, limits=(0, W, 0, H),
+            aspect=DataAspect(), xgridvisible=false, ygridvisible=false,
+            xticksvisible=false, yticksvisible=false,
+            xticklabelsvisible=false, yticklabelsvisible=false,
+            leftspinevisible=false, rightspinevisible=false,
+            topspinevisible=false, bottomspinevisible=false)
         ax.xminorticksvisible[] = false
         ax.yminorticksvisible[] = false
 
         # 坐标轴（两条横轴各带左右箭头；r<0 的横轴另有中间向左箭头）
         for (x0, x1, cy) in ((7.0, 197.0, 184.7), (342.0, 539.0, 256.6), (144.0, 341.0, 464.6))
-            lines!(ax, [Xc(x0), Xc(x1)], [Y(cy), Y(cy)]; color = BLUE, linewidth = 2.0)
-            arrow!(ax, x0, x0 + 17.0, cy; half = 6.5)
-            arrow!(ax, x1, x1 - 17.0, cy; half = 6.5)
+            lines!(ax, [Xc(x0), Xc(x1)], [Y(cy), Y(cy)]; color=BLUE, linewidth=2.0)
+            arrow!(ax, x0, x0 + 17.0, cy; half=6.5)
+            arrow!(ax, x1, x1 - 17.0, cy; half=6.5)
         end
         for (cx, y0, y1) in ((98.7, 73.0, 277.0), (440.2, 107.0, 311.0), (242.4, 293.0, 495.0))
-            lines!(ax, [Xc(cx), Xc(cx)], [Y(y0), Y(y1)]; color = BLUE, linewidth = 2.0)
+            lines!(ax, [Xc(cx), Xc(cx)], [Y(y0), Y(y1)]; color=BLUE, linewidth=2.0)
         end
-        arrow!(ax, 89.0, 106.0, 184.7; half = 6.5)
+        arrow!(ax, 89.0, 106.0, 184.7; half=6.5)
 
         # 三条曲线：x = cx + b1√d + b2 d + b3 d^{3/2} + b4 d²，d = cy - y
         curve_branch!(ax, 102.0, 218.5, (-5.291191, -0.177158, 0.012386, -0.000720), 150.0)
@@ -1764,58 +1767,112 @@ let
         curve_branch!(ax, 244.0, 449.5, (4.658421, 0.267840, -0.021305, 0.000948), 149.0)
 
         # 不动点：r<0 时稳定实心 + 不稳定空心；r=0 时两半合并
-        scatter!(ax, [Xc(66.5)], [Y(184.5)]; marker = :circle, markersize = 13.0,
-            color = RED, strokewidth = 0)
-        scatter!(ax, [Xc(133.0)], [Y(184.5)]; marker = :circle, markersize = 15.0,
-            color = WHITE, strokecolor = RED, strokewidth = 2.0)
+        scatter!(ax, [Xc(66.5)], [Y(184.5)]; marker=:circle, markersize=13.0,
+            color=RED, strokewidth=0)
+        scatter!(ax, [Xc(133.0)], [Y(184.5)]; marker=:circle, markersize=15.0,
+            color=WHITE, strokecolor=RED, strokewidth=2.0)
         split_dot!(ax, 440.0, 256.5, 9.0)
 
         # 数学符号（STIX）
         for (cx, cy, dx, dy) in ((77.5, 94.5, 82.5, 76.0),
-                                 (420.5, 166.5, 423.0, 148.0),
-                                 (222.5, 342.5, 225.5, 324.5))
-            gcenter!(ax, cx, cy, 'x', F_BOOK; em = 46.0)
-            dot!(ax, dx, dy; r = 2.2)
+            (420.5, 166.5, 423.0, 148.0),
+            (222.5, 342.5, 225.5, 324.5))
+            gcenter!(ax, cx, cy, 'x', F_BOOK; em=46.0)
+            dot!(ax, dx, dy; r=2.2)
         end
         for (cx, cy) in ((189.0, 212.5), (535.0, 286.5), (332.5, 435.0))
-            gcenter!(ax, cx, cy, 'x', F_BOOK; em = 46.0)
+            gcenter!(ax, cx, cy, 'x', F_BOOK; em=46.0)
         end
         # r < 0
-        gcenter!(ax, 9.0, 32.0, 'r', F_BOOK; em = 40.0)
-        gcenter!(ax, 39.0, 32.0, '<', F_BOOK; em = 32.0)
-        gcenter!(ax, 70.5, 27.0, '0', F_BOOK; em = 41.0)
+        gcenter!(ax, 9.0, 32.0, 'r', F_BOOK; em=40.0)
+        gcenter!(ax, 39.0, 32.0, '<', F_BOOK; em=32.0)
+        gcenter!(ax, 70.5, 27.0, '0', F_BOOK; em=41.0)
         # r = 0
-        gcenter!(ax, 531.5, 180.5, 'r', F_BOOK; em = 43.0)
-        lines!(ax, [Xc(553.0), Xc(573.0)], [Y(176.5), Y(176.5)]; color = RGBf(0,0,0), linewidth = 2.6)
-        lines!(ax, [Xc(553.0), Xc(573.0)], [Y(181.5), Y(181.5)]; color = RGBf(0,0,0), linewidth = 2.6)
-        gcenter!(ax, 594.0, 174.5, '0', F_BOOK; em = 43.0)
+        gcenter!(ax, 531.5, 180.5, 'r', F_BOOK; em=43.0)
+        lines!(ax, [Xc(553.0), Xc(573.0)], [Y(176.5), Y(176.5)]; color=RGBf(0, 0, 0), linewidth=2.6)
+        lines!(ax, [Xc(553.0), Xc(573.0)], [Y(181.5), Y(181.5)]; color=RGBf(0, 0, 0), linewidth=2.6)
+        gcenter!(ax, 594.0, 174.5, '0', F_BOOK; em=43.0)
         # r > 0
-        gcenter!(ax, 382.5, 438.5, 'r', F_BOOK; em = 43.0)
-        gcenter!(ax, 414.0, 438.5, '>', F_BOOK; em = 34.0)
-        gcenter!(ax, 445.0, 433.0, '0', F_BOOK; em = 43.0)
+        gcenter!(ax, 382.5, 438.5, 'r', F_BOOK; em=43.0)
+        gcenter!(ax, 414.0, 438.5, '>', F_BOOK; em=34.0)
+        gcenter!(ax, 445.0, 433.0, '0', F_BOOK; em=43.0)
         # 公式框内 ẋ = r + x²
-        gcenter!(ax, 449.5, 45.0, 'x', F_BOOK; em = 42.0)
-        dot!(ax, 448.5, 27.5; r = 2.7)
-        lines!(ax, [Xc(470.0), Xc(489.0)], [Y(42.5), Y(42.5)]; color = RGBf(0,0,0), linewidth = 2.4)
-        lines!(ax, [Xc(470.0), Xc(489.0)], [Y(47.5), Y(47.5)]; color = RGBf(0,0,0), linewidth = 2.4)
-        gcenter!(ax, 510.5, 45.5, 'r', F_BOOK; em = 42.0)
-        gcenter!(ax, 539.0, 45.0, '+', F_BOOK; em = 34.0)
-        gcenter!(ax, 571.5, 45.0, 'x', F_BOOK; em = 42.0)
-        gcenter!(ax, 590.0, 28.0, '2', F_BOOK; em = 29.0)
+        gcenter!(ax, 449.5, 45.0, 'x', F_BOOK; em=42.0)
+        dot!(ax, 448.5, 27.5; r=2.7)
+        lines!(ax, [Xc(470.0), Xc(489.0)], [Y(42.5), Y(42.5)]; color=RGBf(0, 0, 0), linewidth=2.4)
+        lines!(ax, [Xc(470.0), Xc(489.0)], [Y(47.5), Y(47.5)]; color=RGBf(0, 0, 0), linewidth=2.4)
+        gcenter!(ax, 510.5, 45.5, 'r', F_BOOK; em=42.0)
+        gcenter!(ax, 539.0, 45.0, '+', F_BOOK; em=34.0)
+        gcenter!(ax, 571.5, 45.0, 'x', F_BOOK; em=42.0)
+        gcenter!(ax, 590.0, 28.0, '2', F_BOOK; em=29.0)
 
         # 标题、下划线、公式框
-        text!(ax, Xc(111.0), Y(37.0); text = "Saddle-Node bifurcation", font = F_BOOK,
-            fontsize = 21.0, align = (:left, :baseline), color = PURPLE)
-        lines!(ax, [Xc(112.0), Xc(365.5)], [Y(40.3), Y(40.3)]; color = PURPLE,
-            linewidth = 2.6)
-        rounded_box!(ax, 428.5, 612.0, 1.5, 75.5, 13.0; lw = 4.0)
+        text!(ax, Xc(111.0), Y(37.0); text="Saddle-Node bifurcation", font=F_BOOK,
+            fontsize=21.0, align=(:left, :baseline), color=PURPLE)
+        lines!(ax, [Xc(112.0), Xc(365.5)], [Y(40.3), Y(40.3)]; color=PURPLE,
+            linewidth=2.6)
+        rounded_box!(ax, 428.5, 612.0, 1.5, 75.5, 13.0; lw=4.0)
         return fig
     end
 
     function main()
-            book_theme!()
-            fig = create_plot()
-            return fig, _save_png(fig, "bif-saddle-node.png")
-        end
+        book_theme!()
+        fig = create_plot()
+        return fig, _save_png(fig, "bif-saddle-node.png")
+    end
 
-        _show_result(main())end
+    _show_result(main())
+end
+
+# ╔═╡ Cell order:
+# ╔═╡ f62a4e65-f62a-5f5f-a81a-0e5495730716
+# ╔═╡ 02775b6d-cf19-5816-81c8-03fb57b8500e
+# ╔═╡ 509a0b37-32f7-5718-a1fd-9da646f4a12d
+# ╔═╡ 70dbc694-64cf-5289-88e1-7c372fe0941a
+# ╔═╡ 5de2a2e4-12da-5e7e-b867-ee269dbf559d
+# ╔═╡ 1e8cbeb9-66bd-5aff-b587-599a1686c8f4
+# ╔═╡ 45812e86-958a-52db-b166-3037ab52c50f
+# ╔═╡ 19e3f347-d2d8-5289-bc98-2eb0e3849b65
+# ╔═╡ 8022e9bb-40c3-5a97-91c1-7950ede823de
+# ╔═╡ 9b129bee-81ca-5d47-815e-96a434df0774
+# ╔═╡ a3f9a959-d025-59d4-bbcd-b961fd7ce4b9
+# ╔═╡ bd978dfa-2976-5641-83ab-1118c4b600fa
+# ╔═╡ 88bce1e6-af80-5ff4-9b38-2b0f7cee89d4
+# ╔═╡ 2bcb7d7c-1908-56a4-bb8d-2b591c6552c3
+# ╔═╡ ac517e68-4fee-5fa2-8e01-49562ef80e5e
+# ╔═╡ bc89f9f2-a0a4-505e-8133-84426152589a
+# ╔═╡ f080fa40-9fc0-55ce-811f-741b739c4011
+# ╔═╡ 15b624d8-a962-5178-974b-07f3995568e6
+# ╔═╡ 4b4215dd-c1eb-5076-88c0-47ea450d85cb
+# ╔═╡ 04054760-e7a3-522e-b5e2-a5ea107dabff
+# ╔═╡ 2deae49a-33a9-510c-82b6-a294614ae3da
+# ╔═╡ e9d5c7b6-c450-553d-9b4f-017c72612878
+# ╔═╡ 03cac415-1e44-5f12-bdc8-2204abe4248d
+# ╔═╡ 5da7cb3f-186f-5d67-b732-9da51129e6d5
+# ╔═╡ d035984d-6b0f-5784-a835-0f2198ebd741
+# ╔═╡ e8191ee6-5e7c-50ae-a04c-100cc8d38817
+# ╔═╡ a8a2e4fa-babf-5af0-95b7-1c11c9caf8bc
+# ╔═╡ bc8ce184-1bff-528d-bcc8-2d9991510e32
+# ╔═╡ 47dbad06-ee73-4693-93ef-b40cdd858eff
+# ╔═╡ 0db4a433-fbba-4101-8cf4-b746d6a931af
+# ╔═╡ 93d59f4e-4736-4dee-aa04-47af15bdc75c
+# ╔═╡ aee99414-7148-43de-b09b-f149b2e786ef
+# ╔═╡ 51a42e21-9497-49e2-a672-83de6cb3fd29
+# ╔═╡ 7c741f0c-4866-47a5-bad3-5a1e12ea6b04
+# ╔═╡ b9222784-42ed-4130-b603-c6ce1e83a78c
+# ╔═╡ e8fecbfb-28e8-4c30-a153-1f559367d608
+# ╔═╡ fc1e17cb-aa3a-42c4-af51-861a001facd2
+# ╔═╡ c8439fc1-dae9-4103-aadf-6ed4abcb7f41
+# ╔═╡ a4ec11f4-5ad4-4de4-ab04-0d66dc1252df
+# ╔═╡ 9c9c3406-11ed-4025-9067-9c36a929ac5c
+# ╔═╡ 2c541bd4-ac95-4b83-b4f0-c98e72b47a09
+# ╔═╡ 988e8652-a2f7-4436-a261-5a91bf6d2892
+# ╔═╡ 00ab41a1-c9b9-4b4d-9ba2-6beec6a579fe
+# ╔═╡ c7732267-e89f-4646-9d12-4810f3ce0c94
+# ╔═╡ 6ba5b8c8-f453-4bc3-b346-1659046a60a1
+# ╔═╡ 15eb9d08-1222-47a4-a610-addba334ad24
+# ╔═╡ 369363c4-347c-4079-aef8-ec052bcbd83c
+# ╔═╡ 97c06244-fb10-44c2-a115-6283b2b172d7
+# ╔═╡ fe27cfca-277c-42d5-a3f3-9eb52edc717f
+# ╔═╡ 4416f9c8-7312-4cda-a3f3-a5c84f80cc69
+# ╔═╡ 0f95c220-7e04-460b-9349-f2030f7ee085

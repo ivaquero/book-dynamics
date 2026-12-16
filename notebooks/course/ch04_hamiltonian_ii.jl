@@ -43,7 +43,8 @@ begin
     using Statistics
     using Agents
     using CellularAutomata
-    import DifferentialEquations as DE
+    using DifferentialEquations
+    const DE = DifferentialEquations
 end
 
 # ╔═╡ d3728566-2a01-525f-a1d8-e7d66d4f44c8
@@ -476,3 +477,23 @@ let
 
     _show_result(main())
 end
+
+# ╔═╡ Cell order:
+# ╔═╡ c90657e6-4f50-54ff-914a-1573a3f50e4e
+# ╔═╡ 5521300f-59c9-5683-a34a-79c320c90263
+# ╔═╡ 0672bbfa-8ea5-5f09-97c4-914dbeab87ed
+# ╔═╡ d3728566-2a01-525f-a1d8-e7d66d4f44c8
+# ╔═╡ 3edcabe7-9ad4-50a6-9cec-f9f566a10e5f
+# ╔═╡ aebff1e9-dd57-5e3b-9421-8a8b713594d7
+# ╔═╡ 990b7072-6b4d-5de4-a55a-cd95be257e94
+# ╔═╡ e1969d62-3fc5-5d3d-afb6-6253f5275191
+# ╔═╡ 94d6ffe3-82ff-53e2-ad79-7f372c136bb6
+# ╔═╡ a85fcd41-4d5a-5ce4-bc54-878e66258dad
+# ╔═╡ 05d94550-4ad3-5872-8659-473741b3fbf4
+# ╔═╡ ffc1951e-e1a6-5595-a4cb-af2b3f5d8bd3
+# ╔═╡ 50ea1078-d2b6-51c8-89ad-2698b3572dd6
+# ╔═╡ 8361806c-013f-5da3-a5c7-d7b093bbc429
+# ╔═╡ 0d5385e9-07e5-56c1-895a-64cc5e9e030a
+# ╔═╡ a5a03cff-76ff-5af6-aee9-723b40b9c7e0
+# ╔═╡ 74ba3e6b-8f9b-5c8a-8a26-f6389efd70dc
+# ╔═╡ 1640d8b3-a89c-513f-b0eb-14711fb5c29a

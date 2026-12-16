@@ -43,7 +43,8 @@ begin
     using Statistics
     using Agents
     using CellularAutomata
-    import DifferentialEquations as DE
+    using DifferentialEquations
+    const DE = DifferentialEquations
 end
 
 # ╔═╡ 0eedbced-e51c-56ab-bb0b-81b217010324
@@ -381,3 +382,19 @@ let
 
     _show_result(main())
 end
+
+# ╔═╡ Cell order:
+# ╔═╡ f82ddc88-6a4d-5b18-b0d8-b42db7d0bd00
+# ╔═╡ d597f5a2-b0a0-553b-8c49-d94e0820019d
+# ╔═╡ 60bf6979-b619-50cd-841d-24f476f522f4
+# ╔═╡ 0eedbced-e51c-56ab-bb0b-81b217010324
+# ╔═╡ da5117b8-d290-5b3d-9c57-da4b42ae10da
+# ╔═╡ 14de9438-807d-5796-ad52-cd1fd6756e66
+# ╔═╡ f003d34d-1517-53f2-a8ab-c82a2aa4448e
+# ╔═╡ 3856a502-0dfa-5a13-8061-2cef9a306128
+# ╔═╡ 3fbcb171-bcf7-59d1-92b9-e9b86f2d1c99
+# ╔═╡ 046fdba2-4500-5da7-824f-eb5f924299c8
+# ╔═╡ a03bf71f-3621-5e3f-be58-8f39430438b5
+# ╔═╡ cc4a5268-f7c7-5812-88df-d486db5c462f
+# ╔═╡ 0d899882-a637-537b-a64c-744342cd8563
+# ╔═╡ 0cc7a34f-ff73-55ef-9819-fe126e4662fc

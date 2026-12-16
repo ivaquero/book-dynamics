@@ -39,7 +39,8 @@ begin
     using Statistics
     using Agents
     using CellularAutomata
-    import DifferentialEquations as DE
+    using DifferentialEquations
+    const DE = DifferentialEquations
 end
 
 # ╔═╡ 0cb60b2b-f263-5a10-96bc-d6b505b5db96
@@ -54,3 +55,9 @@ begin
     book_theme!()
     _FIGURE_TMP_READY = true
 end
+
+# ╔═╡ Cell order:
+# ╔═╡ da2548b3-fd40-5980-b693-c798cf028696
+# ╔═╡ 59d9ba40-cc3f-50d7-abb6-496279f45fde
+# ╔═╡ d38338a3-a8f7-5ea7-864f-239ebc948702
+# ╔═╡ 0cb60b2b-f263-5a10-96bc-d6b505b5db96

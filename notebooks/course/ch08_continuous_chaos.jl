@@ -55,7 +55,8 @@ begin
     using Statistics
     using Agents
     using CellularAutomata
-    import DifferentialEquations as DE
+    using DifferentialEquations
+    const DE = DifferentialEquations
 end
 
 # ╔═╡ 44d9c261-e2a4-5cc1-b563-3b2f399be961
@@ -764,6 +765,7 @@ let
 
     _show_result(main())
 end
+
 # ╔═╡ 16f7f5f5-199f-4f40-8e4c-37e3a62c2803
 md"""
 ## 交互小节：吸引子与混沌
@@ -773,11 +775,10 @@ md"""
 
 # ╔═╡ a88ff8ba-c608-44b6-ad73-087d111a038a
 begin
-    using DifferentialEquations
-    using CairoMakie
     using PlutoUI
     using PlutoUI: Button, Slider
 end
+
 
 # ╔═╡ 4bcfc64d-a032-4395-bf4c-debbd93e1797
 md"### Lorenz System"
@@ -1097,3 +1098,93 @@ Convection (x): $(round(convection; digits = 2)) |
 Horizontal (y): $(round(horizontal; digits = 2)) |
 Vertical (z): $(round(vertical; digits = 2))
 """
+
+# ╔═╡ Cell order:
+# ╔═╡ 3e081888-2256-5448-b17a-52ad133282d2
+# ╔═╡ 26f9221b-b884-5243-b357-b7b9a4a1ca8b
+# ╔═╡ 9df41b5f-4a60-5a6b-964d-4ae151142571
+# ╔═╡ 44d9c261-e2a4-5cc1-b563-3b2f399be961
+# ╔═╡ 74a61816-8fbd-5f92-bc29-d8befc7f5058
+# ╔═╡ 32ec3fe2-2c59-56de-9382-4fa9f78fb587
+# ╔═╡ b5ef85c5-4fcd-5bcb-9ffd-b6b602c61656
+# ╔═╡ 414f3a9f-906a-5297-a010-1a90aa9e928e
+# ╔═╡ fcb5b834-ba9b-5a48-a725-5cc5ddf7a7ac
+# ╔═╡ 1278ff35-7c69-5e60-a715-19302f9e32e3
+# ╔═╡ 6b94ef27-fefc-5760-9959-8f5e5b91386e
+# ╔═╡ f0efeabd-fb49-527b-829a-a41ab1ce3c33
+# ╔═╡ 55b32ca0-ce78-541d-ac6d-f9023596f2e3
+# ╔═╡ 8aa0c5d9-3d66-5c99-b9a2-8f8a320773c8
+# ╔═╡ 5bf069e6-725e-55d4-a88b-4f6723270dec
+# ╔═╡ 5888e75d-5f4c-5339-9eac-a7585d947eda
+# ╔═╡ e5f561f3-d0fb-5bd1-8c15-6c91e17ba24e
+# ╔═╡ d3cfd4d9-2598-5f35-a5c5-eb3163aaeab4
+# ╔═╡ 446bee51-5ed1-5473-a8a2-d31180f6fb6b
+# ╔═╡ 408fe1e9-71e8-550a-9333-5396f9be9987
+# ╔═╡ 7f65f1b6-d2da-5e8b-a593-4fcd5bc62bb5
+# ╔═╡ 086f9af3-b57e-5fb1-b64c-428b22b2b701
+# ╔═╡ 53fcd85c-5a5d-4ac5-a273-006e3e05eee0
+# ╔═╡ f9eb6481-f1bd-437d-8f6b-463f1bd27b7f
+# ╔═╡ 16f7f5f5-199f-4f40-8e4c-37e3a62c2803
+# ╔═╡ a88ff8ba-c608-44b6-ad73-087d111a038a
+# ╔═╡ 4bcfc64d-a032-4395-bf4c-debbd93e1797
+# ╔═╡ 74b9cb8b-a582-4594-95a6-a4274d3a9f70
+# ╔═╡ f0e905a2-00da-4ca0-9aa6-30e6cbf7606a
+# ╔═╡ 3b4d1910-7a02-4af5-93e5-838ab1910d43
+# ╔═╡ 9fb581bf-1a5d-4103-add4-f88c3a676050
+# ╔═╡ 7386c9c6-1116-47e3-be8d-c64e44835864
+# ╔═╡ a43815b9-1c96-4633-acd3-98c6ef285831
+# ╔═╡ 18e52be0-d098-4d38-a76e-3d369215bede
+# ╔═╡ ab2626f4-f471-4444-ba14-520a86e04e84
+# ╔═╡ 77db595d-bc12-4bb7-9feb-279f0ad90029
+# ╔═╡ 3abc4740-ef64-4721-8cfa-968004a9124d
+# ╔═╡ aabb12ad-11df-4ec5-810d-0ee1a454ff0c
+# ╔═╡ 9c8572d3-91b5-4ddc-af51-5c8bc843617e
+# ╔═╡ 409c5d71-fb37-496c-8656-254b5bff9b22
+# ╔═╡ 5343f767-3bfd-4936-949b-319e9c2561bc
+# ╔═╡ d5d148b2-a2a4-4e92-a207-777b7498ac7d
+# ╔═╡ b669e1a9-d1bd-4b36-8ab3-a423b988f872
+# ╔═╡ aca173a2-0bee-4c02-a75e-64e34aba4b73
+# ╔═╡ de2fa07f-454e-4da0-82cb-095f062c0210
+# ╔═╡ 9b061e75-00d0-4bd6-b667-8463c1003f1f
+# ╔═╡ 92596dd5-f0c4-4570-b8f8-66077b3c9135
+# ╔═╡ 0fc9c039-7ce8-466d-bd12-473367e8e7d2
+# ╔═╡ 3f4189b6-f5c0-4c4a-be3f-be905e2f1700
+# ╔═╡ 5016ed57-8379-4276-b945-d4cbbf8fe08c
+# ╔═╡ 8c521653-4b31-4b57-b174-fb81eaef6f06
+# ╔═╡ 406bffc5-5e0c-4963-87fa-58bddffd1a38
+# ╔═╡ 09e89adb-9851-4588-87e8-2fbc0963483e
+# ╔═╡ 58686bfe-5943-4074-9468-8aef6afb31cf
+# ╔═╡ 49f060ae-8858-4da5-8629-262a0b37b010
+# ╔═╡ 881c99e1-03a6-4efd-bba0-e85407888d21
+# ╔═╡ 44376931-ee58-4a7a-abcc-5f8d4cf42739
+# ╔═╡ 99b9718b-1186-4a4c-bc2a-3691c4332144
+# ╔═╡ db9cccec-6a62-45bb-bd74-99c2b356da6b
+# ╔═╡ 8a808bf7-8f0e-4dd2-a8d1-522cfca2c075
+# ╔═╡ af3877cc-f038-4fdc-ac6a-ee93a6d0e0dd
+# ╔═╡ 9fe11fd7-7956-46d7-bda5-2b338478487d
+# ╔═╡ c7543a83-6989-4ab8-b48c-dabd57d8dc40
+# ╔═╡ ea0e26ad-ea66-4966-98ad-0ab925f0e046
+# ╔═╡ ead343bb-95b6-478c-88c6-5df93dbd4df4
+# ╔═╡ ed6dfd04-d680-47ad-8fb0-3180081fc6af
+# ╔═╡ 9b88ffb8-86bb-4824-a18a-ff8f5a898a2a
+# ╔═╡ e8ad6ead-c958-4bfc-9b90-f465241c57b1
+# ╔═╡ e4edcc4c-d162-4d2b-904b-06a4c6bac9cd
+# ╔═╡ a2d9439a-3853-40c0-a246-2a9aaf5b9d45
+# ╔═╡ 6d1fb039-19a8-4d8a-b2cc-3e3c4dd2b442
+# ╔═╡ ac51e7d6-bb72-486a-b605-a0448a286a5f
+# ╔═╡ 342bf01d-0d12-4044-a889-2c1ccea44d18
+# ╔═╡ ba9fe9e5-bb0e-4560-91f2-eaaa97916e8f
+# ╔═╡ ef615678-4457-4a4d-ac19-9c5b97671ec3
+# ╔═╡ 0dc24a16-0973-4e9d-a0c8-c1d896c0ff2c
+# ╔═╡ 11b0a38b-4cb9-4943-aeee-a2b580263d64
+# ╔═╡ e0155b8a-c34b-4d9c-a363-fe2ff806a003
+# ╔═╡ 664e319f-b096-4a9c-a17b-307494b58c36
+# ╔═╡ 30b8eac0-5e62-4c06-8312-27d9b1f538f9
+# ╔═╡ e86dd34f-8a2c-4c35-90af-37efe1309269
+# ╔═╡ 18a5ef48-f4c4-4740-a944-e98ce11426cd
+# ╔═╡ c2c14ea2-4065-4bfc-9ae9-3534f59bad4b
+# ╔═╡ 325786d4-a047-4790-9b5f-7bfa30210b97
+# ╔═╡ 5e7c96fd-2ee4-4ec2-9a59-f2a79346093d
+# ╔═╡ b4068557-c20e-4a26-bff7-1f2c79e6f131
+# ╔═╡ 2e80f25b-e2bb-41a4-a2af-f2639a01d7d0
+# ╔═╡ 183fdc11-83f2-430b-b3b4-5aade3aff940

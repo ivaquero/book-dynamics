@@ -43,7 +43,8 @@ begin
     using Statistics
     using Agents
     using CellularAutomata
-    import DifferentialEquations as DE
+    using DifferentialEquations
+    const DE = DifferentialEquations
 end
 
 # ╔═╡ 5f1ebcae-1be7-510a-bbad-b9a08fda8f05
@@ -352,7 +353,7 @@ end
 md"""
 ## 补充小节：种群观测数据
 
-转写自 `pop.ipynb`：四种典型种群时间序列、纽芬兰鳕鱼生物量与猞猁–野兔周期。复现 `images/bifurcation-mode.png`、`pop-cod-stock.png`、`pop-hare-lynx.png`。
+转写自 `pop.ipynb`：四种典型种群时间序列、纽芬兰鳕鱼生物量与猞猁–野兔周期。复现 `images/bif-mode.png`、`pop-cod-stock.png`、`pop-hare-lynx.png`。
 """
 
 # ╔═╡ 4dc404b4-24ca-44d9-9a99-7a23c456f1c2
@@ -387,7 +388,7 @@ let
     _FIGURE_TMP_READY
     # 四种典型种群时间序列：稳定平衡、规则振荡、混沌乱跳、突然崩溃
     # 数据：data/population.csv
-    # 转写自 pop.ipynb「种群数据」；输出：images/bifurcation-mode.png
+    # 转写自 pop.ipynb「种群数据」；输出：images/bif-mode.png
 
     function create_population_modes_plot()
         _, rows = _read_pop_rows("population.csv")
@@ -431,6 +432,7 @@ let
 
     _show_result(main())
 end
+
 # ╔═╡ 7fb4482b-a3f1-4e65-b748-ac548be2eb87
 md"""
 ### 纽芬兰鳕鱼生物量（`pop.ipynb`）
@@ -476,6 +478,7 @@ let
 
     _show_result(main())
 end
+
 # ╔═╡ bf9ad670-9dac-4c59-981e-31c4f269cf46
 md"""
 ### 猞猁与野兔周期（`pop.ipynb`）
@@ -589,7 +592,7 @@ let
         f1 = f(t0 + h0, y0 .+ h0 .* f0)
         d2 = _rms((f1 .- f0) ./ scale) / h0
         h1 = (d1 <= 1e-15 && d2 <= 1e-15) ? max(1e-6, h0 * 1e-3) :
-            (0.01 / max(d1, d2))^(1 / 5)
+             (0.01 / max(d1, d2))^(1 / 5)
         return min(100 * h0, h1, interval)
     end
 
@@ -601,8 +604,10 @@ let
         K = [zeros(n) for _ in 1:7]
         K[1] .= f(t, y)
         h_abs = _rk45_init_step(f, t, y, t_bound, K[1], rtol, atol)
-        seg_t0 = Float64[]; seg_t1 = Float64[]
-        seg_y0 = Vector{Vector{Float64}}(); seg_Q = Vector{Vector{Float64}}()
+        seg_t0 = Float64[]
+        seg_t1 = Float64[]
+        seg_y0 = Vector{Vector{Float64}}()
+        seg_Q = Vector{Vector{Float64}}()
         while true
             min_step = 10 * abs(nextfloat(t) - t)
             step_rejected = false
@@ -641,7 +646,7 @@ let
                 error_norm = _rms(err ./ scale)
                 if error_norm < 1
                     factor = error_norm == 0 ? 10.0 :
-                        min(10.0, 0.9 * error_norm^(-0.2))
+                             min(10.0, 0.9 * error_norm^(-0.2))
                     step_rejected && (factor = min(1.0, factor))
                     h_abs *= factor
                     break
@@ -657,11 +662,15 @@ let
                     RK_P[r][j] == 0 && continue
                     s += K[r][i] * RK_P[r][j]
                 end
-                Q[(i-1)*4 + j] = s
+                Q[(i-1)*4+j] = s
             end
-            push!(seg_t0, t); push!(seg_t1, t_new)
-            push!(seg_y0, copy(y)); push!(seg_Q, Q)
-            t = t_new; y = y_new; K[1] .= K[7]
+            push!(seg_t0, t)
+            push!(seg_t1, t_new)
+            push!(seg_y0, copy(y))
+            push!(seg_Q, Q)
+            t = t_new
+            y = y_new
+            K[1] .= K[7]
             t == t_bound && break
         end
         return seg_t0, seg_t1, seg_y0, seg_Q
@@ -677,11 +686,12 @@ let
             h = t1 - t0
             x = (t - t0) / h
             p = (x, x^2, x^3, x^4)
-            y0 = seg_y0[seg]; Q = seg_Q[seg]
+            y0 = seg_y0[seg]
+            Q = seg_Q[seg]
             for i in 1:n
                 s = 0.0
                 for j in 1:4
-                    s += Q[(i-1)*4 + j] * p[j]
+                    s += Q[(i-1)*4+j] * p[j]
                 end
                 out[i, k] = y0[i] + h * s
             end
@@ -699,7 +709,8 @@ let
     function _pw_col(x, ctrl)
         x = clamp(x, 0.0, 1.0)
         for k in 1:(length(ctrl)-1)
-            x0, y0 = ctrl[k]; x1, y1 = ctrl[k+1]
+            x0, y0 = ctrl[k]
+            x1, y1 = ctrl[k+1]
             if x <= x1
                 return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
             end
@@ -718,7 +729,8 @@ let
     function _clip_edge(poly, inside, inter)
         out = Point2f[]
         isempty(poly) && return out
-        prev = poly[end]; pin = inside(prev)
+        prev = poly[end]
+        pin = inside(prev)
         for cur in poly
             cin = inside(cur)
             if cin
@@ -727,17 +739,18 @@ let
             elseif pin
                 push!(out, inter(prev, cur))
             end
-            prev = cur; pin = cin
+            prev = cur
+            pin = cin
         end
         return out
     end
 
     function _clip_rect(poly, xmin, xmax, ymin, ymax)
         p = poly
-        p = _clip_edge(p, q -> q[1] >= xmin, (a, b) -> (t = (xmin - a[1]) / (b[1] - a[1]); Point2f(xmin, a[2] + t * (b[2] - a[2]))))
-        p = _clip_edge(p, q -> q[1] <= xmax, (a, b) -> (t = (xmax - a[1]) / (b[1] - a[1]); Point2f(xmax, a[2] + t * (b[2] - a[2]))))
-        p = _clip_edge(p, q -> q[2] >= ymin, (a, b) -> (t = (ymin - a[2]) / (b[2] - a[2]); Point2f(a[1] + t * (b[1] - a[1]), ymin)))
-        p = _clip_edge(p, q -> q[2] <= ymax, (a, b) -> (t = (ymax - a[2]) / (b[2] - a[2]); Point2f(a[1] + t * (b[1] - a[1]), ymax)))
+        p = _clip_edge(p, q -> q[1] >= xmin, (a, b) -> (t=(xmin - a[1]) / (b[1] - a[1]); Point2f(xmin, a[2] + t * (b[2] - a[2]))))
+        p = _clip_edge(p, q -> q[1] <= xmax, (a, b) -> (t=(xmax - a[1]) / (b[1] - a[1]); Point2f(xmax, a[2] + t * (b[2] - a[2]))))
+        p = _clip_edge(p, q -> q[2] >= ymin, (a, b) -> (t=(ymin - a[2]) / (b[2] - a[2]); Point2f(a[1] + t * (b[1] - a[1]), ymin)))
+        p = _clip_edge(p, q -> q[2] <= ymax, (a, b) -> (t=(ymax - a[2]) / (b[2] - a[2]); Point2f(a[1] + t * (b[1] - a[1]), ymax)))
         return p
     end
 
@@ -808,7 +821,8 @@ let
         U = [LV_A*x - LV_B*x*y for (x, y) in zip(X, Y)]
         V = [-LV_C*y + LV_D*x*y for (x, y) in zip(X, Y)]
         M = hypot.(U, V)
-        Mm = copy(M); Mm[Mm .== 0] .= 1.0
+        Mm = copy(M)
+        Mm[Mm .== 0] .= 1.0
         Un, Vn = U ./ Mm, V ./ Mm
         N = length(X)
         sn = clamp(sqrt(N), 8.0, 25.0)
@@ -820,7 +834,9 @@ let
         yq = 0.5 .* [1.0, 1.0, 3.0, 0.0]
         ii = [1, 2, 3, 4, 3, 2, 1, 1]
         minsh = 1.0 * 5.0
-        verts = Point2f[]; faces = CairoMakie.GeometryBasics.TriangleFace{Int}[]; vcols = RGBf[]
+        verts = Point2f[]
+        faces = CairoMakie.GeometryBasics.TriangleFace{Int}[]
+        vcols = RGBf[]
         function _emit!(poly, col)
             length(poly) < 3 && return
             base = length(verts)
@@ -836,11 +852,13 @@ let
             L = a * (1.0 / (scale * width))
             if L < 1.0
                 th = (0:7) .* (pi / 3.0)
-                xv = cos.(th) .* 0.5; yv = sin.(th) .* 0.5
+                xv = cos.(th) .* 0.5
+                yv = sin.(th) .* 0.5
             else
                 xv = xq .+ [0.0, 1.0, 1.0, 1.0] .* L
                 yv = copy(yq)
-                xv = xv[ii]; yv = yv[ii]
+                xv = xv[ii]
+                yv = yv[ii]
                 yv[4:7] .*= -1
                 xv .-= 0.5 * xv[4]
             end
@@ -921,7 +939,7 @@ let
         function _rrect(x0, y0, x1, y1, r)
             pts = Point2f[]
             for (cx, cy, a0) in ((x1 - r, y0 + r, -pi/2), (x1 - r, y1 - r, 0.0),
-                                 (x0 + r, y1 - r, pi/2), (x0 + r, y0 + r, pi))
+                (x0 + r, y1 - r, pi/2), (x0 + r, y0 + r, pi))
                 for t in 0:8
                     a = a0 + (pi/2) * t / 8
                     push!(pts, P(cx + r * cos(a), cy + r * sin(a)))
@@ -960,3 +978,32 @@ let
 
     _show_result(main())
 end
+
+# ╔═╡ Cell order:
+# ╔═╡ f40adb41-d2ca-50c9-a3f1-11a215dcb872
+# ╔═╡ f4ed2082-5d28-5500-8f79-b408004aacf9
+# ╔═╡ c09ee0f4-58c9-5d4f-9398-0ccaa46df56c
+# ╔═╡ 5f1ebcae-1be7-510a-bbad-b9a08fda8f05
+# ╔═╡ 02279588-6e6e-53fd-bca2-4f83e1f107c9
+# ╔═╡ cca60b86-3a9a-5cee-9894-77d37d15fc0e
+# ╔═╡ ab015160-3423-5118-9111-465c58efde98
+# ╔═╡ 2d2d6968-16f2-55e5-8d1e-d9b4864304be
+# ╔═╡ da198423-2c9b-59e1-9317-3fae85fd5e68
+# ╔═╡ a0025c62-9ddd-5a61-b8dd-e726a1f7c2ea
+# ╔═╡ 7084aa2e-2d5a-535a-86e7-e7962c2bc84d
+# ╔═╡ 2786f2c1-8cbb-5124-a64f-3251d4af5fbd
+# ╔═╡ bb060e16-052d-5ab7-81d8-bda82690817f
+# ╔═╡ b67826ce-4d32-5d16-a292-03e6b5ddd60d
+# ╔═╡ f973af77-5ea0-5249-beae-7caefbf01c6e
+# ╔═╡ b2145908-ba4c-52b7-add3-50c17115c3ce
+# ╔═╡ 9e62f2fc-db79-4237-8295-53e6a969b21f
+# ╔═╡ 4dc404b4-24ca-44d9-9a99-7a23c456f1c2
+# ╔═╡ 2bf76116-04a7-487a-8847-40870a631cf5
+# ╔═╡ 01a7595b-c0b4-4688-9521-638f0a4254d5
+# ╔═╡ 7fb4482b-a3f1-4e65-b748-ac548be2eb87
+# ╔═╡ 711235f6-3601-448d-b219-252ccac7668a
+# ╔═╡ bf9ad670-9dac-4c59-981e-31c4f269cf46
+# ╔═╡ 22385595-e3bf-4297-9206-8dc6d40a05fe
+# ╔═╡ 12512df9-865a-4c31-bb19-58e14673e8a1
+# ╔═╡ 59eb0035-6de9-414c-ae4f-bfba29f8a22e
+# ╔═╡ b757a28f-7f0b-4a23-a18f-cccefea213f1
