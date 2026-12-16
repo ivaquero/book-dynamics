@@ -50,7 +50,7 @@ julia --project=julia/Dynamics julia/verify_figures.jl
 发布沿用 `blog-julia/pluto-deployment-environment` 的 PlutoPages 体系：独立的环境目录含 `Project.toml`、`Manifest.toml` 与 `PlutoDeployment.toml`，与图书的 Julia 环境隔离。直接依赖按用途限定为：数学笔记使用的 `Colors`、`ForwardDiff`、`QuadGK`、`ReverseDiff`、`PlutoUI`，课程脚本与 `Dynamics` 包使用的 `Agents`、`CairoMakie`、`CellularAutomata`、`DynamicPolynomials`、`Groebner`、`DifferentialEquations`，框架所需的 `HypertextLiteral`、`Pluto`、`PlutoPages`、`PlutoSliderServer`，以及以本地路径接入的 `Dynamics`。没有引入 `Turing`、`Tidier`、`RDatasets`、`GLM` 等无关包，`Manifest.toml` 只保留必要传递依赖。本地生成：
 
 ```bash
-julia --project=pluto-deployment-environment notebooks_build.jl
+julia --project=config notebooks_build.jl
 ```
 
 `PlutoDeployment.toml` 有两处 Windows 稳定性设置：`Export.number_of_parallel_tasks = 1` 让 notebook 串行导出；`Pluto.evaluation.workspace_use_distributed = false` 关闭 Malt 子进程，避免模板渲染阶段的 `Malt.TerminatedWorkerException` 及其级联 `TaskFailedException`。两者都牺牲少量速度换取可重复的生成结果。产物写入 `_site/`，生成报告写入 `notebooks_generation_report.html`，两者均已 gitignore；缓存位于 `_cache/`。`.github/workflows/notebooks.yml` 在相关文件变更时生成站点，并在 main 分支推送后部署到 `gh-pages` 分支的 `notebooks/` 目录。需要在仓库设置中把 GitHub Pages 的来源设为 `gh-pages` 分支根路径，站点页面才会在 `<用户>.github.io/book-dynamics/notebooks/` 下可见。
@@ -82,7 +82,7 @@ julia/verify_figures.jl  图文溯源预检脚本
 notebooks/course/       前言与第 1–18 章的 notebook（含并入的数学交互小节）
 notebooks/extras/       附录 A–D 的 notebook（附录 A 含并入的数学交互小节）
 notebooks/_includes/    站点布局与精简后的侧栏数据
-pluto-deployment-environment/  笔记站独立的 Julia 环境（含本地路径 Dynamics）
+config/  笔记站独立的 Julia 环境（含本地路径 Dynamics）
 notebooks_build.jl      PlutoPages 静态站点生成入口
 data/                  正文表格数据（CSV，可导入编辑）
 julia/Dynamics/test/  契约测试与数值基线

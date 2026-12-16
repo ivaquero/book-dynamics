@@ -24,8 +24,8 @@ md"""
 # ╔═╡ 4558bbc7-3286-5852-ac31-68851b72970a
 begin
     using Pkg
-    if isdir("../../pluto-deployment-environment")
-        Pkg.activate("../../pluto-deployment-environment")
+    if isfile("../../Project.toml")
+        Pkg.activate("../..")
         Pkg.instantiate()
     else
         println(pwd())

@@ -1,4 +1,4 @@
-if !isdir("pluto-deployment-environment") || length(ARGS) != 1
+if !isfile("Project.toml") || length(ARGS) != 1
     error("""
     Run me from the root of the repository directory, using:
 
@@ -9,7 +9,7 @@ if !isdir("pluto-deployment-environment") || length(ARGS) != 1
 end
 
 import Pkg
-Pkg.activate("./pluto-deployment-environment")
+Pkg.activate(".")
 Pkg.instantiate()
 
 import Pluto

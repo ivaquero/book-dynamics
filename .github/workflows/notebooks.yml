@@ -6,13 +6,17 @@ on:
       - main
     paths:
       - notebooks/**
-      - pluto-deployment-environment/**
+      - Project.toml
+      - Manifest.toml
+      - PlutoDeployment.toml
       - notebooks_build.jl
       - .github/workflows/notebooks.yml
   pull_request:
     paths:
       - notebooks/**
-      - pluto-deployment-environment/**
+      - Project.toml
+      - Manifest.toml
+      - PlutoDeployment.toml
       - notebooks_build.jl
       - .github/workflows/notebooks.yml
   workflow_dispatch:
@@ -43,12 +47,12 @@ jobs:
             ~/.julia/packages
             ~/.julia/artifacts
             ~/.julia/compiled
-          key: notebooks-${{ runner.os }}-${{ hashFiles('pluto-deployment-environment/Project.toml', 'pluto-deployment-environment/Manifest.toml') }}
+          key: notebooks-${{ runner.os }}-${{ hashFiles('Project.toml', 'Manifest.toml') }}
           restore-keys: |
             notebooks-${{ runner.os }}-
 
       - name: Generate notebook site
-        run: julia --project=pluto-deployment-environment notebooks_build.jl
+        run: julia --project=. notebooks_build.jl
         env:
           JULIA_PKG_SERVER: ""
 
