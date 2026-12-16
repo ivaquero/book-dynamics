@@ -53,7 +53,7 @@ julia --project=julia/Dynamics julia/verify_figures.jl
 julia --project=. notebooks_build.jl
 ```
 
-`PlutoDeployment.toml` 有两处 Windows 稳定性设置：`Export.number_of_parallel_tasks = 1` 让 notebook 串行导出；`Pluto.evaluation.workspace_use_distributed = false` 关闭 Malt 子进程，避免模板渲染阶段的 `Malt.TerminatedWorkerException` 及其级联 `TaskFailedException`。两者都牺牲少量速度换取可重复的生成结果。产物写入 `_site/`，生成报告写入 `notebooks_generation_report.html`，两者均已 gitignore；缓存位于 `_cache/`。`.github/workflows/notebooks.yml` 在相关文件变更时生成站点，并在 main 分支推送后部署到 `gh-pages` 分支的 `notebooks/` 目录。需要在仓库设置中把 GitHub Pages 的来源设为 `gh-pages` 分支根路径，站点页面才会在 `<用户>.github.io/book-dynamics/notebooks/` 下可见。
+`PlutoDeployment.toml` 有两处 Windows 稳定性设置：`Export.number_of_parallel_tasks = 1` 让 notebook 串行导出；`Pluto.evaluation.workspace_use_distributed = false` 关闭 Malt 子进程，避免模板渲染阶段的 `Malt.TerminatedWorkerException` 及其级联 `TaskFailedException`。两者都牺牲少量速度换取可重复的生成结果。产物写入 `_site/`，生成报告写入 `notebooks_generation_report.html`，两者均已 gitignore；缓存位于 `_cache/`。`.github/workflows/notebooks.yml` 在相关文件变更时生成站点，并在 `master` 分支推送（或手动触发）后通过官方 GitHub Actions Pages 流程（`actions/configure-pages`、`actions/upload-pages-artifact`、`actions/deploy-pages`）部署到 `<用户>.github.io/book-dynamics/` 根路径，不再依赖 `gh-pages` 分支；仓库 Pages 设置中的构建类型为 GitHub Actions。
 
 ## 测试
 

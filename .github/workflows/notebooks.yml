@@ -3,7 +3,7 @@ name: notebooks
 on:
   push:
     branches:
-      - main
+      - master
     paths:
       - notebooks/**
       - Project.toml
@@ -22,11 +22,13 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: notebooks
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
   publish:
@@ -64,16 +66,22 @@ jobs:
           path: notebooks_generation_report.html
           if-no-files-found: ignore
 
-      - name: Upload generated site
-        uses: actions/upload-artifact@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: notebooks-site
           path: _site
 
-      - name: Deploy to GitHub Pages (main)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          branch: gh-pages
-          folder: _site
-          target-folder: notebooks
+  deploy:
+    needs: publish
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
