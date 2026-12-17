@@ -213,12 +213,10 @@ function _be_draw_repeated_axes!(ax, pn, H, pi)
     return ax
 end
 
-# 方框、四边朝内主/次刻度、刻度标签、x/y 轴名与面板标签
+# 四边朝内主/次刻度、刻度标签、x/y 轴名与面板标签（无外框）
 function _be_draw_frame!(ax, pn, H; tickfs=16.0, labfs=16.5, panelfs=35.0,
         xlabel="x", ylabel="y", panel="a", label_dy=0.0, label_dx=10.0)
     x0, x1, y0, y1, cx, cy, s = pn
-    lines!(ax, Point2f[(x0, H - y0), (x1, H - y0), (x1, H - y1),
-        (x0, H - y1), (x0, H - y0)]; color=_BE_DARK, linewidth=1.0)
     tseg = Point2f[]
     for v in -3:3
         px = cx + v * s
