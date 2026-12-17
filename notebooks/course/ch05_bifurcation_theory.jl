@@ -697,21 +697,21 @@ md"""
 md"""
 ### 势阱
 
-源码与出图脚本：`julia/ch05/ch05_bif_potential.jl`（输出 `images/bif-potential.png`）。
+源码与出图脚本：`julia/ch05/ch05_bif_potential.jl`。
 """
 
 # ╔═╡ aee99414-7148-43de-b09b-f149b2e786ef
 md"""
-### Logistic 映射：倍周期分岔图（`pop.ipynb`）
+### Logistic 映射：倍周期分岔图
 
-源码与出图脚本：`julia/ch05/ch05_bif_map_logistic.jl`（输出 `images/bif-map-logistic.png`）。
+源码与出图脚本：`julia/ch05/ch05_bif_map_logistic.jl`。
 """
 
 # ╔═╡ 7c741f0c-4866-47a5-bad3-5a1e12ea6b04
 md"""
-### Logistic 映射：典型参数时间序列（`pop.ipynb`）
+### Logistic 映射：典型参数时间序列
 
-源码与出图脚本：`julia/ch05/ch05_bif_logistic_map.jl`（输出 `images/bif-logistic-map.png`）。
+源码与出图脚本：`julia/ch05/ch05_bif_logistic_map.jl`。
 """
 
 # ╔═╡ e8fecbfb-28e8-4c30-a153-1f559367d608
@@ -723,21 +723,21 @@ md"""
 md"""
 ### 逻辑斯蒂增长的不动点与稳定性
 
-源码与出图脚本：`julia/ch05/ch05_bif_fixed_logistic.jl`（输出 `images/bif-fixed-logistic.png`）。
+源码与出图脚本：`julia/ch05/ch05_bif_fixed_logistic.jl`。
 """
 
 # ╔═╡ a4ec11f4-5ad4-4de4-ab04-0d66dc1252df
 md"""
 ### 稳定与不稳定平衡的势阱示意
 
-源码与出图脚本：`julia/ch05/ch05_bif_fixed_stability.jl`（输出 `images/bif-fixed-stability.png`）。
+源码与出图脚本：`julia/ch05/ch05_bif_fixed_stability.jl`。
 """
 
 # ╔═╡ 2c541bd4-ac95-4b83-b4f0-c98e72b47a09
 md"""
 ### Allee 效应的不动点
 
-源码与出图脚本：`julia/ch05/ch05_bif_fixed_allee.jl`（输出 `images/bif-fixed-allee.png`）。
+源码与出图脚本：`julia/ch05/ch05_bif_fixed_allee.jl`。
 """
 
 # ╔═╡ 00ab41a1-c9b9-4b4d-9ba2-6beec6a579fe
@@ -749,7 +749,7 @@ md"""
 md"""
 ### 合作与自私的叉式分岔
 
-源码与出图脚本：`julia/ch05/ch05_bif_pitchfork.jl`（输出 `images/bif-pitchfork.png`）。
+源码与出图脚本：`julia/ch05/ch05_bif_pitchfork.jl`。
 """
 
 # ╔═╡ 15eb9d08-1222-47a4-a610-addba334ad24
@@ -761,7 +761,7 @@ md"""
 md"""
 ### Logistic 方程初值解族
 
-源码与出图脚本：`julia/ch05/ch05_bif_logistic.jl`（输出 `images/bif-logistic.png`）。
+源码与出图脚本：`julia/ch05/ch05_bif_logistic.jl`。
 """
 
 # ╔═╡ fe27cfca-277c-42d5-a3f3-9eb52edc717f
@@ -773,7 +773,7 @@ md"""
 md"""
 ### 鞍结分岔：\$r<0\$、\$r=0\$、\$r>0\$
 
-源码与出图脚本：`julia/ch05/ch05_bif_saddle_node.jl`（输出 `images/bif-saddle-node.png`）。
+源码与出图脚本：`julia/ch05/ch05_bif_saddle_node.jl`。
 """
 
 # ╔═╡ Cell order:

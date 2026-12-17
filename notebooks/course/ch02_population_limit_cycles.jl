@@ -378,23 +378,23 @@ end
 
 # ╔═╡ 2bf76116-04a7-487a-8847-40870a631cf5
 md"""
-### 种群时间序列（`pop.ipynb`）
+### 种群时间序列
 
-源码与出图脚本：`julia/ch02/ch02_pop_mode.jl`（输出 `images/pop-mode.png`）。
+源码与出图脚本：`julia/ch02/ch02_pop_mode.jl`。
 """
 
 # ╔═╡ 7fb4482b-a3f1-4e65-b748-ac548be2eb87
 md"""
-### 纽芬兰鳕鱼生物量（`pop.ipynb`）
+### 纽芬兰鳕鱼生物量
 
-源码与出图脚本：`julia/ch02/ch02_pop_cod_stock.jl`（输出 `images/pop-cod-stock.png`）。
+源码与出图脚本：`julia/ch02/ch02_pop_cod_stock.jl`。
 """
 
 # ╔═╡ bf9ad670-9dac-4c59-981e-31c4f269cf46
 md"""
-### 猞猁与野兔周期（`pop.ipynb`）
+### 猞猁与野兔周期
 
-源码与出图脚本：`julia/ch02/ch02_pop_hare_lynx.jl`（输出 `images/pop-hare-lynx.png`）。
+源码与出图脚本：`julia/ch02/ch02_pop_hare_lynx.jl`。
 """
 
 # ╔═╡ 12512df9-865a-4c31-bb19-58e14673e8a1
@@ -408,7 +408,7 @@ md"""
 md"""
 ### Lotka–Volterra 相图与时间序列
 
-源码与出图脚本：`julia/ch02/ch02_bif_lv.jl`（输出 `images/bif-lv.png`）。
+源码与出图脚本：`julia/ch02/ch02_bif_lv.jl`。
 """
 
 # ╔═╡ Cell order:
