@@ -29,8 +29,7 @@ const DEFAULT_PARAMS = (
     snic=(mu=1.0,),
 )
 
-"""单簧管哨片系统`p = (a=1,)`。
-分量支持标量或网格数组（对应 numpy 的隐式广播）。"""
+"""单簧管哨片系统`p = (a=1,)`。分量支持标量或网格数组。"""
 function clarinet(u, p, t)
     X, V = u
     return [V, -X .- (p.a .* V .^ 3 .- V)]
@@ -219,7 +218,7 @@ FHN(u, t::Real) = FHN(u, DEFAULT_PARAMS.FHN, t)
 
 """按 `[start, stop]` 施加外部电流的单神经元 FHN；返回 `f(u, p, t)` 供积分器使用。"""
 function pulsed_FHN(start, stop, I; a=DEFAULT_PARAMS.FHN.a, gamma=DEFAULT_PARAMS.FHN.gamma,
-        epsilon=DEFAULT_PARAMS.FHN.epsilon)
+    epsilon=DEFAULT_PARAMS.FHN.epsilon)
     return function (u, p, t)
         Iext = start <= t <= stop ? I : 0.0
         return FHN(u, (I_ext=Iext, a=a, gamma=gamma, epsilon=epsilon), t)
