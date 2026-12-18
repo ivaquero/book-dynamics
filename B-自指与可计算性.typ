@@ -109,7 +109,7 @@ von Neumann 的论证是一个计数式的衰减论证：若只走第 1 条，�
 
 #figure(
   table(
-    columns: 5,
+    columns: (auto,) * 5,
     align: (center + horizon, center + horizon, left + horizon, left + horizon, left + horizon),
     inset: 4pt,
     stroke: table-three-line(rgb("000")),

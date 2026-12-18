@@ -327,7 +327,7 @@ $ P = abs(sum_i v_i) / sum_i abs(v_i) ∈ [0, 1] $
 
 #figure(
   table(
-    columns: (auto, auto, auto, auto, 1fr),
+    columns: (auto,) * 5,
     align: (center + horizon, center + horizon, center + horizon, center + horizon, left + horizon),
     inset: 4pt,
     stroke: table-three-line(rgb("000")),
@@ -378,7 +378,7 @@ Boids 之所以活到今天，是因为它*便宜*：配合空间索引后每个
 
 #figure(
   table(
-    columns: (auto, 1fr, 1fr),
+    columns: (auto,) * 3,
     align: (center + horizon, left + horizon, left + horizon),
     inset: 4pt,
     stroke: table-three-line(rgb("000")),
